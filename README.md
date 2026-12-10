@@ -15,7 +15,6 @@ Cứ mô tả kết quả bạn muốn. Khi skill đã cài, agent hỗ trợ t�
 | Để agent chính triển khai plan | “Plan chốt rồi. Em tự triển khai từng bước rồi chạy test nhé.” | `executing-plans` |
 | Tự làm để học | “Hướng dẫn anh từng bước. Đợi anh làm xong mỗi bước rồi mới tiếp.” | Agent hướng dẫn theo tác vụ |
 | Giao từng task rồi review | “Dùng `$subagent-driven-development` để giao từng task trong plan này và review ngay sau mỗi task.” | `subagent-driven-development`, khi yêu cầu giao việc rõ |
-| Chạy hai CLI worker song song | “Dùng `$subagent-orchestrator` chạy hai worker chỉ đọc, mỗi worker khảo sát một module rồi tổng hợp.” | `subagent-orchestrator`, ví dụ cho bản cài riêng trên Codex |
 | Giao một ticket cho worker Orca | “`$orca-loop task` Triển khai ticket này và kiểm chứng bằng test.” | `orca-loop`, gọi tay |
 
 **AI tự dùng** nghĩa là AI có thể chọn theo yêu cầu. **Gọi tay** nghĩa là bạn chủ động chỉ định skill khi muốn chạy quy trình đó. Với việc giao cho subagent hoặc worker, hãy nói rõ bạn muốn giao việc ở tác vụ hiện tại. **Công cụ** là CLI, MCP hoặc nguồn tham khảo dùng theo tình huống trong bảng.
