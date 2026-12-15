@@ -1,6 +1,6 @@
 ---
 name: project-coding-workflow
-description: "Luồng chuẩn làm việc với dự án, từ lên ý tưởng đến triển khai, gồm sửa giao diện. Phân 3 tuyến: Tuyến nhanh (Fast Path), Tuyến Lên ý tưởng & Mài sắc yêu cầu (Ideation/Grill/Spec), và Tuyến triển khai Base Code 5 bước (Khảo sát -> Thiết kế/Ponytail -> Triển khai -> Kiểm chứng -> Lưu nhớ)."
+description: "Luồng chuẩn làm việc với dự án, từ lên ý tưởng đến triển khai, gồm sửa giao diện. Phân 3 tuyến: Tuyến nhanh (Fast Path), Tuyến Lên ý tưởng & Mài sắc yêu cầu (Ideation/Grill/Spec), và Tuyến triển khai Base Code 5 bước (Khảo sát → Thiết kế/Ponytail → Triển khai → Kiểm chứng → Lưu nhớ)."
 ---
 
 # Project Coding & Ideation Workflow
@@ -11,6 +11,8 @@ Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đế
 - **Quy tắc làm việc cốt lõi:** [`ducanh-code-rule`](../ducanh-code-rule/SKILL.md), `verification-before-completion`, `memory-discipline`.
 
 ---
+
+**Nêu rõ giả định (Explicit Assumptions).** Đối chiếu yêu cầu với tài liệu và code hiện có. Nêu rõ giả định và thông tin còn thiếu có thể ảnh hưởng đến kết quả. Nếu vẫn có nhiều cách hiểu dẫn đến hành vi hoặc phạm vi khác nhau, trình bày các cách hiểu, đề xuất một phương án và hỏi người dùng trước khi làm phần phụ thuộc vào lựa chọn đó.
 
 **Sửa giao diện:** Ở mọi tuyến, dùng skill [`a2ui`](https://a2ui.org/) trước khi chỉnh sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi yêu cầu liên quan đến UI do agent tạo lúc chạy. Với các chỉnh sửa UI thông thường, dùng các thành phần và kiến trúc hiện có của dự án.
 
@@ -74,12 +76,14 @@ flowchart TD
 ### Bước 2: Thiết kế giải pháp & Đề xuất phê duyệt (Design & Propose)
 * Dùng `ponytail` để chọn thay đổi nhỏ nhất đáp ứng yêu cầu. Với Java, áp dụng [ducanh-code-rule](../ducanh-code-rule/SKILL.md) khi chọn code tái sử dụng và vị trí đặt code.
 * Khi thay đổi truy vấn, dùng [sql-query-tuning](../sql-query-tuning/SKILL.md) để kiểm tra cách lấy dữ liệu, index và phân trang.
+* **Xác định tiêu chí thành công trước khi viết code (Goal-Driven Execution).** Nêu kết quả mong đợi và cách kiểm chứng. Với việc nhiều bước, ghi kế hoạch ngắn theo mẫu `Bước → Cách kiểm tra → Kết quả cần đạt` cho từng bước.
 * **Nguyên tắc "Đề xuất trước khi đổi logic":**
   * Nếu giải pháp tác động tới nghiệp vụ, luồng async, transaction, locking, validation: **Phải trình bày vấn đề, phương án, phạm vi, ưu/nhược điểm và rủi ro cho người dùng phê duyệt** trước khi bắt tay viết code.
   * Chỉ sửa đúng phạm vi đã chốt, không tự ý mở rộng scope.
 
 ### Bước 3: Triển khai tinh gọn (The Smallest Complete Change)
 * Triển khai phương án đã chốt ở Bước 2 theo cấu trúc của dự án.
+* Khi sửa lỗi, viết hoặc dùng lại test hồi quy và chạy trước khi sửa để xác nhận test thất bại đúng vì lỗi cần sửa. Sau khi sửa, chạy lại để xác nhận test đó và các test liên quan đều đạt. Nếu chưa thể chạy test, ghi rõ trở ngại và kiểm tra bằng các bước tái hiện tương đương khi có thể.
 * Với thay đổi code Java, áp dụng mục kiểm thử của [ducanh-code-rule](../ducanh-code-rule/SKILL.md). Chạy test case mới cùng các test liên quan ở Bước 4.
 
 ### Bước 4: Tự rà soát & Kiểm chứng bằng chứng (Review, Security & Verification)
@@ -87,6 +91,7 @@ flowchart TD
   * Đánh giá theo thứ tự: Đúng logic ➔ An toàn (transaction, deadlock) ➔ Chịu tải tốt ➔ Tinh gọn (Lean - xóa code thừa, không import bừa bãi).
 * Áp dụng [security-audit](../security-audit/SKILL.md) cho bề mặt vừa sửa, gồm truy vấn, phân quyền đối tượng, secret và log.
 * **Bằng chứng trước khi công bố (`verification-before-completion`):**
+  * Đối chiếu kết quả thực tế với từng tiêu chí ở Bước 2. Nếu chưa đạt, sửa trong phạm vi đã chốt và kiểm tra lại. Nêu rõ tiêu chí chưa đạt hoặc chưa kiểm chứng được khi có trở ngại.
   * Chạy lệnh build / compile thực tế của dự án (`mvn test-compile`, `mvn compile`, `gradle build -x test`,...).
   * Khi thay đổi hành vi của UI hoặc API, chạy luồng bị ảnh hưởng và đính kèm bằng chứng trong báo cáo bàn giao hoặc PR. Ghi bước tái hiện, kết quả mong đợi và kết quả thực tế. Dùng ảnh hoặc clip cho UI khi cần thấy giao diện hay thao tác, và kết quả test tích hợp hoặc phản hồi API đã che dữ liệu nhạy cảm cho backend. Nếu không chạy được luồng, ghi rõ điều kiện còn thiếu.
   * Với luồng web, ưu tiên Chrome DevTools (Chrome Debug) trên máy nếu kiểm chứng được hành vi cần xem.
