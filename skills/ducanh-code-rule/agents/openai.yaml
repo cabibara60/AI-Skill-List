@@ -1,6 +1,6 @@
 interface:
   display_name: "Ducanh Code Rule"
-  short_description: "Code Java đơn giản, đúng package và theo project"
-  default_prompt: "Dùng $ducanh-code-rule để triển khai yêu cầu Java theo project hiện tại: rà code để tái sử dụng trước khi tạo hàm chung mới, code đơn giản, dễ mở rộng, package đúng trách nhiệm, chỉ comment khi cần và luôn thêm test case cho mỗi thay đổi code Java."
+  short_description: "Code đa ngôn ngữ đơn giản, tái sử dụng tốt và chia module chuẩn"
+  default_prompt: "Dùng $ducanh-code-rule để triển khai yêu cầu theo project hiện tại (mọi ngôn ngữ): rà code để tái sử dụng trước khi tạo mới, code đơn giản, dễ mở rộng, chia module/package đúng trách nhiệm và chỉ comment khi cần."
 policy:
   allow_implicit_invocation: true

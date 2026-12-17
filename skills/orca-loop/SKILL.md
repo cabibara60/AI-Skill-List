@@ -92,7 +92,7 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
    - **Target:** đường dẫn worktree, nhánh/base và phạm vi thay đổi.
    - **Change:** mô tả cụ thể nghiệp vụ/luồng cần sửa và phần tái sử dụng.
    - **Constraints:** vùng cấm chạm (`.local-rules/`, module Core ngoài scope, file dirty sẵn có).
-   - **Test Policy:** ghi rõ quyền tạo/sửa test và các test hiện có cần chạy theo yêu cầu người dùng, quy tắc repo và skill áp dụng. Với Java, tra [ducanh-code-rule](../ducanh-code-rule/SKILL.md). Truyền cùng quyết định vào prompt worker và reviewer.
+   - **Test Policy:** ghi rõ quyền tạo/sửa test và các test hiện có cần chạy theo yêu cầu người dùng, quy tắc repo và skill áp dụng. Truyền cùng quyết định vào prompt worker và reviewer.
    - **Acceptance:** các lệnh build/test cụ thể và kết quả kỳ vọng (mã thoát `0`).
    Chạy tuần tự hai lệnh sau rồi chờ theo Mục 1 và gọi `finish --dispatch <id>` khi nhận `worker_done`:
    ```text

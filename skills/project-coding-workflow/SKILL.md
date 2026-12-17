@@ -74,7 +74,7 @@ flowchart TD
   * Đọc các callers liên quan để đánh giá phạm vi ảnh hưởng (impact analysis).
 
 ### Bước 2: Thiết kế giải pháp & Đề xuất phê duyệt (Design & Propose)
-* Dùng `ponytail` để chọn thay đổi nhỏ nhất đáp ứng yêu cầu. Với Java, áp dụng [ducanh-code-rule](../ducanh-code-rule/SKILL.md) khi chọn code tái sử dụng và vị trí đặt code.
+* Dùng `ponytail` để chọn thay đổi nhỏ nhất đáp ứng yêu cầu và áp dụng [ducanh-code-rule](../ducanh-code-rule/SKILL.md) cho mọi ngôn ngữ khi rà tái sử dụng code, chia module đúng trách nhiệm và chọn cách triển khai gọn.
 * Khi thay đổi truy vấn, dùng [sql-query-tuning](../sql-query-tuning/SKILL.md) để kiểm tra cách lấy dữ liệu, index và phân trang.
 * **Xác định tiêu chí thành công trước khi viết code (Goal-Driven Execution).** Nêu kết quả mong đợi và cách kiểm chứng. Với việc nhiều bước, ghi kế hoạch ngắn theo mẫu `Bước → Cách kiểm tra → Kết quả cần đạt` cho từng bước.
 * **Nguyên tắc "Đề xuất trước khi đổi logic":**
@@ -84,7 +84,6 @@ flowchart TD
 ### Bước 3: Triển khai tinh gọn (The Smallest Complete Change)
 * Triển khai phương án đã chốt ở Bước 2 theo cấu trúc của dự án.
 * Khi sửa lỗi, viết hoặc dùng lại test hồi quy và chạy trước khi sửa để xác nhận test thất bại đúng vì lỗi cần sửa. Sau khi sửa, chạy lại để xác nhận test đó và các test liên quan đều đạt. Nếu chưa thể chạy test, ghi rõ trở ngại và kiểm tra bằng các bước tái hiện tương đương khi có thể.
-* Với thay đổi code Java, áp dụng mục kiểm thử của [ducanh-code-rule](../ducanh-code-rule/SKILL.md). Chạy test case mới cùng các test liên quan ở Bước 4.
 
 ### Bước 4: Tự rà soát & Kiểm chứng bằng chứng (Review, Security & Verification)
 * **Rà soát chất lượng & Tinh gọn (`ponytail-review`):**
