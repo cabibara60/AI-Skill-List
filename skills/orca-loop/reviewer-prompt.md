@@ -9,7 +9,7 @@ Hãy đọc trực tiếp các file mã nguồn thật trong worktree và lần 
 ## Đánh giá toàn diện theo 3 trục
 
 1. **Trục 1 — Spec & Local Rules:**
-   - Thay đổi có đáp ứng đầy đủ mọi yêu cầu trong `{{SCOPE}}`, tài liệu SRS trong `.local-rules/` (nếu có), `AGENTS.md`/`CLAUDE.md`/`GLOSSARY.md` không?
+   - Thay đổi có đáp ứng đầy đủ mọi yêu cầu trong `{{SCOPE}}`, tài liệu SRS trong `.local-rules/` (nếu có), `AGENTS.md`/`CLAUDE.md`/`GLOSSARY.md` không? Đối chiếu từng yêu cầu với code, test và tài liệu. Kiểm tra mâu thuẫn, thiếu sót, ca biên, lỗi, quyền và tiêu chí nghiệm thu. Phân biệt kế hoạch với lỗi hiện tại.
    - Có bảo toàn nguyên vẹn contract API/JSON, mã lỗi, DTO dùng chung, schema DB và logic module Core ngoài phạm vi yêu cầu không? Thư mục `.local-rules/` có giữ nguyên trạng (không bị sửa/redline/stage) không?
    - Đối chiếu thay đổi test với chính sách đã giao cho worker ({{TEST_POLICY}}). Nếu yêu cầu regression test, kiểm tra test gọi code thật và bao phủ hành vi đã sửa.
 
@@ -17,7 +17,7 @@ Hãy đọc trực tiếp các file mã nguồn thật trong worktree và lần 
    - Logic nghiệp vụ, null/empty/scale tiền tệ, trạng thái biên và luồng lỗi có chính xác không?
    - Transaction manager/datasource, phạm vi `@Transactional`, locking và điều kiện rollback có chuẩn không? Có lỗi gọi HTTP/API ngoài, gửi mail hay I/O nặng bên trong DB transaction không?
    - Truy vấn DB có bị N+1 query, `SELECT *` thừa, lệch điều kiện lọc giữa query dữ liệu và query `count`, hay dùng hàm bọc cột trong `WHERE` làm triệt tiêu index không?
-   - Code có tái sử dụng tốt helper/DTO/constants sẵn có và giữ diff gọn sạch không (không đẻ interface/boilerplate thừa, không format lan sang vùng code không liên quan)?
+   - Code có tái sử dụng tốt helper/DTO/constants sẵn có và giữ diff gọn sạch không (không đẻ interface/boilerplate thừa, không format lan sang vùng code không liên quan)? Kiểm tra yêu cầu cụ thể và lý do code sẵn có chưa đủ cho mỗi file, dependency, lớp trừu tượng mới hoặc thay đổi schema.
    - Các lời gọi external API có log đầy đủ request payload + response payload kèm endpoint, status, `requestId`/`correlationId` và che mờ dữ liệu nhạy cảm đúng chuẩn không?
 
 3. **Trục 3 — Security (`security-audit`):**
@@ -27,8 +27,8 @@ Hãy đọc trực tiếp các file mã nguồn thật trong worktree và lần 
    - **State & Financial Safety:** Thao tác trừ tiền, tạo giao dịch hoặc chuyển trạng thái quan trọng đã có khóa chống trùng (idempotency / unique constraint / điều kiện trạng thái nguyên tử) chưa?
 
 ## Định dạng kết quả tại `--report-path`
-Chỉ báo cáo các finding **đã xác minh trên code thật**. Mỗi finding trình bày rõ:
-- `[blocker | major | minor]` `đường_dẫn_file:dòng` — Mô tả vấn đề trong 1 câu ngắn gọn.
+Chỉ báo cáo phát hiện đã xác minh trên code hoặc tài liệu gốc, theo mức độ nghiêm trọng. Luôn nêu phạm vi đã kiểm tra và phần chưa xác minh.
+- `[blocker | major | minor]` `đường_dẫn_file:dòng` hoặc mục tài liệu — Nêu bằng chứng và tác động.
   - **Kịch bản lỗi:** Đầu vào / trạng thái đồng thời cụ thể → hành vi sai hoặc lỗ hổng xảy ra như thế nào → hướng sửa tối giản.
 
 Nếu không có finding nào, hãy liệt kê cụ thể các luồng, caller, ràng buộc DB/transaction và điểm bảo mật bạn đã kiểm tra. Khi hoàn tất, gửi `worker_done --outcome succeeded` kèm `--report-path` (kể cả khi phát hiện blocker/major).

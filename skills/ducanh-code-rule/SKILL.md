@@ -12,8 +12,9 @@ Skill này thay thế `java-code` và áp dụng cho **mọi ngôn ngữ/stack**
 ## Yêu cầu cốt lõi của người dùng
 
 - **Đề xuất trước khi thay đổi logic.** Trước khi thay đổi nghiệp vụ hoặc hành vi xử lý, phải trình bày vấn đề và bằng chứng, phương án sửa và phạm vi, ưu/nhược điểm, ảnh hưởng/rủi ro và cách kiểm chứng. Đặc biệt áp dụng cho async, transaction, locking, retry, chuyển trạng thái, validation và refactor làm thay đổi hành vi. Chờ người dùng chọn hoặc chấp thuận phương án rồi mới sửa code. Nếu người dùng đã chỉ rõ phương án/phạm vi hoặc đã chấp thuận chúng, thực hiện đúng phần đó và không hỏi lại cho cùng phương án.
+- **Chỉ đọc khi được hỏi, điều tra hoặc review.** Khi chưa được yêu cầu chỉnh sửa, trả lời trực tiếp, không sửa hay tạo file, dựng khung, ghi báo cáo vào repo hoặc commit.
 - **Không tự mở rộng phạm vi sửa lỗi.** Yêu cầu rà soát, kiểm tra, sửa một lỗi hoặc "sửa code thôi" không tự động cho phép bổ sung logic, validation, thay đổi kiến trúc hay cơ chế thực thi ngoài lỗi đã chỉ định. Phân biệt nguyên nhân đã kiểm chứng với rủi ro chỉ suy luận từ code; nêu các đề xuất bổ sung riêng để người dùng quyết định, không dùng rủi ro giả định làm lý do tự thay đổi luồng đang chạy.
-- **Giữ bản sửa đúng phạm vi đã chốt.** Khi sửa trường dữ liệu hoặc mapping đã xác định, giữ các cơ chế async/transaction và workflow hiện tại trừ khi người dùng chấp thuận thay đổi chúng. Tái sử dụng hook và cấu trúc hiện có, không tự thêm tầng kiểm tra hoặc lớp điều phối. Đọc code, phân tích, kiểm tra build và dọn import không thay đổi hành vi có thể thực hiện trực tiếp.
+- **Giữ bản sửa đúng phạm vi đã chốt.** Khi sửa trường dữ liệu hoặc mapping đã xác định, giữ các cơ chế async/transaction và workflow hiện tại trừ khi người dùng chấp thuận thay đổi chúng. Tái sử dụng hook và cấu trúc hiện có, không tự thêm tầng kiểm tra hoặc lớp điều phối. Trong phạm vi được phép sửa, có thể trực tiếp kiểm tra build và dọn import liên quan mà không đổi hành vi.
 - **Sửa đúng chỗ và giữ Git diff sạch (Surgical Changes).** Tuyệt đối không "tiện tay" format lại, sửa comment hay đổi cách thụt lề ở các đoạn code lân cận ngoài phạm vi được yêu cầu. Mọi dòng code thay đổi trong diff đều phải truy vết trực tiếp về yêu cầu của người dùng. Chỉ dọn dẹp import, biến hoặc hàm thừa do chính thay đổi của mình tạo ra; không tự tiện xóa dead code cũ đã có từ trước (chỉ ghi chú nếu thấy cần thiết).
 - **Chủ động phản biện sự phức tạp (Push back when warranted).** Nếu có cách tiếp cận đơn giản hơn nhiều hoặc nhận thấy yêu cầu/hướng đi có dấu hiệu over-complicated (tạo quá nhiều lớp trung gian, pattern cồng kềnh cho logic đơn giản), phải thẳng thắn nêu phương án tối giản để người dùng cân nhắc trước khi triển khai; không âm thầm làm theo cách cồng kềnh.
 - **Không gắn skill với ngôn ngữ, phiên bản hay framework cụ thể.** Xác định ngôn ngữ, runtime, framework, dependency, namespace và build tool từ project đang mở. Dùng cú pháp/API tương thích với cấu hình đó; chỉ nâng cấp khi nằm trong yêu cầu của người dùng.
@@ -33,11 +34,15 @@ Skill này thay thế `java-code` và áp dụng cho **mọi ngôn ngữ/stack**
 
 ## Đọc ngữ cảnh trước khi sửa
 
-1. Đọc hướng dẫn áp dụng cho repository, trạng thái thay đổi hiện tại và file cấu hình/build liên quan (`pom.xml`, `build.gradle`, `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml` hoặc tương đương).
-2. Xác định domain/feature cần sửa; lần theo một luồng tương tự từ điểm vào (entrypoint/UI/controller) đến xử lý nghiệp vụ, truy cập dữ liệu/tích hợp ngoài và kết quả trả về. Đọc thêm các caller khi thay đổi contract dùng chung.
+1. Xác minh repo, remote, nhánh/base. Mở `ponytail` (mặc định `full`). Đọc README, đặc tả, test, hướng dẫn áp dụng cho repository, trạng thái thay đổi hiện tại và file cấu hình/build liên quan (`pom.xml`, `build.gradle`, `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml` hoặc tương đương).
+2. Lần theo luồng cần sửa và cách triển khai gần nhất từ điểm vào qua xử lý nghiệp vụ, dữ liệu/tích hợp đến kết quả và các caller. Dẫn nguồn cho mục tiêu, hành vi cần giữ, file dự kiến sửa và cách kiểm chứng.
 3. Đọc các phần liên quan trong [quy tắc kiến trúc và triển khai đa ngôn ngữ](references/project-conventions.md), rồi đối chiếu với cấu hình và mã nguồn hiện tại trước khi áp dụng.
 4. Theo cách tổ chức module/package, quản lý dependency, xử lý lỗi và persistence của dự án đang sửa. Áp dụng nguyên tắc và sở thích của người dùng trong phạm vi yêu cầu; không áp đặt kiến trúc hoặc công nghệ khác lên project.
 5. Xác định phần xử lý ổn định và phần có thể thay đổi theo từng nghiệp vụ; tìm điểm mở rộng hiện có trước khi chọn cách triển khai. Nếu cần đổi kiến trúc hoặc contract để mở rộng, đề xuất và chờ chấp thuận theo quy tắc ở trên.
+
+Khi review và trước khi triển khai theo Excel/Word, kiểm tra phiên bản gốc, gạch ngang cả ô hoặc một phần chữ, comments, Track Changes, chú giải màu và lịch sử sửa đổi. Dẫn `sheet!ô` hoặc mục Word cho phần còn hiệu lực và phần đã bỏ, đối chiếu với code, caller và test. Chỉ triển khai phần còn hiệu lực. Nếu chỉ có văn bản thuần, mất định dạng hoặc chưa rõ, nêu giới hạn và lấy bản đủ thông tin. Nếu vẫn thiếu bằng chứng, hỏi và chờ xác nhận trước khi kết luận hay sửa phần phụ thuộc.
+
+Với mỗi file, dependency, lớp trừu tượng mới hoặc thay đổi schema, nêu yêu cầu cụ thể và vì sao không thể dùng lại phần sẵn có. Giữ các test cần thiết.
 
 ## Chia module và cấu trúc dự án theo trách nhiệm
 
@@ -93,6 +98,7 @@ Với ít nhánh xử lý ổn định, một hàm rõ ràng hoặc điều ki�
 
 ## Kiểm tra và bàn giao
 
+- Mở `ponytail-review` và rà toàn bộ diff của tác vụ (đã stage, chưa stage và nội dung file mới), caller và tài liệu. Đối chiếu với yêu cầu, giữ nguyên chỉnh sửa khác. Sửa lỗi do mình đưa vào rồi rà và kiểm tra lại.
 - Xem diff và chạy lệnh kiểm tra phù hợp của project (build, compile, typecheck, lint hoặc test có sẵn) bằng wrapper/công cụ của repo. Kiểm tra import, caller, mapping, nhánh nghiệp vụ và cấu hình dependency liên quan.
 - Báo lệnh đã chạy và kết quả. Nếu thiếu runtime, SDK, dependency nội bộ hoặc tài nguyên môi trường làm chặn kiểm tra, nêu đúng nguyên nhân và phần chưa xác minh; không tự nâng phiên bản hoặc thay thư viện chỉ để làm build chạy qua.
-- Báo cáo ngắn gọn thay đổi chính, cách đã kiểm tra và giới hạn còn lại. Không khẳng định đã kiểm tra thành công nếu chưa chạy hoặc lệnh thất bại.
+- Báo cáo ngắn gọn thay đổi chính, cách đã kiểm tra và giới hạn còn lại. Không khẳng định đã kiểm tra thành công nếu chưa chạy hoặc lệnh thất bại. Dẫn nguồn, nêu phần tái sử dụng hoặc lý do tạo mới. Chỉ ghi nhận skill đã thực sự áp dụng.

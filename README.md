@@ -25,7 +25,7 @@ Cứ mô tả kết quả bạn muốn. Khi skill đã cài, agent hỗ trợ t�
 
 | Skill | Nội dung | Tệp chính | Khi nào AI tự dùng / gọi tay | Ví dụ câu nhắn |
 |---|---|---|---|---|
-| `project-coding-workflow` | Luồng làm việc chuẩn hóa toàn diện từ lúc **lên ý tưởng** đến **viết base code**: 3 tuyến xử lý (Fast Path, Ideation & Discovery, Base Code 5 bước). Kết hợp tinh hoa ECC, Ponytail và các skill cốt lõi. | [SKILL.md](skills/project-coding-workflow/SKILL.md) | **AI tự dùng** khi lên ý tưởng, lập kế hoạch hoặc triển khai thay đổi trong dự án. | Tính năng đổi địa chỉ giao hàng đã chốt. Em khảo sát code rồi triển khai theo workflow nhé. |
+| `project-coding-workflow` | Luồng làm việc chuẩn hóa toàn diện từ lúc **lên ý tưởng** đến **viết base code**: 3 tuyến xử lý (Fast Path, Ideation & Discovery, Base Code 5 bước). Kết hợp tinh hoa ECC, Ponytail và các skill cốt lõi. | [SKILL.md](skills/project-coding-workflow/SKILL.md) | **AI tự dùng** khi lên ý tưởng, [review đặc tả](skills/project-coding-workflow/SKILL.md#phạm-vi-và-bằng-chứng), lập kế hoạch hoặc triển khai thay đổi trong dự án. | Tính năng đổi địa chỉ giao hàng đã chốt. Em khảo sát code rồi triển khai theo workflow nhé. |
 | `ducanh-code-rule` | Viết, sửa và refactor code **đa ngôn ngữ** (áp dụng cho mọi ngôn ngữ/stack theo cấu trúc project đang mở); ưu tiên tái sử dụng code hiện có, chia module/feature đúng trách nhiệm, giữ code đơn giản, dễ mở rộng và dùng design pattern có mục đích. | [SKILL.md](skills/ducanh-code-rule/SKILL.md) | **AI tự dùng** khi viết, sửa hoặc refactor code ở mọi ngôn ngữ/stack. | Refactor OrderService theo cấu trúc hiện có, ưu tiên tái sử dụng helper sẵn có và tách đúng trách nhiệm. |
 | `sql-query-tuning` | Tối ưu hóa Database & SQL (lấy cảm hứng từ ECC `database-reviewer`): Diệt triệt để N+1 queries, tối ưu hóa Indexing (Leftmost Prefix, Covering Index), Keyset pagination, tối giản Transaction. | [SKILL.md](skills/sql-query-tuning/SKILL.md) | **AI tự dùng** khi sửa truy vấn, index, phân trang hoặc xử lý N+1. | Trang đơn hàng bị chậm. Em xem query, kiểm tra N+1 và đề xuất index. |
 | `security-audit` | Rà soát bảo mật & quét lỗ hổng theo chuẩn OWASP Top 10 và ECC AgentShield: Diệt SQL Injection, chống BOLA/IDOR (truy cập trái phép đối tượng), ngăn lộ lọt Secret/Credential, che mờ log dữ liệu nhạy cảm. | [SKILL.md](skills/security-audit/SKILL.md) | **AI tự dùng** khi rà soát thay đổi liên quan đến dữ liệu đầu vào, phân quyền, secret hoặc log. | Rà soát endpoint xem người dùng có đọc được đơn hàng của tài khoản khác không. |
@@ -40,29 +40,31 @@ Cần Node.js/npm để chạy `npx`. Cài trực tiếp từ repo này cho Code
 
 ```bash
 # Cài lẻ từng skill
-npx skills add nonamcabibaranani-design/AI-Skill-List --skill project-coding-workflow -a codex -g
-npx skills add nonamcabibaranani-design/AI-Skill-List --skill sql-query-tuning -a codex -g
-npx skills add nonamcabibaranani-design/AI-Skill-List --skill security-audit -a codex -g
-npx skills add nonamcabibaranani-design/AI-Skill-List --skill conventional-commits -a codex -g
-npx skills add nonamcabibaranani-design/AI-Skill-List --skill ducanh-code-rule -a codex -g
-npx skills add nonamcabibaranani-design/AI-Skill-List --skill orca-loop -a codex -g
+npx skills add cabibara60/AI-Skill-List --skill project-coding-workflow -a codex -g
+npx skills add cabibara60/AI-Skill-List --skill sql-query-tuning -a codex -g
+npx skills add cabibara60/AI-Skill-List --skill security-audit -a codex -g
+npx skills add cabibara60/AI-Skill-List --skill conventional-commits -a codex -g
+npx skills add cabibara60/AI-Skill-List --skill ducanh-code-rule -a codex -g
+npx skills add cabibara60/AI-Skill-List --skill orca-loop -a codex -g
 ```
 
 > **Mẹo:** Thay `-a codex` bằng `-a antigravity` (hoặc `-a claude-code`, `-a cursor`). Bỏ `-g` nếu chỉ muốn cài riêng trong phạm vi project hiện tại.
 
-Nếu muốn cài từ mã nguồn local đã clone về máy:
+Ví dụ cài workflow cùng các skill nội bộ liên quan từ bản clone
 
 ```bash
-git clone https://github.com/nonamcabibaranani-design/AI-Skill-List.git
+git clone https://github.com/cabibara60/AI-Skill-List.git
 cd AI-Skill-List
-npx skills add . --skill project-coding-workflow -a codex -g
+npx skills add . --skill project-coding-workflow --skill ducanh-code-rule --skill sql-query-tuning --skill security-audit --skill conventional-commits -a codex -g
 ```
 
 ---
 
 ## 2. Quy trình chuẩn khi làm việc với Code Dự án (Project Coding Workflow)
 
-Quy trình này giải quyết bài toán cốt lõi của lập trình AI: **Nhanh gọn khi cần nhưng cực kỳ kỷ luật khi đụng vào Base Code**, kết hợp tính chặt chẽ của ECC với triết lý tối giản của Ponytail.
+Câu hỏi, điều tra và review mặc định **chỉ đọc**. Đối chiếu từng yêu cầu với code, test và tài liệu, nêu bằng chứng và phần chưa xác minh. Fast Path không áp dụng cho review nội dung đặc tả hoặc thay đổi hành vi.
+
+Khi review và trước khi triển khai theo [đặc tả Excel hoặc Word](skills/project-coding-workflow/SKILL.md#đối-chiếu-đặc-tả-excel-và-word), kiểm tra đúng phiên bản, cả phần gạch ngang trong cùng ô hoặc đoạn văn, comments, Track Changes và chú giải màu. Dẫn `sheet!ô` hoặc mục Word cho phần còn hiệu lực và phần đã bỏ. Nếu chỉ có văn bản thuần hoặc chưa rõ, lấy bản gốc hoặc hỏi xác nhận trước khi kết luận hay sửa phần phụ thuộc.
 
 Khi sửa giao diện, xem [quy tắc dùng skill `a2ui` trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow).
 
@@ -83,8 +85,8 @@ flowchart TD
     end
     
     %% Tuyến 3
-    P2_4 --> P3["🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)"]
-    B -- "Đã có spec / Sửa trực tiếp Base Code" --> P3
+    P2_4 -->|"Được yêu cầu triển khai"| P3["🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)"]
+    B -- "Yêu cầu triển khai hoặc sửa code" --> P3
     
     subgraph "5 Bước làm việc Base Code (Kỷ luật & Tinh gọn)"
         P3 --> S1["Bước 1: Khảo sát & Tra cứu nhớ (Context & Recall)<br/>• Tra cứu Agent Memory (recall, memory-discipline)<br/>• Ưu tiên tra Graphify (graph.json) trước khi grep/đọc nhiều file<br/>• Đọc callers và luồng thực tế trước khi sửa"]
@@ -110,10 +112,10 @@ flowchart TD
    * Dùng [`grilling`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) để bóc tách cây quyết định, [`domain-modeling`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) thống nhất thực thể/thuật ngữ, [`prototype`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) thử nghiệm cảm giác dùng, và [`to-spec`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) chốt lại bài toán.
 
 3. **🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)**
-   * **Bước 1 (Recall & Graphify):** Đọc Agent Memory, ưu tiên tra `graphify-out/graph.json` (nếu có) để khoanh vùng code/callers ít tốn token trước khi đọc file thô.
-   * **Bước 2 (Design & Propose):** Lùng sục code tái sử dụng (`ponytail`), tối ưu hóa query từ đầu (`sql-query-tuning`), đề xuất phương án và chờ phê duyệt nếu thay đổi logic (`ducanh-code-rule`).
+   * **Bước 1 (Recall & Graphify)** — Xác minh repo, nhánh/base và thay đổi sẵn có. Đọc Agent Memory, ưu tiên tra `graphify-out/graph.json` (nếu có), đối chiếu README, đặc tả, cách triển khai gần nhất và caller.
+   * **Bước 2 (Design & Propose)** — Mở `ponytail` (mặc định `full`) và `ducanh-code-rule`, ưu tiên tái sử dụng, giải thích khi cần tạo mới. Áp dụng `sql-query-tuning` khi sửa truy vấn và chờ phê duyệt nếu thay đổi logic.
    * **Bước 3 (Implementation):** Chọn phương án ngắn gọn nhất (`shortest working diff`), chia module/package đúng trách nhiệm, viết hoặc dùng lại test hồi quy khi sửa lỗi.
-   * **Bước 4 (Review & Verification):** Rà soát an toàn (`security-audit`), kiểm tra tải và code thừa (`ponytail-review`), chạy lệnh build/compile thực tế (`verification-before-completion`).
+   * **Bước 4 (Review & Verification)** — Dùng `ponytail-review` và `security-audit` rà toàn bộ diff, kể cả phần đã stage, file mới, caller và tài liệu. Chạy test và build/compile phù hợp, đối chiếu kết quả với tiêu chí nghiệm thu (`verification-before-completion`).
    * **Bước 5 (Commit & Remember):** Soạn Git commit message chuẩn quốc tế (`conventional-commits`), lưu bài học/quyết định vào Agent Memory (`remember`).
 
 ---
@@ -159,7 +161,7 @@ npx skills add mattpocock/skills --list
 Ví dụ cài cho Codex hoặc Antigravity:
 
 ```bash
-npx skills add DietrichGebert/ponytail --skill ponytail -a codex -g
+npx skills add DietrichGebert/ponytail --skill ponytail --skill ponytail-review -a codex -g
 npx skills add obra/superpowers --skill systematic-debugging -a codex -g
 npx skills add mattpocock/skills --skill domain-modeling --skill to-spec -a codex -g
 npx skills add Jakeschincariol/replica-skill --skill "*" -a codex -g

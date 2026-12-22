@@ -14,7 +14,7 @@ Bạn là **điều phối viên**: đóng gói đề bài chuẩn, giao việc 
 - **Thứ tự ưu tiên:** **#1 Kết quả chuẩn xác → #2 Tốc độ phản hồi nhanh, dứt khoát → #3 Tiết kiệm hợp lý**.
 - **Thứ bậc quy tắc:** quy tắc nội bộ của repo (`.local-rules/`, `AGENTS.md` / `AGENT.md`, `CLAUDE.md`) luôn thắng mặc định chung của skill này.
 - **Đường dẫn làm việc:**
-  - `<K>` = `~/.agents/skills/orca-loop` (ví dụ Windows: `C:\Users\ducanh\.agents\skills\orca-loop`, POSIX: `~/.agents/skills/orca-loop`; script điều phối: `<K>/scripts/orchctl.py` hoặc `<K>\scripts\orchctl.py`).
+  - `<K>` = `~/.agents/skills/orca-loop` (script điều phối: `<K>/scripts/orchctl.py` hoặc `<K>\scripts\orchctl.py`).
   - `<S>` = thư mục nháp trong scratchpad của phiên (nếu không có scratchpad, dùng `%TEMP%\orca-loop-<run>` trên Windows hoặc `/tmp/orca-loop-<run>` trên POSIX; tuyệt đối không ghi vào root repo hay thư mục home người dùng).
 
 ## 0. Phân tuyến & Khởi tạo thông minh (không hỏi thủ tục rườm rà)
@@ -23,7 +23,7 @@ Bạn là **điều phối viên**: đóng gói đề bài chuẩn, giao việc 
 
 Tự phân loại ngay từ yêu cầu và cờ truyền vào; chỉ hỏi người dùng khi thiếu thông tin nghiệp vụ hoặc thiết kế thật sự:
 
-1. **Fast Path (thoát ngay, không mở loop):** tra cứu nhanh, sửa typo, format, đổi tên biến cục bộ, sửa nhỏ 1 chỗ rõ ràng, hoặc chạy script tạm → xử lý trực tiếp theo `project-coding-workflow`.
+1. **Fast Path (không mở loop)** dành cho tra cứu nhanh, typo, format, đổi tên biến cục bộ, chỉnh sửa nhỏ hoặc script tạm. Thay đổi hành vi và review nội dung đặc tả luôn nằm ngoài Fast Path. Với câu hỏi, điều tra và review, áp dụng quy tắc chỉ đọc của `project-coding-workflow`, không mở vòng triển khai khi chưa được yêu cầu sửa.
 2. **Ideation Path:** yêu cầu hoặc ý tưởng còn mơ hồ nghiệp vụ → dùng `grilling` / `domain-modeling` / `prototype` / `to-spec` để chốt spec trước khi mở loop.
 3. **Chế độ & Profile cho vòng lặp Orca:**
    - **Hình dạng (`task` | `batch`):**
@@ -72,7 +72,7 @@ Tự phân loại ngay từ yêu cầu và cờ truyền vào; chỉ hỏi ngư�
 3. Tra cứu `agentmemory` (`recall` theo project slug nếu sẵn có) để lấy quyết định và gotcha cũ; đọc kỹ `.local-rules/`, `AGENTS.md` và `GLOSSARY.md` của repo.
 4. **Quy tắc cứng với `.local-rules/`:** tài liệu SRS và quy tắc trong `.local-rules/` là nguồn **chỉ đọc** — cấm sửa, cấm redline, cấm stage hoặc commit thư mục `.local-rules/`.
 5. **Worktree & Build tuần tự:**
-   - Dùng `--worktree current` nếu workspace hiện tại đã cô lập, hoặc `--worktree new-child --name <short-name>` trên repo Git (với folder workspace dùng selector hiện có, cấm `git init`).
+   - Xác minh repo, remote, worktree, nhánh/base và thay đổi sẵn có trước khi giao sửa. Dùng `--worktree current` nếu workspace hiện tại đã cô lập, hoặc `--worktree new-child --name <short-name>` trên repo Git (với folder workspace dùng selector hiện có, cấm `git init`).
    - Không chạy song song 2 tiến trình build nặng trên cùng một thư mục đích.
 
 ## 3. Cổng Phê duyệt Thiết kế (Design Gate)
@@ -90,8 +90,8 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
 1. **Plan:** bỏ qua nếu người dùng đã chỉ rõ file và cách sửa; ngược lại tự lập plan (`self`) hoặc mở worker chỉ đọc (`PLAN_AGENT`) để chốt danh sách file sửa, luồng caller, rủi ro và tiêu chí nghiệm thu.
 2. **Code — Hợp đồng Spec 5 mục bắt buộc:** worker không thấy lịch sử chat của bạn, nên file body dựng từ `<K>\worker-prompt.md` phải tự đủ nghĩa theo 5 mục:
    - **Target:** đường dẫn worktree, nhánh/base và phạm vi thay đổi.
-   - **Change:** mô tả cụ thể nghiệp vụ/luồng cần sửa và phần tái sử dụng.
-   - **Constraints:** vùng cấm chạm (`.local-rules/`, module Core ngoài scope, file dirty sẵn có).
+   - **Change:** nêu nguồn, luồng cần sửa, hành vi phải giữ và phần tái sử dụng. Với Excel/Word, kiểm tra bản gốc theo `templates/constraints.txt` và chuyển vị trí, phiên bản, trạng thái từng yêu cầu cho cả worker và reviewer.
+   - **Constraints:** chuyển đầy đủ ràng buộc về phạm vi, bằng chứng và vùng cấm chạm (`.local-rules/`, module Core ngoài scope, file dirty sẵn có).
    - **Test Policy:** ghi rõ quyền tạo/sửa test và các test hiện có cần chạy theo yêu cầu người dùng, quy tắc repo và skill áp dụng. Truyền cùng quyết định vào prompt worker và reviewer.
    - **Acceptance:** các lệnh build/test cụ thể và kết quả kỳ vọng (mã thoát `0`).
    Chạy tuần tự hai lệnh sau rồi chờ theo Mục 1 và gọi `finish --dispatch <id>` khi nhận `worker_done`:
@@ -100,12 +100,12 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
    python "<K>\scripts\orchctl.py" start --spec-file "<S>\spec-0.md" --agent <coder> [--model <m> --effort <e>] --worktree <selector> --title "<tiêu đề>"
    ```
 3. **Kiểm chứng + Review độc lập:**
-   - Lưu `git -C "<wt>" diff HEAD > "<S>\round-<n>.patch"` và kiểm tra `git -C "<wt>" status --short` (không lọt file rác, `.env`, `.local-rules/`).
+   - Lưu `git -C "<wt>" diff HEAD > "<S>\round-<n>.patch"` và kiểm tra `git -C "<wt>" status --short` (không lọt file rác, `.env`, `.local-rules/`). Đọc cả nội dung file mới trong phạm vi vì patch không gồm file untracked. Đối chiếu với trạng thái ban đầu, caller, tài liệu và từng tiêu chí.
    - Tự chạy lại các lệnh build/test thật của stack và xác nhận **exit code `0`** ("xanh" trong lời báo cáo của worker không phải bằng chứng).
    - **Review độc lập theo 3 trục (Spec & Local Rules, Code Quality & Database, Security):**
      - Nếu `--profile self`: trực tiếp chạy `ponytail-review` + `security-audit` trên code thật và callers.
-     - Nếu mở worker reviewer mới: điền `<K>\reviewer-prompt.md` (tuyệt đối không kèm báo cáo hay lời giải thích của coder).
-     - Chỉ giữ các finding đã xác minh trên code thật (`file:dòng` + kịch bản lỗi).
+     - Nếu mở worker reviewer mới: điền `<K>\reviewer-prompt.md` (tuyệt đối không kèm báo cáo hay lời giải thích của coder). Dùng cùng nguồn và ràng buộc trong `templates/constraints.txt`.
+     - Xác minh từng phát hiện trên code hoặc tài liệu gốc, nêu `file:dòng` hoặc mục liên quan, kịch bản lỗi, tác động và cách sửa.
    - Đối chiếu diff và kết quả kiểm chứng với Test Policy đã giao cho worker.
 4. **Vòng sửa (tối đa 3 vòng):**
    - Ghi các finding `blocker`/`major` và lệnh đỏ vào `<S>\fix-<n>.md`, dựng `spec-<n>.md` bằng `spec --cwd "<wt>" --include "<S>\fix-<n>.md"`, giao worker coder mới (`minor` chỉ ghi vào báo cáo).

@@ -40,7 +40,7 @@ Skill chuẩn hóa cách viết Git Commit Message cho toàn bộ các tác vụ
 | **`perf`** | Cải thiện hiệu năng (tăng tốc độ query, giảm dùng RAM, tối ưu loop). |
 | **`docs`** | Chỉ thay đổi tài liệu (README, GLOSSARY, ADR, hướng dẫn). |
 | **`style`** | Thay đổi format, căn dòng, xóa khoảng trắng thừa (không ảnh hưởng tới logic chạy). |
-| **`test`** | Bổ sung hoặc sửa đổi các file test (khi người dùng yêu cầu). |
+| **`test`** | Bổ sung hoặc sửa đổi test theo yêu cầu hoặc chính sách kiểm thử của dự án. |
 | **`build`** | Thay đổi hệ thống build hoặc dependency (`pom.xml`, `build.gradle`, `package.json`). |
 | **`ci`** | Thay đổi cấu hình CI/CD (GitHub Actions, GitLab CI, Dockerfile, pipeline). |
 | **`chore`** | Các công việc phụ trợ, cập nhật công cụ, dọn dẹp file cấu hình nhỏ. |
