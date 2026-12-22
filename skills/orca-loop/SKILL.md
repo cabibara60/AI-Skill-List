@@ -77,6 +77,8 @@ Tự phân loại ngay từ yêu cầu và cờ truyền vào; chỉ hỏi ngư�
 
 ## 3. Cổng Phê duyệt Thiết kế (Design Gate)
 
+Với UI, áp dụng mục **Thiết kế và kiểm chứng giao diện** trong `project-coding-workflow`. Dự án UI mới cần chủ dự án duyệt prototype trước khi giao triển khai toàn bộ. Chuyển thiết kế đã chốt hoặc mẫu hiện có cần tái sử dụng và tiêu chí kiểm chứng UI cho cả worker và reviewer.
+
 Trước khi giao worker sửa code, nếu phương án làm thay đổi một trong các yếu tố sau mà người dùng chưa chốt rõ:
 - Logic nghiệp vụ, luồng async, DB transaction, locking, retry, state machine;
 - Contract API/JSON/DB hoặc chạm vào module Core dùng chung.

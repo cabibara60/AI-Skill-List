@@ -14,7 +14,7 @@ Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đế
 
 **Nêu rõ giả định (Explicit Assumptions).** Đối chiếu yêu cầu với tài liệu và code hiện có. Nêu rõ giả định và thông tin còn thiếu có thể ảnh hưởng đến kết quả. Nếu vẫn có nhiều cách hiểu dẫn đến hành vi hoặc phạm vi khác nhau, trình bày các cách hiểu, đề xuất một phương án và hỏi người dùng trước khi làm phần phụ thuộc vào lựa chọn đó.
 
-**Sửa giao diện:** Ở mọi tuyến, dùng skill [`a2ui`](https://a2ui.org/) trước khi chỉnh sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi yêu cầu liên quan đến UI do agent tạo lúc chạy. Với các chỉnh sửa UI thông thường, dùng các thành phần và kiến trúc hiện có của dự án.
+**Sửa giao diện:** Ở mọi tuyến, dùng skill [`a2ui`](https://a2ui.org/) trước khi chỉnh sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi yêu cầu liên quan đến UI do agent tạo lúc chạy. Với các chỉnh sửa UI thông thường, dùng các thành phần và kiến trúc hiện có của dự án. Tuân theo [quy trình giao diện](#thiết-kế-và-kiểm-chứng-giao-diện) cả khi sửa nhỏ.
 
 **Tra cứu codebase bằng Graphify (tiết kiệm token):** Ở mọi tuyến (kể cả Fast Path khi cần giải thích luồng code hoặc Bước 1 trước khi sửa base code), nếu dự án (hoặc thư mục app con trong monorepo) đã có `graphify-out/graph.json`, ưu tiên chạy `graphify query "<câu hỏi>"` (cùng `path`, `explain`, `section`; thêm `--graph <đường dẫn>` với monorepo) trước khi `grep` rộng hoặc đọc nhiều file mã nguồn. Chỉ đọc `GRAPH_REPORT.md` khi cần nhìn tổng quan kiến trúc, và chỉ mở file mã nguồn ở đúng vị trí graph chỉ ra hoặc khi cần sửa/debug chi tiết.
 
@@ -31,6 +31,30 @@ Khi review và trước khi triển khai theo tài liệu, kiểm tra đúng phi
 1. Kiểm tra định dạng thực tế của hàng, ô và từng đoạn chữ (rich text) trong Excel, kể cả khi chỉ một mã bị gạch ngang. Trong Word, kiểm tra từng phần của câu và ô bảng. Đọc chú thích (comments), nội dung thêm/xóa trong Track Changes, chú giải màu và lịch sử sửa đổi. Không tự gán nghĩa cho màu hay coi thay đổi chờ duyệt là quyết định cuối.
 2. Ghi phiên bản và `sheet!ô` hoặc mục/bảng Word cho từng phần còn hiệu lực, đã bỏ hoặc chưa rõ. Đối chiếu từng phần với vị trí code, caller và test hoặc bước kiểm chứng. Loại phần đã gạch/xóa khỏi yêu cầu hiện hành, giữ phần còn hiệu lực. Ví dụ, với `Codes!B4` ghi A1, ~~B2~~, C3, chỉ áp dụng A1 và C3. Không bỏ cả ô hay tự xóa hành vi ở luồng khác.
 3. Nếu chỉ có văn bản thuần (CSV, giá trị ô), mất định dạng hoặc các dấu hiệu mâu thuẫn, nêu giới hạn và vị trí chưa rõ. Kiểm tra lại bản gốc có định dạng. Nếu không có bản gốc hoặc vẫn chưa rõ, hỏi người dùng và chờ xác nhận trước khi kết luận hay sửa phần phụ thuộc. Tiếp tục phần độc lập.
+
+## Thiết kế và kiểm chứng giao diện
+
+Tác vụ chỉ sửa backend bỏ qua mục này. Khi chỉ review UI, đối chiếu thiết kế và bằng chứng ở chế độ chỉ đọc, không tạo tài liệu, dựng prototype hay sửa code. Yêu cầu sửa UI không cho phép tự đổi nghiệp vụ, API, phân quyền hoặc thiết kế lại phần ngoài phạm vi.
+
+Nếu thiếu skill, nêu rõ và làm các bước tương đương bằng công cụ sẵn có. Có thể đối chiếu thủ công theo các tiêu chí dưới đây và dùng Playwright hoặc Chrome DevTools để kiểm tra trên trình duyệt. Không tự cài thêm công cụ hay skill.
+
+### Trước khi triển khai frontend
+
+Dùng `impeccable` để xác định hệ thống thiết kế (design system) vừa đủ cho phần việc trước khi viết code UI, kể cả khi đã có đặc tả chức năng.
+
+* **Dự án UI mới**
+  1. Đọc yêu cầu và tài liệu đã có. Chỉ hỏi những điểm chưa rõ về người dùng mục tiêu, hành trình chính, phong cách, nhận diện thương hiệu, mẫu tham khảo, thiết bị, ưu tiên UX và giao diện sáng/tối (theme). Đề xuất phương án mặc định kèm lý do, ví dụ ưu tiên bố cục một cột nếu người dùng chủ yếu điền mẫu trên điện thoại. Thống nhất hướng thiết kế với chủ dự án.
+  2. Ghi các quyết định vào `DESIGN.md` hoặc tài liệu tương đương của dự án. Mô tả màu sắc, kiểu và cỡ chữ, khoảng cách, bố cục và điểm chuyển bố cục (breakpoint), thành phần (component), tương tác, trạng thái và khả năng tiếp cận.
+  3. Dựng `prototype` các màn hình đại diện cho hành trình chính. Trình bản mẫu cùng quy ước thiết kế và **chờ chủ dự án duyệt trước khi triển khai toàn bộ**. Nếu đã có bản mẫu được duyệt cho đúng phạm vi, dùng lại và dẫn nguồn.
+* **Dự án đã có UI** — Kiểm tra tài liệu thiết kế, theme, token, component dùng chung và màn hình tương tự. Tái sử dụng các thành phần và quy ước đang áp dụng. Nếu chưa có hệ thống chính thức, rút ra bộ quy ước tối thiểu từ UI hiện có. Với sửa đổi nhỏ, dẫn mẫu sẽ dùng lại, không cần lập thêm tài liệu hay dựng lại prototype. Nêu điểm không nhất quán, phạm vi ảnh hưởng và xin duyệt trước khi thay đổi trên diện rộng.
+
+Trong cả hai trường hợp, thiết kế và kiểm tra các trạng thái phù hợp với luồng đang làm, gồm đang tải, chưa có dữ liệu, lỗi, thành công, thao tác bị vô hiệu hóa và phản hồi khi dữ liệu không hợp lệ.
+
+### Sau khi thay đổi giao diện web
+
+1. Chạy ứng dụng, mở trình duyệt và dùng `webapp-testing` để thao tác trên luồng thực bị ảnh hưởng với dữ liệu thử nghiệm. Chụp và xem ảnh màn hình ở cả ba cỡ **desktop, tablet, mobile**, kể cả khi chỉ đổi CSS. Kiểm tra tràn nội dung, che khuất và khả năng thao tác.
+2. Dùng `web-design-guidelines` rà phần đã sửa. Đối chiếu với thiết kế, thử điều hướng bằng bàn phím, kiểm tra thứ tự và dấu hiệu focus, nhãn, thông báo lỗi và độ tương phản. Sửa lỗi do thay đổi gây ra rồi kiểm tra lại.
+3. Báo các bước, kết quả mong đợi và thực tế, kích thước từng khung nhìn và đính kèm hoặc dẫn tới ảnh đã che dữ liệu nhạy cảm. Nếu bị chặn, ghi rõ nguyên nhân, cách kiểm tra thay thế và phần chưa kiểm chứng. Chỉ kết luận cho những gì đã thực sự kiểm tra.
 
 ## 1. Cơ chế phân tầng tác vụ (3-Lane Routing)
 
@@ -89,6 +113,7 @@ flowchart TD
   * Đọc các caller liên quan. Trích nguồn thực tế và nêu ngắn gọn kết quả cần đạt, hành vi cần giữ, file dự kiến sửa và cách kiểm chứng. Chạy test liên quan sẵn có trước khi đổi hành vi để có mốc đối chiếu.
 
 ### Bước 2: Thiết kế giải pháp & Đề xuất phê duyệt (Design & Propose)
+* Với UI, hoàn tất các bước [trước khi triển khai frontend](#trước-khi-triển-khai-frontend) trong phạm vi được giao.
 * Dùng `ponytail` để chọn thay đổi nhỏ nhất đáp ứng yêu cầu và áp dụng [ducanh-code-rule](../ducanh-code-rule/SKILL.md) cho mọi ngôn ngữ khi rà tái sử dụng code, chia module đúng trách nhiệm và chọn cách triển khai gọn.
 * Với mỗi file, dependency, lớp trừu tượng mới hoặc thay đổi schema, chỉ rõ yêu cầu cần đáp ứng và vì sao phần sẵn có chưa đủ. Giữ test cần thiết, tránh helper trùng lặp, tính năng dự phòng và dọn dẹp ngoài phạm vi.
 * Khi giao việc, chuyển cả phạm vi, nguồn, ràng buộc và cách kiểm chứng cho worker. Tự đối chiếu bằng chứng với tài liệu, code và kết quả chạy thực tế.
@@ -112,7 +137,7 @@ flowchart TD
   * Đối chiếu kết quả thực tế với từng tiêu chí ở Bước 2. Nếu chưa đạt, sửa trong phạm vi đã chốt và kiểm tra lại. Nêu rõ tiêu chí chưa đạt hoặc chưa kiểm chứng được khi có trở ngại.
   * Sau thay đổi cuối, chạy test và lệnh build / compile thực tế phù hợp của dự án (ví dụ `mvn test-compile`, `mvn compile`, `gradle build -x test`). Báo ngắn gọn nguồn, phần tái sử dụng hoặc lý do tạo mới, lệnh đã chạy, kết quả và giới hạn. Chỉ ghi nhận skill đã thực sự áp dụng.
   * Khi thay đổi hành vi của UI hoặc API, chạy luồng bị ảnh hưởng và đính kèm bằng chứng trong báo cáo bàn giao hoặc PR. Ghi bước tái hiện, kết quả mong đợi và kết quả thực tế. Dùng ảnh hoặc clip cho UI khi cần thấy giao diện hay thao tác, và kết quả test tích hợp hoặc phản hồi API đã che dữ liệu nhạy cảm cho backend. Nếu không chạy được luồng, ghi rõ điều kiện còn thiếu.
-  * Với luồng web, ưu tiên Chrome DevTools (Chrome Debug) trên máy nếu kiểm chứng được hành vi cần xem.
+  * Với luồng web, ưu tiên Chrome DevTools (Chrome Debug) trên máy nếu kiểm chứng được hành vi cần xem. Mọi thay đổi UI web đều cần [kiểm tra trên trình duyệt và ảnh ở ba cỡ màn hình](#sau-khi-thay-đổi-giao-diện-web).
   * Chỉ khi lệnh kiểm tra trả về thành công (exit code 0) mới kết luận đã hoàn thành tác vụ.
 
 ### Bước 5: Chuẩn hóa Commit & Lưu giữ tri thức (Commit & Housekeeping)

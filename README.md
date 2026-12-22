@@ -66,7 +66,9 @@ Câu hỏi, điều tra và review mặc định **chỉ đọc**. Đối chiế
 
 Khi review và trước khi triển khai theo [đặc tả Excel hoặc Word](skills/project-coding-workflow/SKILL.md#đối-chiếu-đặc-tả-excel-và-word), kiểm tra đúng phiên bản, cả phần gạch ngang trong cùng ô hoặc đoạn văn, comments, Track Changes và chú giải màu. Dẫn `sheet!ô` hoặc mục Word cho phần còn hiệu lực và phần đã bỏ. Nếu chỉ có văn bản thuần hoặc chưa rõ, lấy bản gốc hoặc hỏi xác nhận trước khi kết luận hay sửa phần phụ thuộc.
 
-Khi sửa giao diện, xem [quy tắc dùng skill `a2ui` trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow).
+Khi sửa UI, áp dụng [quy trình thiết kế và kiểm chứng giao diện](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện) với `impeccable` và giữ [phạm vi dùng `a2ui`](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow). Dự án UI mới cần thống nhất hướng thiết kế, ghi vào `DESIGN.md` hoặc tài liệu tương đương và được chủ dự án duyệt prototype trước khi triển khai toàn bộ. Dự án đã có UI ưu tiên tái sử dụng quy ước và component hiện có.
+
+Sau khi sửa UI web, mở trình duyệt, chạy luồng thực với `webapp-testing`, chụp ảnh desktop, tablet, mobile và rà khả năng tiếp cận với `web-design-guidelines`. Nếu thiếu skill, kiểm tra tương đương bằng công cụ sẵn có và báo giới hạn, không tự cài thêm.
 
 ```mermaid
 flowchart TD
@@ -145,6 +147,8 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 | [Humanizer](https://github.com/blader/humanizer) | `humanizer` biên tập README, bài viết và thông báo phát hành cho tự nhiên hơn, giữ nguyên dữ kiện và có thể bám theo mẫu văn phong của người viết. | [Cài cho Codex hoặc Claude Code](https://github.com/blader/humanizer#installation) | 2026-12-03 | **AI tự dùng** khi được yêu cầu biên tập văn phong cho tự nhiên hơn. Gọi `$humanizer` khi muốn chỉ định bước biên tập. | `$humanizer` Biên tập release note cho tự nhiên và giữ nguyên dữ kiện. |
 | [A2UI](https://a2ui.org/) | Dùng skill `a2ui` trước khi sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi cần giao diện do agent tạo lúc chạy. [Quy tắc trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow) | [Hướng dẫn cài chính chủ](https://a2ui.org/get-help/) | 2026-12-03 | **AI tự dùng** trước khi sửa giao diện theo workflow của repo. Hướng dẫn tích hợp áp dụng cho UI do agent tạo lúc chạy. | Dùng `$a2ui` để tích hợp thẻ đặt lịch do agent tạo lúc chạy. |
 | [The Replica](https://github.com/Jakeschincariol/replica-skill) | 11 skill cho quy trình khảo sát ứng dụng, thiết kế, xây dựng và kiểm thử, gồm `replica-recon`, `replica-build` và `replica-test` | [README upstream](https://github.com/Jakeschincariol/replica-skill#readme) | 2026-12-04 | Chọn skill theo bước cần làm. Gọi đích danh khi muốn chạy riêng bước khảo sát, triển khai hoặc kiểm thử. | `$replica-test` Kiểm tra luồng đăng nhập của ứng dụng này. |
+| [Anthropic Skills](https://github.com/anthropics/skills) | `webapp-testing` kiểm thử ứng dụng web trên trình duyệt bằng Playwright | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) | 2026-12-22 | **AI tự dùng** để chạy luồng thực và chụp ảnh sau khi sửa UI web. | Kiểm tra luồng đặt hàng ở ba cỡ màn hình. |
+| [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) | `web-design-guidelines` rà soát giao diện web và khả năng tiếp cận | [SKILL.md](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | 2026-12-22 | **AI tự dùng** khi review UI web hoặc sau khi sửa. | Rà nhãn và thứ tự focus của biểu mẫu này. |
 
 ---
 
