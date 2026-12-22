@@ -12,7 +12,7 @@ Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đế
 
 ---
 
-**Nêu rõ giả định (Explicit Assumptions).** Đối chiếu yêu cầu với tài liệu và code hiện có. Nêu rõ giả định và thông tin còn thiếu có thể ảnh hưởng đến kết quả. Nếu vẫn có nhiều cách hiểu dẫn đến hành vi hoặc phạm vi khác nhau, trình bày các cách hiểu, đề xuất một phương án và hỏi người dùng trước khi làm phần phụ thuộc vào lựa chọn đó.
+**Nêu rõ giả định (Explicit Assumptions).** Đối chiếu yêu cầu với tài liệu và code hiện có. Tách dữ kiện đã kiểm chứng (kèm nguồn) khỏi giả định và thông tin còn thiếu. Chỉ hỏi những điểm chưa rõ có thể thay đổi hành vi hoặc phạm vi. Trình bày các cách hiểu, đề xuất một phương án kèm lý do và chờ xác nhận trước khi làm phần phụ thuộc.
 
 **Sửa giao diện:** Ở mọi tuyến, dùng skill [`a2ui`](https://a2ui.org/) trước khi chỉnh sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi yêu cầu liên quan đến UI do agent tạo lúc chạy. Với các chỉnh sửa UI thông thường, dùng các thành phần và kiến trúc hiện có của dự án. Tuân theo [quy trình giao diện](#thiết-kế-và-kiểm-chứng-giao-diện) cả khi sửa nhỏ.
 
@@ -20,8 +20,9 @@ Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đế
 
 ## Phạm vi và bằng chứng
 
-* Khi bắt đầu hoặc tiếp tục tác vụ, đọc bản hiện hành của skill này. Đọc lại sau khi cập nhật. Trước khi sửa, xác minh đúng repo, remote, worktree, nhánh và base theo yêu cầu. Kiểm tra thay đổi đã stage, chưa stage và file mới để giữ nguyên phần việc của người khác.
-* Câu hỏi, điều tra và review mặc định **chỉ đọc**. Nếu chưa được yêu cầu sửa, trả lời trực tiếp, không tạo file, khung dự án, báo cáo trong repo hoặc commit. Fast Path không áp dụng cho thay đổi hành vi hay đánh giá nội dung đặc tả.
+* Khi bắt đầu hoặc tiếp tục tác vụ, đọc bản hiện hành của skill này. Đọc lại sau khi cập nhật. Xác minh repo, remote, workspace/worktree, nhánh và base theo yêu cầu. Kiểm tra thay đổi mới nhất của chủ dự án, phần đã stage, chưa stage và file mới trước khi sửa. Nếu nguồn đã đổi, đọc lại phần liên quan và điều chỉnh kế hoạch. Chỉ dùng quy tắc, bộ nhớ và dữ liệu đã đối chiếu đúng dự án và môi trường.
+* Câu hỏi, điều tra và review mặc định **chỉ đọc**. Nếu chưa được yêu cầu sửa, trả lời trực tiếp, không tạo file, khung dự án, báo cáo trong repo hoặc commit. Fast Path không áp dụng cho sửa bug, thay đổi hành vi hay đánh giá nội dung đặc tả.
+* Khi review hoặc trước khi triển khai, xác định bản đang có hiệu lực. Đọc đầy đủ tài liệu trong phạm vi, gồm phụ lục, chú thích, lịch sử sửa đổi và định dạng mang ý nghĩa. Với yêu cầu phức tạp, đối chiếu từng mục theo mẫu `Yêu cầu → nguồn và phiên bản → hành động → test và kết quả`. Ghi cả phần cần giữ, đã bỏ hoặc còn vướng. Dùng lại đối chiếu này khi bàn giao.
 * Khi review tài liệu, đối chiếu từng yêu cầu trong phạm vi với code, test và tài liệu liên quan. Tìm mâu thuẫn, thiếu sót, ca biên, luồng lỗi, phân quyền và tiêu chí nghiệm thu. Phân biệt kế hoạch với lỗi hiện tại. Xếp phát hiện theo mức độ nghiêm trọng, dẫn mục hoặc `file:dòng`, bằng chứng, tác động và cách sửa. Luôn nêu phạm vi đã kiểm tra và phần chưa xác minh, kể cả khi không thấy lỗi.
 
 ### Đối chiếu đặc tả Excel và Word
@@ -31,6 +32,20 @@ Khi review và trước khi triển khai theo tài liệu, kiểm tra đúng phi
 1. Kiểm tra định dạng thực tế của hàng, ô và từng đoạn chữ (rich text) trong Excel, kể cả khi chỉ một mã bị gạch ngang. Trong Word, kiểm tra từng phần của câu và ô bảng. Đọc chú thích (comments), nội dung thêm/xóa trong Track Changes, chú giải màu và lịch sử sửa đổi. Không tự gán nghĩa cho màu hay coi thay đổi chờ duyệt là quyết định cuối.
 2. Ghi phiên bản và `sheet!ô` hoặc mục/bảng Word cho từng phần còn hiệu lực, đã bỏ hoặc chưa rõ. Đối chiếu từng phần với vị trí code, caller và test hoặc bước kiểm chứng. Loại phần đã gạch/xóa khỏi yêu cầu hiện hành, giữ phần còn hiệu lực. Ví dụ, với `Codes!B4` ghi A1, ~~B2~~, C3, chỉ áp dụng A1 và C3. Không bỏ cả ô hay tự xóa hành vi ở luồng khác.
 3. Nếu chỉ có văn bản thuần (CSV, giá trị ô), mất định dạng hoặc các dấu hiệu mâu thuẫn, nêu giới hạn và vị trí chưa rõ. Kiểm tra lại bản gốc có định dạng. Nếu không có bản gốc hoặc vẫn chưa rõ, hỏi người dùng và chờ xác nhận trước khi kết luận hay sửa phần phụ thuộc. Tiếp tục phần độc lập.
+
+## Thiết kế tổng thể trước khi dựng khung
+
+Với dự án hoặc nền tảng mới, kể cả khi đã có đặc tả chức năng, chốt thiết kế **trước khi dựng khung dự án, sinh mã hoặc triển khai**. Với dự án hiện có, đọc tài liệu và lần theo luồng tương tự để tái sử dụng kiến trúc, module và quy ước sẵn có. Sửa nhỏ theo mẫu hiện hành không cần thêm tài liệu hay vòng duyệt thiết kế. Vẫn áp dụng [quy trình sửa bug](#sửa-bug) và quy tắc phê duyệt thay đổi logic ở Bước 2.
+
+1. Đọc yêu cầu, quyết định đã duyệt và ràng buộc kỹ thuật. Chỉ hỏi phần còn thiếu ảnh hưởng đến thiết kế, chẳng hạn ai được thao tác, dữ liệu thuộc hệ thống nào hoặc những bước nào phải thành công cùng nhau. Đề xuất phương án đơn giản nhất, nêu lý do, đánh đổi, rủi ro và cách kiểm chứng.
+2. Dùng `DESIGN.md` hoặc tài liệu thiết kế tương đương làm nơi tra cứu chung. Ghi quyết định và lý do theo phạm vi bên dưới. Liên kết đến nguồn chuẩn như tài liệu kiến trúc, ADR, sơ đồ dữ liệu và OpenAPI. Nếu `DESIGN.md` đã dành cho UI, giữ nguyên vai trò đó và liên kết đến nó từ tài liệu kiến trúc. `PRODUCT.md` mô tả bối cảnh sản phẩm. Không ghi đè tài liệu hoặc tạo bản trùng.
+3. Trình thiết kế và chờ chủ dự án duyệt nền tảng mới trước khi dựng khung. Nếu đã duyệt đúng phạm vi, dẫn nguồn và chỉ xin quyết định cho phần thay đổi. Khi chỉ được hỏi hoặc review, trình bày trong chat.
+
+| Phạm vi | Quyết định cần chốt khi có liên quan |
+|---|---|
+| Chỉ backend | Kiến trúc, trách nhiệm và phụ thuộc giữa các module, mô hình và nguồn dữ liệu, hợp đồng API, xác thực và phân quyền, ranh giới transaction và rollback, cách xử lý lỗi và mã lỗi. Bỏ qua các bước UI. |
+| Chỉ frontend | Cấu trúc màn hình, component, trạng thái và cách dùng hợp đồng API hiện có. Áp dụng [quy trình giao diện](#thiết-kế-và-kiểm-chứng-giao-diện), không tự thiết kế lại backend. |
+| Cả hai (full-stack) | Kết hợp hai phần trong cùng thiết kế. Đối chiếu luồng từ thao tác UI qua API đến dữ liệu và ngược lại, gồm quyền, trạng thái lỗi và kiểm thử tích hợp. Dùng chung một nguồn cho hợp đồng API. |
 
 ## Thiết kế và kiểm chứng giao diện
 
@@ -44,7 +59,7 @@ Dùng `impeccable` để xác định hệ thống thiết kế (design system) 
 
 * **Dự án UI mới**
   1. Đọc yêu cầu và tài liệu đã có. Chỉ hỏi những điểm chưa rõ về người dùng mục tiêu, hành trình chính, phong cách, nhận diện thương hiệu, mẫu tham khảo, thiết bị, ưu tiên UX và giao diện sáng/tối (theme). Đề xuất phương án mặc định kèm lý do, ví dụ ưu tiên bố cục một cột nếu người dùng chủ yếu điền mẫu trên điện thoại. Thống nhất hướng thiết kế với chủ dự án.
-  2. Ghi các quyết định vào `DESIGN.md` hoặc tài liệu tương đương của dự án. Mô tả màu sắc, kiểu và cỡ chữ, khoảng cách, bố cục và điểm chuyển bố cục (breakpoint), thành phần (component), tương tác, trạng thái và khả năng tiếp cận.
+  2. Ghi phần UI trong [thiết kế tổng thể](#thiết-kế-tổng-thể-trước-khi-dựng-khung) hoặc liên kết tài liệu UI hiện có. Mô tả màu sắc, kiểu và cỡ chữ, khoảng cách, bố cục và điểm chuyển bố cục (breakpoint), thành phần (component), tương tác, trạng thái và khả năng tiếp cận.
   3. Dựng `prototype` các màn hình đại diện cho hành trình chính. Trình bản mẫu cùng quy ước thiết kế và **chờ chủ dự án duyệt trước khi triển khai toàn bộ**. Nếu đã có bản mẫu được duyệt cho đúng phạm vi, dùng lại và dẫn nguồn.
 * **Dự án đã có UI** — Kiểm tra tài liệu thiết kế, theme, token, component dùng chung và màn hình tương tự. Tái sử dụng các thành phần và quy ước đang áp dụng. Nếu chưa có hệ thống chính thức, rút ra bộ quy ước tối thiểu từ UI hiện có. Với sửa đổi nhỏ, dẫn mẫu sẽ dùng lại, không cần lập thêm tài liệu hay dựng lại prototype. Nêu điểm không nhất quán, phạm vi ảnh hưởng và xin duyệt trước khi thay đổi trên diện rộng.
 
@@ -66,7 +81,7 @@ flowchart TD
     
     B -- "Ý tưởng mới, bài toán mở, chưa rõ spec" --> D["💡 2. Tuyến Lên ý tưởng (Ideation Path)<br/>Mài sắc yêu cầu, Prototype, Chốt Spec"]
     
-    B -- "Yêu cầu triển khai hoặc sửa code" --> E["🏗️ 3. Tuyến triển khai Base Code<br/>Quy trình 5 bước tinh gọn (Ponytail + ducanh-code-rule)"]
+    B -- "Triển khai hoặc sửa bug, kể cả bug nhỏ" --> E["🏗️ 3. Tuyến triển khai Base Code<br/>Quy trình 5 bước tinh gọn (Ponytail + ducanh-code-rule)"]
 
     D -->|"Đã chốt phương án và được yêu cầu triển khai"| E
 ```
@@ -76,7 +91,7 @@ flowchart TD
 ## 2. Tuyến 1: ⚡ Tuyến nhanh (Fast Path)
 * **Áp dụng cho:**
   * Giải đáp thắc mắc kỹ thuật, tra cứu cú pháp, giải thích luồng code.
-  * Sửa lỗi chính tả (typo), đổi tên biến đơn lẻ không ảnh hưởng public API.
+  * Sửa lỗi chính tả (typo) trong văn bản, đổi tên biến đơn lẻ không ảnh hưởng hành vi hay public API. Nếu sai một ký tự làm chương trình chạy sai, áp dụng [quy trình sửa bug](#sửa-bug).
   * Sửa định dạng (formatting), dọn import thừa không thay đổi hành vi.
   * Chạy các script tạm (scratch), đo đạc nhanh hoặc kiểm tra trạng thái môi trường.
 * **Hành động:** Thực hiện trực tiếp, ngắn gọn, dứt điểm ngay mà không cần qua các bước thủ tục.
@@ -97,7 +112,7 @@ flowchart TD
 3. **Thử nghiệm nhanh không ràng buộc (`prototype`):**
    * Dựng một bản mockup giao diện nhỏ, state model giả lập hoặc script thử nghiệm độc lập (throwaway prototype) để người dùng "sờ tận tay" và cảm nhận luồng xử lý trước khi quyết định đưa vào base code.
 4. **Cô đọng thành đặc tả kỹ thuật (`to-spec`):**
-   * Tổng hợp thành bản Spec chuẩn: **Problem Statement ➔ Solution ➔ Danh sách User Stories** rõ ràng, sẵn sàng chuyển sang giai đoạn code dự án.
+   * Tổng hợp **Problem Statement ➔ Solution ➔ Danh sách User Stories**. Chỉ gọi `to-spec` để ghi hoặc đăng đặc tả khi người dùng yêu cầu. Đặc tả chức năng không thay thế [thiết kế tổng thể](#thiết-kế-tổng-thể-trước-khi-dựng-khung).
 
 ---
 
@@ -109,13 +124,13 @@ flowchart TD
 * **Tra cứu đồ thị Graphify trước khi quét file (`graphify`):** Nếu dự án (hoặc `<app>/graphify-out/graph.json` trong monorepo) đã có `graph.json`, chạy `graphify query` / `path` / `explain` / `section` trước để khoanh vùng module và callers với ít token nhất, tránh đọc tràn lan toàn bộ codebase.
 * **Đọc codebase trước khi sửa:**
   * Mở bản hiện hành của `ducanh-code-rule` và `ponytail` (mặc định `full`). Đọc quy tắc repo, README, đặc tả, test và cách triển khai gần nhất. Với tài liệu Office, áp dụng mục [đối chiếu Excel và Word](#đối-chiếu-đặc-tả-excel-và-word).
-  * Lần theo luồng thực tế từ Controller/Entrypoint ➔ Service ➔ Repository ➔ Database/Client.
+  * Lần theo luồng thực tế từ Controller/Entrypoint ➔ Service ➔ Repository ➔ Database/Client và kết quả trả về. Kiểm tra hợp đồng API, dữ liệu đọc/ghi, nhánh lỗi và tác dụng phụ.
   * Đọc các caller liên quan. Trích nguồn thực tế và nêu ngắn gọn kết quả cần đạt, hành vi cần giữ, file dự kiến sửa và cách kiểm chứng. Chạy test liên quan sẵn có trước khi đổi hành vi để có mốc đối chiếu.
 
 ### Bước 2: Thiết kế giải pháp & Đề xuất phê duyệt (Design & Propose)
-* Với UI, hoàn tất các bước [trước khi triển khai frontend](#trước-khi-triển-khai-frontend) trong phạm vi được giao.
+* Áp dụng [thiết kế tổng thể](#thiết-kế-tổng-thể-trước-khi-dựng-khung) theo phạm vi. Với UI, hoàn tất các bước [trước khi triển khai frontend](#trước-khi-triển-khai-frontend).
 * Dùng `ponytail` để chọn thay đổi nhỏ nhất đáp ứng yêu cầu và áp dụng [ducanh-code-rule](../ducanh-code-rule/SKILL.md) cho mọi ngôn ngữ khi rà tái sử dụng code, chia module đúng trách nhiệm và chọn cách triển khai gọn.
-* Với mỗi file, dependency, lớp trừu tượng mới hoặc thay đổi schema, chỉ rõ yêu cầu cần đáp ứng và vì sao phần sẵn có chưa đủ. Giữ test cần thiết, tránh helper trùng lặp, tính năng dự phòng và dọn dẹp ngoài phạm vi.
+* Với mỗi file, dependency, cấu hình, lớp trừu tượng mới hoặc thay đổi schema, chỉ rõ yêu cầu cần đáp ứng và vì sao phần sẵn có chưa đủ. Giữ test cần thiết. Không thêm cấu hình không dùng, helper trùng lặp, tính năng dự phòng hay tự xóa, refactor ngoài phạm vi.
 * Khi giao việc, chuyển cả phạm vi, nguồn, ràng buộc và cách kiểm chứng cho worker. Tự đối chiếu bằng chứng với tài liệu, code và kết quả chạy thực tế.
 * Khi thay đổi truy vấn, dùng [sql-query-tuning](../sql-query-tuning/SKILL.md) để kiểm tra cách lấy dữ liệu, index và phân trang.
 * **Xác định tiêu chí thành công trước khi viết code (Goal-Driven Execution).** Nêu kết quả mong đợi và cách kiểm chứng. Với việc nhiều bước, ghi kế hoạch ngắn theo mẫu `Bước → Cách kiểm tra → Kết quả cần đạt` cho từng bước.
@@ -125,17 +140,26 @@ flowchart TD
 
 ### Bước 3: Triển khai tinh gọn (The Smallest Complete Change)
 * Triển khai phương án đã chốt ở Bước 2 theo cấu trúc của dự án.
+* Giữ nguyên hợp đồng API, mã lỗi, dữ liệu, ranh giới transaction và quyền truy cập ngoài phần đã được duyệt. Kiểm tra cả caller và luồng dùng chung khi sửa.
 * Nếu test hiện có chưa bao phủ thay đổi nghiệp vụ, lỗi hoặc refactor có rủi ro hồi quy, bổ sung hoặc cập nhật test tập trung vào hành vi quan sát được và phần cần giữ. Dùng test tích hợp nếu unit test không kiểm chứng được tương tác giữa DB, transaction hoặc dịch vụ.
-* Khi sửa lỗi, viết hoặc dùng lại test hồi quy và chạy trước khi sửa để xác nhận test thất bại đúng vì lỗi cần sửa. Sau khi sửa, chạy lại để xác nhận test đó và các test liên quan đều đạt. Nếu chưa thể chạy test, ghi rõ trở ngại và kiểm tra bằng các bước tái hiện tương đương khi có thể.
+
+#### Sửa bug
+
+**Sửa bug nhỏ → Xác nhận lỗi → Tái hiện được lỗi → Sửa → Test**
+
+* Áp dụng với mọi bug. Xác nhận đầu vào, điều kiện, hành vi mong đợi và thực tế. Trước khi sửa, viết hoặc dùng lại test hồi quy và chạy trên bản chưa sửa. Phải thấy test thất bại đúng vì lỗi được báo. Nếu bị chặn, nêu lý do và tái hiện tương đương bằng các bước lặp lại được, kèm bằng chứng sai lệch. Lỗi môi trường không chứng minh lỗi nghiệp vụ.
+* Nếu chưa tái hiện được, tiếp tục chẩn đoán, báo trở ngại và xin dữ liệu, log đã che thông tin nhạy cảm hoặc bước tái hiện còn thiếu. Khi chưa có bằng chứng, không sửa theo phỏng đoán.
+* Sau khi sửa, chạy lại cùng test hoặc đúng các bước tái hiện với cùng đầu vào, rồi chạy các test liên quan. Báo kết quả trước và sau, hành vi cần giữ và phần chưa thể kiểm chứng.
 
 ### Bước 4: Tự rà soát & Kiểm chứng bằng chứng (Review, Security & Verification)
 * **Rà soát chất lượng & Tinh gọn (`ponytail-review`):**
-  * Mở `ponytail-review` và tự rà toàn bộ diff của tác vụ, gồm phần đã stage, chưa stage, nội dung file mới, caller và tài liệu liên quan. Đối chiếu từng thay đổi với yêu cầu, bảo toàn chỉnh sửa khác. Sửa lỗi do mình đưa vào rồi rà lại và chạy lại các kiểm tra liên quan.
+  * Mở `ponytail-review` và tự rà toàn bộ diff của tác vụ, gồm phần đã stage, chưa stage, nội dung file mới, caller và tài liệu liên quan. Đối chiếu từng thay đổi với yêu cầu, chỉ bỏ phần dư do mình thêm và bảo toàn chỉnh sửa khác. Sửa lỗi do mình đưa vào rồi rà lại và chạy lại các kiểm tra liên quan.
   * Đánh giá theo thứ tự: Đúng logic ➔ An toàn (transaction, deadlock) ➔ Chịu tải tốt ➔ Tinh gọn (Lean - xóa code thừa, không import bừa bãi).
 * Áp dụng [security-audit](../security-audit/SKILL.md) cho bề mặt vừa sửa, gồm truy vấn, phân quyền đối tượng, secret và log.
+* Với thanh toán và hoàn tiền, kiểm tra số tiền, chuyển trạng thái, yêu cầu lặp, lỗi giữa chừng và rollback. Với xác thực và phân quyền, thử cả truy cập hợp lệ, chưa đăng nhập, sai quyền và sai chủ sở hữu. Dùng dữ liệu thử nghiệm, kiểm tra mã lỗi và xác nhận thao tác bị từ chối không làm lộ hoặc thay đổi dữ liệu.
 * **Bằng chứng trước khi công bố (`verification-before-completion`):**
   * Đối chiếu kết quả thực tế với từng tiêu chí ở Bước 2. Nếu chưa đạt, sửa trong phạm vi đã chốt và kiểm tra lại. Nêu rõ tiêu chí chưa đạt hoặc chưa kiểm chứng được khi có trở ngại.
-  * Sau thay đổi cuối, chạy test và lệnh build / compile thực tế phù hợp của dự án (ví dụ `mvn test-compile`, `mvn compile`, `gradle build -x test`). Báo ngắn gọn nguồn, phần tái sử dụng hoặc lý do tạo mới, lệnh đã chạy, kết quả và giới hạn. Chỉ ghi nhận skill đã thực sự áp dụng.
+  * Sau thay đổi cuối, chạy test, lệnh build / compile thực tế phù hợp của dự án (ví dụ `mvn test-compile`, `mvn compile`, `gradle build -x test`) và luồng bị ảnh hưởng. Báo ngắn gọn nguồn, phần tái sử dụng hoặc lý do tạo mới, lệnh đã chạy, kết quả và giới hạn. Chỉ ghi nhận skill đã thực sự áp dụng.
   * Khi thay đổi hành vi của UI hoặc API, chạy luồng bị ảnh hưởng và đính kèm bằng chứng trong báo cáo bàn giao hoặc PR. Ghi bước tái hiện, kết quả mong đợi và kết quả thực tế. Dùng ảnh hoặc clip cho UI khi cần thấy giao diện hay thao tác, và kết quả test tích hợp hoặc phản hồi API đã che dữ liệu nhạy cảm cho backend. Nếu không chạy được luồng, ghi rõ điều kiện còn thiếu.
   * Với luồng web, ưu tiên Chrome DevTools (Chrome Debug) trên máy nếu kiểm chứng được hành vi cần xem. Mọi thay đổi UI web đều cần [kiểm tra trên trình duyệt và ảnh ở ba cỡ màn hình](#sau-khi-thay-đổi-giao-diện-web).
   * Chỉ khi lệnh kiểm tra trả về thành công (exit code 0) mới kết luận đã hoàn thành tác vụ.

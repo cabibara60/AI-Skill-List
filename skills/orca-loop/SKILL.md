@@ -23,8 +23,8 @@ Bạn là **điều phối viên**: đóng gói đề bài chuẩn, giao việc 
 
 Tự phân loại ngay từ yêu cầu và cờ truyền vào; chỉ hỏi người dùng khi thiếu thông tin nghiệp vụ hoặc thiết kế thật sự:
 
-1. **Fast Path (không mở loop)** dành cho tra cứu nhanh, typo, format, đổi tên biến cục bộ, chỉnh sửa nhỏ hoặc script tạm. Thay đổi hành vi và review nội dung đặc tả luôn nằm ngoài Fast Path. Với câu hỏi, điều tra và review, áp dụng quy tắc chỉ đọc của `project-coding-workflow`, không mở vòng triển khai khi chưa được yêu cầu sửa.
-2. **Ideation Path:** yêu cầu hoặc ý tưởng còn mơ hồ nghiệp vụ → dùng `grilling` / `domain-modeling` / `prototype` / `to-spec` để chốt spec trước khi mở loop.
+1. **Fast Path (không mở loop)** dành cho tra cứu nhanh, typo, format, đổi tên biến cục bộ và script tạm không đổi hành vi. Sửa bug, kể cả bug nhỏ, thay đổi hành vi và review nội dung đặc tả luôn nằm ngoài Fast Path. Với câu hỏi, điều tra và review, áp dụng quy tắc chỉ đọc của `project-coding-workflow`, không mở vòng triển khai khi chưa được yêu cầu sửa.
+2. **Ideation Path:** dùng `grilling` / `domain-modeling` / `prototype` để làm rõ nghiệp vụ trước khi mở loop. Chỉ gọi `to-spec` khi được yêu cầu ghi hoặc đăng đặc tả.
 3. **Chế độ & Profile cho vòng lặp Orca:**
    - **Hình dạng (`task` | `batch`):**
      - `task` (mặc định cho 1 tác vụ nhiều bước): mặc định **không** tự commit/push trừ khi có `--commit`, `--ship` hoặc người dùng yêu cầu.
@@ -77,6 +77,8 @@ Tự phân loại ngay từ yêu cầu và cờ truyền vào; chỉ hỏi ngư�
 
 ## 3. Cổng Phê duyệt Thiết kế (Design Gate)
 
+Với dự án hoặc nền tảng mới, kể cả chỉ backend, áp dụng mục **Thiết kế tổng thể trước khi dựng khung** trong `project-coding-workflow`. Chuyển phạm vi, liên kết thiết kế và quyết định của chủ dự án cho cả worker và reviewer. Chưa được duyệt thì chỉ giao phần khảo sát hoặc thiết kế đã được yêu cầu. Sửa nhỏ theo mẫu không cần thêm vòng duyệt thiết kế.
+
 Với UI, áp dụng mục **Thiết kế và kiểm chứng giao diện** trong `project-coding-workflow`. Dự án UI mới cần chủ dự án duyệt prototype trước khi giao triển khai toàn bộ. Chuyển thiết kế đã chốt hoặc mẫu hiện có cần tái sử dụng và tiêu chí kiểm chứng UI cho cả worker và reviewer.
 
 Trước khi giao worker sửa code, nếu phương án làm thay đổi một trong các yếu tố sau mà người dùng chưa chốt rõ:
@@ -94,7 +96,7 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
    - **Target:** đường dẫn worktree, nhánh/base và phạm vi thay đổi.
    - **Change:** nêu nguồn, luồng cần sửa, hành vi phải giữ và phần tái sử dụng. Với Excel/Word, kiểm tra bản gốc theo `templates/constraints.txt` và chuyển vị trí, phiên bản, trạng thái từng yêu cầu cho cả worker và reviewer.
    - **Constraints:** chuyển đầy đủ ràng buộc về phạm vi, bằng chứng và vùng cấm chạm (`.local-rules/`, module Core ngoài scope, file dirty sẵn có).
-   - **Test Policy:** ghi rõ quyền tạo/sửa test và các test hiện có cần chạy theo yêu cầu người dùng, quy tắc repo và skill áp dụng. Truyền cùng quyết định vào prompt worker và reviewer.
+   - **Test Policy:** ghi rõ quyền tạo/sửa test và các test hiện có cần chạy theo yêu cầu người dùng, quy tắc repo và skill áp dụng. Truyền cùng quyết định vào prompt worker và reviewer. Với mọi bug, yêu cầu bằng chứng tái hiện trước khi sửa và kết quả chạy lại cùng ca sau khi sửa. Nếu worker báo bị chặn khi chạy test hồi quy, điều phối viên thử tái hiện tương đương trước khi giao sửa. Chưa tái hiện được thì tiếp tục chẩn đoán và xin bằng chứng còn thiếu.
    - **Acceptance:** các lệnh build/test cụ thể và kết quả kỳ vọng (mã thoát `0`).
    Chạy tuần tự hai lệnh sau rồi chờ theo Mục 1 và gọi `finish --dispatch <id>` khi nhận `worker_done`:
    ```text
@@ -106,9 +108,9 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
    - Tự chạy lại các lệnh build/test thật của stack và xác nhận **exit code `0`** ("xanh" trong lời báo cáo của worker không phải bằng chứng).
    - **Review độc lập theo 3 trục (Spec & Local Rules, Code Quality & Database, Security):**
      - Nếu `--profile self`: trực tiếp chạy `ponytail-review` + `security-audit` trên code thật và callers.
-     - Nếu mở worker reviewer mới: điền `<K>\reviewer-prompt.md` (tuyệt đối không kèm báo cáo hay lời giải thích của coder). Dùng cùng nguồn và ràng buộc trong `templates/constraints.txt`.
+     - Nếu mở worker reviewer mới: điền `<K>\reviewer-prompt.md` (tuyệt đối không kèm báo cáo hay lời giải thích của coder). Dùng cùng nguồn và ràng buộc trong `templates/constraints.txt`. Với bug, gửi bước tái hiện và kết quả kiểm tra trước/sau đã che dữ liệu nhạy cảm để reviewer đối chiếu độc lập.
      - Xác minh từng phát hiện trên code hoặc tài liệu gốc, nêu `file:dòng` hoặc mục liên quan, kịch bản lỗi, tác động và cách sửa.
-   - Đối chiếu diff và kết quả kiểm chứng với Test Policy đã giao cho worker.
+   - Đối chiếu diff và kết quả kiểm chứng với Test Policy đã giao cho worker. Tự đối chiếu bằng chứng trước và sau khi sửa bug. Không coi build thành công là bằng chứng đã sửa lỗi.
 4. **Vòng sửa (tối đa 3 vòng):**
    - Ghi các finding `blocker`/`major` và lệnh đỏ vào `<S>\fix-<n>.md`, dựng `spec-<n>.md` bằng `spec --cwd "<wt>" --include "<S>\fix-<n>.md"`, giao worker coder mới (`minor` chỉ ghi vào báo cáo).
    - Quá 3 vòng vẫn còn lỗi, hoặc lặp đúng lỗi cũ mà không có hướng thử mới → chuyển **STOPPED**, giữ nguyên cây làm việc và báo cáo đầy đủ bằng chứng cho người dùng.

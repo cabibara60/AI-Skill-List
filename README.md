@@ -68,11 +68,15 @@ Câu hỏi, điều tra và review mặc định **chỉ đọc**. Đối chiế
 
 Khi review và trước khi triển khai theo [đặc tả Excel hoặc Word](skills/project-coding-workflow/SKILL.md#đối-chiếu-đặc-tả-excel-và-word), kiểm tra đúng phiên bản, cả phần gạch ngang trong cùng ô hoặc đoạn văn, comments, Track Changes và chú giải màu. Dẫn `sheet!ô` hoặc mục Word cho phần còn hiệu lực và phần đã bỏ. Nếu chỉ có văn bản thuần hoặc chưa rõ, lấy bản gốc hoặc hỏi xác nhận trước khi kết luận hay sửa phần phụ thuộc.
 
+Với dự án hoặc nền tảng mới, chốt [thiết kế tổng thể](skills/project-coding-workflow/SKILL.md#thiết-kế-tổng-thể-trước-khi-dựng-khung) trong `DESIGN.md` hoặc tài liệu tương đương và chờ chủ dự án duyệt trước khi dựng khung. Chỉ backend thì bỏ qua phần UI. Full-stack dùng chung hợp đồng API. Với sửa đổi nhỏ, dùng lại mẫu của dự án và dẫn nguồn, không cần thêm tài liệu hay vòng duyệt thiết kế.
+
 Khi sửa giao diện, xem [nhóm UI và frontend](#ui-và-frontend) và [quy tắc dùng skill `a2ui` trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow).
 
-Dùng `impeccable` theo [quy trình thiết kế và kiểm chứng giao diện](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện). Dự án UI mới cần thống nhất hướng thiết kế, ghi vào `DESIGN.md` hoặc tài liệu tương đương và được chủ dự án duyệt prototype trước khi triển khai toàn bộ. Dự án đã có UI ưu tiên tái sử dụng quy ước và component hiện có.
+Dùng `impeccable` theo [quy trình thiết kế và kiểm chứng giao diện](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện). Dự án UI mới cần thống nhất hướng thiết kế và được chủ dự án duyệt prototype trước khi triển khai toàn bộ. Dự án đã có UI ưu tiên tái sử dụng quy ước và component hiện có.
 
 Sau khi sửa UI web, mở trình duyệt, chạy luồng thực với `webapp-testing`, chụp ảnh desktop, tablet, mobile và rà khả năng tiếp cận với `web-design-guidelines`. Nếu thiếu skill, kiểm tra tương đương bằng công cụ sẵn có và báo giới hạn, không tự cài thêm.
+
+**Sửa bug nhỏ → Xác nhận lỗi → Tái hiện được lỗi → Sửa → Test**. Áp dụng [quy trình sửa bug](skills/project-coding-workflow/SKILL.md#sửa-bug) cho mọi lỗi hành vi. Khi chưa tái hiện được, tiếp tục chẩn đoán và xin bằng chứng còn thiếu. Sửa chính tả thuần túy vẫn theo Fast Path.
 
 ```mermaid
 flowchart TD
@@ -92,14 +96,14 @@ flowchart TD
     
     %% Tuyến 3
     P2_4 -->|"Được yêu cầu triển khai"| P3["🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)"]
-    B -- "Yêu cầu triển khai hoặc sửa code" --> P3
+    B -- "Triển khai hoặc sửa bug, kể cả bug nhỏ" --> P3
     
     subgraph "5 Bước làm việc Base Code (Kỷ luật & Tinh gọn)"
         P3 --> S1["Bước 1: Khảo sát & Tra cứu nhớ (Context & Recall)<br/>• Tra cứu Agent Memory (recall, memory-discipline)<br/>• Ưu tiên tra Graphify (graph.json) trước khi grep/đọc nhiều file<br/>• Đọc callers và luồng thực tế trước khi sửa"]
         
         S1 --> S2["Bước 2: Thiết kế & Đề xuất (Design & Propose)<br/>• Ponytail: The smallest complete change<br/>• sql-query-tuning: Chặn đứng N+1, tính toán Index<br/>• ducanh-code-rule: Đề xuất phương án & chờ duyệt nếu đổi logic"]
         
-        S2 --> S3["Bước 3: Triển khai tinh gọn (Implementation)<br/>• The shortest working diff (tái sử dụng DTO/Helper có sẵn)<br/>• sql-query-tuning: Giữ Transaction ngắn, không gọi API trong TX<br/>• Viết hoặc chạy lại test hồi quy khi sửa lỗi"]
+        S2 --> S3["Bước 3: Triển khai tinh gọn (Implementation)<br/>• The shortest working diff (tái sử dụng DTO/Helper có sẵn)<br/>• sql-query-tuning: Giữ Transaction ngắn, không gọi API trong TX<br/>• Tái hiện lỗi trước khi sửa, chạy lại cùng ca sau khi sửa"]
         
         S3 --> S4["Bước 4: Kiểm chứng & Bảo mật (Review & Verification)<br/>• ponytail-review: Soi Logic, Tải và xóa code thừa<br/>• security-audit: Diệt SQL Injection, chặn BOLA/IDOR, ẩn Secret<br/>• verification-before-completion: Chạy lệnh build/compile thực tế"]
         
@@ -120,7 +124,7 @@ flowchart TD
 3. **🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)**
    * **Bước 1 (Recall & Graphify)** — Xác minh repo, nhánh/base và thay đổi sẵn có. Đọc Agent Memory, ưu tiên tra `graphify-out/graph.json` (nếu có), đối chiếu README, đặc tả, cách triển khai gần nhất và caller.
    * **Bước 2 (Design & Propose)** — Mở `ponytail` (mặc định `full`) và `ducanh-code-rule`, ưu tiên tái sử dụng, giải thích khi cần tạo mới. Áp dụng `sql-query-tuning` khi sửa truy vấn và chờ phê duyệt nếu thay đổi logic.
-   * **Bước 3 (Implementation):** Chọn phương án ngắn gọn nhất (`shortest working diff`), chia module/package đúng trách nhiệm, viết hoặc dùng lại test hồi quy khi sửa lỗi.
+   * **Bước 3 (Implementation)** — Chọn phương án ngắn gọn nhất (`shortest working diff`), chia module/package đúng trách nhiệm. Trước khi sửa bug, xác nhận test hồi quy thất bại đúng nguyên nhân hoặc tái hiện tương đương nếu bị chặn. Sau khi sửa, chạy lại cùng ca và test liên quan.
    * **Bước 4 (Review & Verification)** — Dùng `ponytail-review` và `security-audit` rà toàn bộ diff, kể cả phần đã stage, file mới, caller và tài liệu. Chạy test và build/compile phù hợp, đối chiếu kết quả với tiêu chí nghiệm thu (`verification-before-completion`).
    * **Bước 5 (Commit & Remember):** Soạn Git commit message chuẩn quốc tế (`conventional-commits`), lưu bài học/quyết định vào Agent Memory (`remember`).
 

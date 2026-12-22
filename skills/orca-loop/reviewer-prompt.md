@@ -11,7 +11,7 @@ Hãy đọc trực tiếp các file mã nguồn thật trong worktree và lần 
 1. **Trục 1 — Spec & Local Rules:**
    - Thay đổi có đáp ứng đầy đủ mọi yêu cầu trong `{{SCOPE}}`, tài liệu SRS trong `.local-rules/` (nếu có), `AGENTS.md`/`CLAUDE.md`/`GLOSSARY.md` không? Đối chiếu từng yêu cầu với code, test và tài liệu. Kiểm tra mâu thuẫn, thiếu sót, ca biên, lỗi, quyền và tiêu chí nghiệm thu. Phân biệt kế hoạch với lỗi hiện tại.
    - Có bảo toàn nguyên vẹn contract API/JSON, mã lỗi, DTO dùng chung, schema DB và logic module Core ngoài phạm vi yêu cầu không? Thư mục `.local-rules/` có giữ nguyên trạng (không bị sửa/redline/stage) không?
-   - Đối chiếu thay đổi test với chính sách đã giao cho worker ({{TEST_POLICY}}). Nếu yêu cầu regression test, kiểm tra test gọi code thật và bao phủ hành vi đã sửa.
+   - Đối chiếu thay đổi test với chính sách đã giao cho worker ({{TEST_POLICY}}). Với mọi bug, kiểm tra bằng chứng tái hiện trên bản chưa sửa và kết quả cùng ca sau khi sửa. Nếu có test hồi quy, kiểm tra test gọi code thật và bao phủ hành vi đã sửa. Nêu rõ nếu thiếu bằng chứng.
 
 2. **Trục 2 — Code Quality & Database (`ponytail-review` + `ducanh-code-rule` + `sql-query-tuning`):**
    - Logic nghiệp vụ, null/empty/scale tiền tệ, trạng thái biên và luồng lỗi có chính xác không?
