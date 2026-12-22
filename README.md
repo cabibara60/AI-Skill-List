@@ -68,7 +68,15 @@ Câu hỏi, điều tra và review mặc định **chỉ đọc**. Đối chiế
 
 Khi review và trước khi triển khai theo [đặc tả Excel hoặc Word](skills/project-coding-workflow/SKILL.md#đối-chiếu-đặc-tả-excel-và-word), kiểm tra đúng phiên bản, cả phần gạch ngang trong cùng ô hoặc đoạn văn, comments, Track Changes và chú giải màu. Dẫn `sheet!ô` hoặc mục Word cho phần còn hiệu lực và phần đã bỏ. Nếu chỉ có văn bản thuần hoặc chưa rõ, lấy bản gốc hoặc hỏi xác nhận trước khi kết luận hay sửa phần phụ thuộc.
 
+Với dự án hoặc nền tảng mới, chốt [thiết kế tổng thể](skills/project-coding-workflow/SKILL.md#thiết-kế-tổng-thể-trước-khi-dựng-khung) trong `DESIGN.md` hoặc tài liệu tương đương và chờ chủ dự án duyệt trước khi dựng khung. Chỉ backend thì bỏ qua phần UI. Full-stack dùng chung hợp đồng API. Với sửa đổi nhỏ, dùng lại mẫu của dự án và dẫn nguồn, không cần thêm tài liệu hay vòng duyệt thiết kế.
+
 Khi sửa giao diện, xem [nhóm UI và frontend](#ui-và-frontend) và [quy tắc dùng skill `a2ui` trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow).
+
+Dùng `impeccable` theo [quy trình thiết kế và kiểm chứng giao diện](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện). Dự án UI mới cần thống nhất hướng thiết kế và được chủ dự án duyệt prototype trước khi triển khai toàn bộ. Dự án đã có UI ưu tiên tái sử dụng quy ước và component hiện có.
+
+Sau khi sửa UI web, mở trình duyệt, chạy luồng thực với `webapp-testing`, chụp ảnh desktop, tablet, mobile và rà khả năng tiếp cận với `web-design-guidelines`. Nếu thiếu skill, kiểm tra tương đương bằng công cụ sẵn có và báo giới hạn, không tự cài thêm.
+
+**Sửa bug nhỏ → Xác nhận lỗi → Tái hiện được lỗi → Sửa → Test**. Áp dụng [quy trình sửa bug](skills/project-coding-workflow/SKILL.md#sửa-bug) cho mọi lỗi hành vi. Khi chưa tái hiện được, tiếp tục chẩn đoán và xin bằng chứng còn thiếu. Sửa chính tả thuần túy vẫn theo Fast Path.
 
 ```mermaid
 flowchart TD
@@ -88,14 +96,14 @@ flowchart TD
     
     %% Tuyến 3
     P2_4 -->|"Được yêu cầu triển khai"| P3["🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)"]
-    B -- "Yêu cầu triển khai hoặc sửa code" --> P3
+    B -- "Triển khai hoặc sửa bug, kể cả bug nhỏ" --> P3
     
     subgraph "5 Bước làm việc Base Code (Kỷ luật & Tinh gọn)"
         P3 --> S1["Bước 1: Khảo sát & Tra cứu nhớ (Context & Recall)<br/>• Tra cứu Agent Memory (recall, memory-discipline)<br/>• Ưu tiên tra Graphify (graph.json) trước khi grep/đọc nhiều file<br/>• Đọc callers và luồng thực tế trước khi sửa"]
         
         S1 --> S2["Bước 2: Thiết kế & Đề xuất (Design & Propose)<br/>• Ponytail: The smallest complete change<br/>• sql-query-tuning: Chặn đứng N+1, tính toán Index<br/>• ducanh-code-rule: Đề xuất phương án & chờ duyệt nếu đổi logic"]
         
-        S2 --> S3["Bước 3: Triển khai tinh gọn (Implementation)<br/>• The shortest working diff (tái sử dụng DTO/Helper có sẵn)<br/>• sql-query-tuning: Giữ Transaction ngắn, không gọi API trong TX<br/>• Viết hoặc chạy lại test hồi quy khi sửa lỗi"]
+        S2 --> S3["Bước 3: Triển khai tinh gọn (Implementation)<br/>• The shortest working diff (tái sử dụng DTO/Helper có sẵn)<br/>• sql-query-tuning: Giữ Transaction ngắn, không gọi API trong TX<br/>• Tái hiện lỗi trước khi sửa, chạy lại cùng ca sau khi sửa"]
         
         S3 --> S4["Bước 4: Kiểm chứng & Bảo mật (Review & Verification)<br/>• ponytail-review: Soi Logic, Tải và xóa code thừa<br/>• security-audit: Diệt SQL Injection, chặn BOLA/IDOR, ẩn Secret<br/>• verification-before-completion: Chạy lệnh build/compile thực tế"]
         
@@ -116,7 +124,7 @@ flowchart TD
 3. **🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)**
    * **Bước 1 (Recall & Graphify)** — Xác minh repo, nhánh/base và thay đổi sẵn có. Đọc Agent Memory, ưu tiên tra `graphify-out/graph.json` (nếu có), đối chiếu README, đặc tả, cách triển khai gần nhất và caller.
    * **Bước 2 (Design & Propose)** — Mở `ponytail` (mặc định `full`) và `ducanh-code-rule`, ưu tiên tái sử dụng, giải thích khi cần tạo mới. Áp dụng `sql-query-tuning` khi sửa truy vấn và chờ phê duyệt nếu thay đổi logic.
-   * **Bước 3 (Implementation):** Chọn phương án ngắn gọn nhất (`shortest working diff`), chia module/package đúng trách nhiệm, viết hoặc dùng lại test hồi quy khi sửa lỗi.
+   * **Bước 3 (Implementation)** — Chọn phương án ngắn gọn nhất (`shortest working diff`), chia module/package đúng trách nhiệm. Trước khi sửa bug, xác nhận test hồi quy thất bại đúng nguyên nhân hoặc tái hiện tương đương nếu bị chặn. Sau khi sửa, chạy lại cùng ca và test liên quan.
    * **Bước 4 (Review & Verification)** — Dùng `ponytail-review` và `security-audit` rà toàn bộ diff, kể cả phần đã stage, file mới, caller và tài liệu. Chạy test và build/compile phù hợp, đối chiếu kết quả với tiêu chí nghiệm thu (`verification-before-completion`).
    * **Bước 5 (Commit & Remember):** Soạn Git commit message chuẩn quốc tế (`conventional-commits`), lưu bài học/quyết định vào Agent Memory (`remember`).
 
@@ -132,6 +140,8 @@ Chọn một dòng theo việc cần làm. Mỗi skill có tên gọi và cách 
 |---|---|---|:---:|
 | [A2UI](https://a2ui.org/) | Theo [workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow), đọc trước khi sửa UI. Giữ component hiện có cho màn hình thường. Tích hợp A2UI khi agent cần tạo thẻ hoặc biểu mẫu lúc chạy. | AI tự dùng theo workflow hoặc `$a2ui` | 2026-12-03 |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Thiết kế màn hình, đánh giá luồng thao tác, chỉnh bố cục, kiểu chữ và khả năng sử dụng trên màn hình nhỏ. | AI có thể tự chọn. Gọi `$impeccable init` lần đầu, rồi `$impeccable critique checkout` để đánh giá. | 2026-09-16 |
+| [Webapp Testing](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) | Chạy luồng thực trên trình duyệt với Playwright và chụp ảnh màn hình sau khi sửa UI web. | AI tự dùng theo workflow hoặc `$webapp-testing` | 2026-12-22 |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Rà giao diện web và khả năng tiếp cận, gồm nhãn và thứ tự focus của biểu mẫu. | AI tự dùng khi review UI web hoặc `$web-design-guidelines` | 2026-12-22 |
 | [Unslop](https://github.com/heydamir/unslop) | Rà một màn hình có vẻ rập khuôn, tìm phần trang trí thừa, chữ khó đọc hoặc khoảng cách lệch và đề xuất hướng sửa theo sản phẩm. | AI có thể tự chọn hoặc gọi `$unslop` kèm màn hình. | 2026-12-22 |
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Tra HTML, CSS, Web API và khả năng hỗ trợ của trình duyệt trước khi viết JavaScript thay cho tính năng có sẵn. | AI tự dùng khi sửa web phía trình duyệt hoặc `$modern-web-guidance` | 2026-11-25 |
 | [The Replica](https://github.com/Jakeschincariol/replica-skill) | [Bộ 11 skill](GOI-SKILL-THU-CONG.md#the-replica) gồm `replica-recon` để khảo sát, `replica-design` để định nghĩa màu, chữ và component, `replica-build` để dựng màn hình và `replica-test` để thử luồng. | Gọi theo bước, ví dụ `$replica-design` hoặc `$replica-test`. | 2026-12-04 |
@@ -147,6 +157,8 @@ Chạy **một dòng** trong terminal ở thư mục dự án. Với [Skills CLI
 ```bash
 npx skills add a2ui-project/a2ui --skill a2ui -a codex
 npx impeccable install --providers=codex --scope=project
+npx skills add anthropics/skills --skill webapp-testing -a codex
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex
 npx skills add heydamir/unslop --skill unslop -a codex
 npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a codex
 npx skills add Jakeschincariol/replica-skill --skill replica-design -a codex

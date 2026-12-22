@@ -112,6 +112,8 @@ Cần kết nối [Agent Memory qua MCP](README.md#agent-memory-dịch-vụ-mcp-
 |---|---|
 | [A2UI](https://github.com/a2ui-project/a2ui/blob/main/skills/a2ui/SKILL.md) cho giao diện do agent tạo khi ứng dụng đang chạy | `$a2ui Thiết kế thẻ chọn giờ hẹn do agent gửi về, hiển thị bằng component có sẵn của ứng dụng.` |
 | [Impeccable](https://github.com/pbakaus/impeccable#how-it-works) thiết lập ngữ cảnh sản phẩm một lần mỗi dự án, ghi `PRODUCT.md` | `$impeccable init` |
+| Kiểm tra luồng web trên trình duyệt | `$webapp-testing Thử đặt lịch bằng dữ liệu thử nghiệm. Chụp và kiểm tra ảnh desktop, tablet, mobile.` |
+| Rà giao diện và khả năng tiếp cận | `$web-design-guidelines Chỉ review biểu mẫu đặt lịch, kiểm tra nhãn, thứ tự focus và độ tương phản.` |
 | Nhận xét UX trước khi chỉnh sửa | `$impeccable critique Luồng thanh toán trên điện thoại` |
 | Kiểm tra chất lượng kỹ thuật | `$impeccable audit Form đăng ký` |
 | Tinh chỉnh trước khi phát hành | `$impeccable polish Trang cài đặt tài khoản` |
@@ -152,11 +154,15 @@ Trong Claude Code, dùng `/replica-test` khi cài trực tiếp hoặc `/replica
 
 ## Skill tự kích hoạt
 
+Với dự án mới, xem [thiết kế tổng thể trước khi dựng khung](skills/project-coding-workflow/SKILL.md#thiết-kế-tổng-thể-trước-khi-dựng-khung). Nếu `DESIGN.md` đã dành cho giao diện, giữ nguyên tệp đó và liên kết từ tài liệu kiến trúc. `PRODUCT.md` của Impeccable ghi bối cảnh sản phẩm.
+
 Với các skill còn lại trong danh mục, có thể mô tả kết quả cần đạt. Các ví dụ dưới đây dùng `$` để chọn rõ một skill nếu cần. Mỗi dòng trong ô ví dụ là một yêu cầu riêng.
 
 | Công việc | Ví dụ chỉ định trong Codex |
 |---|---|
 | Quy trình và quy tắc nội bộ | `$project-coding-workflow Khảo sát thay đổi địa chỉ giao hàng.`<br>`$ducanh-code-rule Tách phần kiểm tra địa chỉ để dùng chung.` |
+| Chốt thiết kế backend trước khi viết code | `$project-coding-workflow Đề xuất thiết kế dịch vụ đặt lịch trong DESIGN.md hoặc tài liệu hiện có. Dẫn nguồn hợp đồng API, nêu quyền và cách xử lý hai yêu cầu trùng giờ. Chờ tôi duyệt trước khi dựng khung.` |
+| Sửa bug nhỏ | `$project-coding-workflow Bộ lọc mất ngày khi tải lại. Xác nhận và tái hiện trước khi sửa. Nếu chưa tái hiện được, báo trở ngại và hỏi tôi dữ liệu còn thiếu. Sau khi sửa, chạy lại cùng ca và test liên quan.` |
 | Truy vấn, quyền truy cập và commit | `$sql-query-tuning Tìm nguyên nhân truy vấn danh sách đơn hàng chậm.`<br>`$security-audit Kiểm tra phân quyền đọc đơn hàng.`<br>`$conventional-commits Soạn thông điệp commit cho diff hiện tại.` |
 | Làm rõ ý tưởng và thử nghiệm | `$brainstorming Đề xuất cách nhắc lịch hẹn.`<br>`$grilling Hỏi tôi về ngoại lệ khi đổi lịch.`<br>`$domain-modeling Thống nhất thuật ngữ ca và lịch hẹn.`<br>`$prototype Dựng bản thử bộ chọn giờ để so sánh hai cách nhập.` |
 | Tìm lỗi, viết test và kiểm chứng | `$systematic-debugging Tái hiện lỗi lệch ngày hẹn.`<br>`$test-driven-development Viết test thất bại trước khi sửa lỗi.`<br>`$verification-before-completion Chạy lại kiểm tra và báo kết quả thực tế.` |
