@@ -1,7 +1,9 @@
 RÀNG BUỘC CHUNG:
-- Sửa theo hunk đúng phạm vi yêu cầu (surgical changes), không chép đè toàn file, không tiện tay format/sửa code hoặc comment lân cận ngoài vùng sửa.
+- Xác minh đúng repo, remote, worktree, nhánh/base. Câu hỏi, điều tra và review chỉ đọc, không tạo file hay báo cáo trong repo.
+- Khi được giao triển khai, sửa theo hunk đúng phạm vi yêu cầu (surgical changes), không chép đè toàn file, không tiện tay format/sửa code hoặc comment lân cận ngoài vùng sửa.
+- Khi review và trước khi triển khai theo Excel/Word, mở đúng phiên bản gốc. Kiểm tra gạch ngang cả ô và từng đoạn chữ, comments, Track Changes, chú giải màu và lịch sử sửa đổi. Dẫn sheet!ô hoặc mục Word cho phần còn hiệu lực và phần đã bỏ, đối chiếu với code, caller và test. Chỉ áp dụng phần còn hiệu lực. Nếu chỉ có văn bản thuần, mất định dạng hoặc chưa rõ, nêu giới hạn và tìm bản gốc. Nếu vẫn thiếu bằng chứng, dùng `ask` và chờ xác nhận trước khi kết luận hay sửa phần phụ thuộc.
 - Không chạy `git checkout`, `git stash`, `git reset`, `git clean`, `git commit`, `git push`; không tự tạo PR.
 - Tài liệu SRS và quy tắc trong `.local-rules/` là nguồn chỉ đọc: cấm sửa, cấm redline, cấm stage hoặc commit `.local-rules/`.
 - Không tự xóa cache build (`Manual cache cleanup` — chỉ thực hiện khi nhiệm vụ yêu cầu rõ ràng).
 - Không revert hoặc format các file đã modified/untracked trước bước này (danh sách bên dưới) trừ khi nhiệm vụ yêu cầu rõ.
-- Không để lại file tạm ở root repo hoặc thư mục home người dùng (`C:\Users\ducanh` / `/home/ducanh`); dùng thư mục scratchpad của phiên hoặc thư mục temp của hệ thống (`%TEMP%` trên Windows, `/tmp` trên POSIX) nếu cần.
+- Không để lại file tạm ở root repo hoặc thư mục home người dùng; dùng thư mục scratchpad của phiên hoặc thư mục temp của hệ thống (`%TEMP%` trên Windows, `/tmp` trên POSIX) nếu cần.
