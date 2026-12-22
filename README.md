@@ -6,6 +6,8 @@ Danh mục skill và công cụ mở rộng (MCP) dùng cho các AI coding agent
 
 ## Cách gọi skill nhanh
 
+[Xem hướng dẫn gọi skill thủ công và ví dụ có thể sao chép](GOI-SKILL-THU-CONG.md) · [Chọn skill UI theo công việc](#ui-và-frontend)
+
 Cứ mô tả kết quả bạn muốn. Khi skill đã cài, agent hỗ trợ tự chọn skill và yêu cầu khớp với mô tả, AI có thể tự dùng. Nếu muốn chỉ định chính xác skill, gõ `$tên-skill` trong Codex rồi thêm yêu cầu.
 
 | Mình muốn | Ví dụ câu nhắn | Skill thường dùng |
@@ -66,7 +68,9 @@ Câu hỏi, điều tra và review mặc định **chỉ đọc**. Đối chiế
 
 Khi review và trước khi triển khai theo [đặc tả Excel hoặc Word](skills/project-coding-workflow/SKILL.md#đối-chiếu-đặc-tả-excel-và-word), kiểm tra đúng phiên bản, cả phần gạch ngang trong cùng ô hoặc đoạn văn, comments, Track Changes và chú giải màu. Dẫn `sheet!ô` hoặc mục Word cho phần còn hiệu lực và phần đã bỏ. Nếu chỉ có văn bản thuần hoặc chưa rõ, lấy bản gốc hoặc hỏi xác nhận trước khi kết luận hay sửa phần phụ thuộc.
 
-Khi sửa UI, áp dụng [quy trình thiết kế và kiểm chứng giao diện](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện) với `impeccable` và giữ [phạm vi dùng `a2ui`](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow). Dự án UI mới cần thống nhất hướng thiết kế, ghi vào `DESIGN.md` hoặc tài liệu tương đương và được chủ dự án duyệt prototype trước khi triển khai toàn bộ. Dự án đã có UI ưu tiên tái sử dụng quy ước và component hiện có.
+Khi sửa giao diện, xem [nhóm UI và frontend](#ui-và-frontend) và [quy tắc dùng skill `a2ui` trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow).
+
+Dùng `impeccable` theo [quy trình thiết kế và kiểm chứng giao diện](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện). Dự án UI mới cần thống nhất hướng thiết kế, ghi vào `DESIGN.md` hoặc tài liệu tương đương và được chủ dự án duyệt prototype trước khi triển khai toàn bộ. Dự án đã có UI ưu tiên tái sử dụng quy ước và component hiện có.
 
 Sau khi sửa UI web, mở trình duyệt, chạy luồng thực với `webapp-testing`, chụp ảnh desktop, tablet, mobile và rà khả năng tiếp cận với `web-design-guidelines`. Nếu thiếu skill, kiểm tra tương đương bằng công cụ sẵn có và báo giới hạn, không tự cài thêm.
 
@@ -111,7 +115,7 @@ flowchart TD
 
 2. **💡 Tuyến 2: Lên ý tưởng & Mài sắc yêu cầu (Ideation & Discovery)**
    * Áp dụng khi yêu cầu còn sơ khởi, mở, cần bàn bạc giải pháp kiến trúc.
-   * Dùng [`grilling`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) để bóc tách cây quyết định, [`domain-modeling`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) thống nhất thực thể/thuật ngữ, [`prototype`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) thử nghiệm cảm giác dùng, và [`to-spec`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) chốt lại bài toán.
+   * Dùng [`grilling`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) để bóc tách cây quyết định, [`domain-modeling`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) thống nhất thực thể/thuật ngữ, [`prototype`](#3-skill--công-cụ-từ-nguồn-bên-ngoài) thử nghiệm cảm giác dùng, rồi [gọi `$to-spec`](GOI-SKILL-THU-CONG.md#matt-pocock) khi muốn ghi đặc tả vào hệ thống quản lý công việc.
 
 3. **🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)**
    * **Bước 1 (Recall & Graphify)** — Xác minh repo, nhánh/base và thay đổi sẵn có. Đọc Agent Memory, ưu tiên tra `graphify-out/graph.json` (nếu có), đối chiếu README, đặc tả, cách triển khai gần nhất và caller.
@@ -124,31 +128,95 @@ flowchart TD
 
 ## 3. Skill & Công cụ từ nguồn bên ngoài
 
-Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Các link dưới đây dẫn tới tài liệu chính chủ để theo dõi cách cài và cập nhật của từng dự án:
+### UI và frontend
+
+Chọn một dòng theo việc cần làm. Mỗi skill có tên gọi và cách cài riêng. [Ví dụ cho từng skill UI](GOI-SKILL-THU-CONG.md#ui-và-frontend) dùng cú pháp của Codex.
+
+| Skill và nguồn | Dùng khi nào | Cách gọi trong Codex | Ngày thêm |
+|---|---|---|:---:|
+| [A2UI](https://a2ui.org/) | Theo [workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow), đọc trước khi sửa UI. Giữ component hiện có cho màn hình thường. Tích hợp A2UI khi agent cần tạo thẻ hoặc biểu mẫu lúc chạy. | AI tự dùng theo workflow hoặc `$a2ui` | 2026-12-03 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Thiết kế màn hình, đánh giá luồng thao tác, chỉnh bố cục, kiểu chữ và khả năng sử dụng trên màn hình nhỏ. | AI có thể tự chọn. Gọi `$impeccable init` lần đầu, rồi `$impeccable critique checkout` để đánh giá. | 2026-09-16 |
+| [Webapp Testing](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) | Chạy luồng thực trên trình duyệt với Playwright và chụp ảnh màn hình sau khi sửa UI web. | AI tự dùng theo workflow hoặc `$webapp-testing` | 2026-12-22 |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Rà giao diện web và khả năng tiếp cận, gồm nhãn và thứ tự focus của biểu mẫu. | AI tự dùng khi review UI web hoặc `$web-design-guidelines` | 2026-12-22 |
+| [Unslop](https://github.com/heydamir/unslop) | Rà một màn hình có vẻ rập khuôn, tìm phần trang trí thừa, chữ khó đọc hoặc khoảng cách lệch và đề xuất hướng sửa theo sản phẩm. | AI có thể tự chọn hoặc gọi `$unslop` kèm màn hình. | 2026-12-22 |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Tra HTML, CSS, Web API và khả năng hỗ trợ của trình duyệt trước khi viết JavaScript thay cho tính năng có sẵn. | AI tự dùng khi sửa web phía trình duyệt hoặc `$modern-web-guidance` | 2026-11-25 |
+| [The Replica](https://github.com/Jakeschincariol/replica-skill) | [Bộ 11 skill](GOI-SKILL-THU-CONG.md#the-replica) gồm `replica-recon` để khảo sát, `replica-design` để định nghĩa màu, chữ và component, `replica-build` để dựng màn hình và `replica-test` để thử luồng. | Gọi theo bước, ví dụ `$replica-design` hoặc `$replica-test`. | 2026-12-04 |
+| [Anatomy](https://github.com/wheresryan22/anatomy) | Minh họa nguyên lý hoạt động bằng hình SVG đẳng cự tương tác, có thể thêm hiệu ứng WebGL. | AI có thể tự chọn khi cần hình giải thích hoặc gọi `$anatomy`. | 2026-12-22 |
+| [Pixelcore](https://github.com/xikhar/pixelcore) | Vẽ màn hình, cảnh tĩnh hoặc hoạt ảnh theo phong cách pixel art. [Skill `pixelcore`](https://github.com/xikhar/pixelcore/blob/main/skills/pixelcore/SKILL.md) đi kèm thư viện dựng hình WebGL2. | Mô tả hình pixel art hoặc gọi `$pixelcore` nếu Codex đã nhận skill. | 2026-12-22 |
+
+**Anatomy và Pixelcore** là skill đồ họa. Các thư viện dựng hình đi kèm không có lệnh gọi skill riêng. Để kiểm tra giao diện đang chạy, dùng [Chrome DevTools hoặc Playwright qua MCP](#bộ-công-cụ-mcp-cho-web--frontend-chrome-devtools--playwright).
+
+#### Cài riêng cho Codex trong dự án
+
+Chạy **một dòng** trong terminal ở thư mục dự án. Với [Skills CLI](https://github.com/vercel-labs/skills), thêm `-g` nếu muốn dùng ở mọi dự án. Với [trình cài Impeccable](https://github.com/pbakaus/impeccable#installation), chọn phạm vi bằng `--scope`.
+
+```bash
+npx skills add a2ui-project/a2ui --skill a2ui -a codex
+npx impeccable install --providers=codex --scope=project
+npx skills add anthropics/skills --skill webapp-testing -a codex
+npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex
+npx skills add heydamir/unslop --skill unslop -a codex
+npx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance -a codex
+npx skills add Jakeschincariol/replica-skill --skill replica-design -a codex
+npx skills add wheresryan22/anatomy --skill anatomy -a codex
+npx skills add xikhar/pixelcore --skill pixelcore -a codex
+```
+
+- [A2UI](https://a2ui.org/get-help/) có thể cài cho mọi dự án bằng `npx skills add a2ui-project/a2ui --skill a2ui --global --agent codex`.
+- [Unslop](https://github.com/heydamir/unslop#install) cũng hỗ trợ [cài trực tiếp trong chat Codex](GOI-SKILL-THU-CONG.md#cài-unslop-trong-codex).
+- Với The Replica, thay `replica-design` bằng tên bước cần cài. Để cài cả bộ cho mọi dự án, dùng `npx skills add Jakeschincariol/replica-skill --skill "*" -a codex -g`.
+
+<details>
+<summary>Các cách cài khác và lệnh tra cứu Modern Web Guidance</summary>
+
+1. **Cài bằng trình hướng dẫn (Node.js 22 trở lên)**
+   ```bash
+   npx modern-web-guidance@latest install
+   ```
+
+2. **Cài bằng Skills CLI cho Codex hoặc Antigravity**
+   ```bash
+   npx skills add GoogleChrome/modern-web-guidance -a codex -g
+   npx skills add GoogleChrome/modern-web-guidance -a antigravity -g
+   ```
+
+3. **Cài plugin cho từng agent**
+   ```bash
+   # Antigravity CLI
+   agy plugin install https://github.com/GoogleChrome/modern-web-guidance
+
+   # Claude Code
+   claude plugin marketplace add GoogleChrome/modern-web-guidance
+   claude plugin install modern-web-guidance@googlechrome
+   ```
+
+4. **Tra cứu hoặc quét mã web cũ mà không cần cài skill**
+   ```bash
+   npx modern-web-guidance@latest search "animate a dialog modal backdrop"
+   npx modern-web-guidance@latest legacy-scan .
+   ```
+
+</details>
+
+### Các skill và công cụ khác
 
 | Nguồn | Skill tiêu biểu | Hướng dẫn cài chính chủ | Ngày thêm | Khi nào AI tự dùng / gọi tay | Ví dụ câu nhắn |
 |---|---|---|:---:|---|---|
-| [ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-review` (Triết lý Lazy Senior Dev) | [README](https://github.com/DietrichGebert/ponytail#readme) | 2026-09-16 | **AI tự dùng** khi cần thay đổi code gọn, review diff hoặc audit repo theo yêu cầu. | Review diff này, chỉ ra logic sai và phần code có thể bỏ. (`ponytail-review`) |
-| [superpowers](https://github.com/obra/superpowers) | `brainstorming`, `systematic-debugging`, `test-driven-development` | [README](https://github.com/obra/superpowers#readme) · [Cài cho Codex](https://github.com/obra/superpowers#codex-cli) | 2026-09-16 | **AI tự dùng** theo giai đoạn, như làm rõ yêu cầu, debug, TDD hoặc tự triển khai plan. Yêu cầu giao việc rõ nếu muốn dùng subagent. | Tái hiện lỗi bằng một test thất bại rồi sửa đến khi test pass. (`test-driven-development`) |
-| [impeccable](https://github.com/pbakaus/impeccable) | Thiết kế, review và cải thiện giao diện frontend | [README](https://github.com/pbakaus/impeccable#readme) | 2026-09-16 | **AI tự dùng** khi thiết kế, chỉnh sửa hoặc review UI/UX. | Chỉnh trang đăng ký để dễ đọc và thao tác trên điện thoại. |
-| [caveman](https://github.com/JuliusBrussee/caveman) | `caveman`, `caveman-commit`, `caveman-compress` | [README](https://github.com/JuliusBrussee/caveman#readme) | 2026-09-16 | **AI tự dùng** khi bạn yêu cầu trả lời ngắn hoặc soạn commit message. **Gọi tay** `$caveman-compress` khi muốn nén một file hướng dẫn. | Tóm tắt lỗi này trong 3 dòng. / `$caveman-compress` Nén file hướng dẫn này. |
-| [vercel-skills](https://github.com/vercel-labs/skills) | `find-skills`; CLI khám phá và cài skill | [README](https://github.com/vercel-labs/skills#readme) | 2026-09-16 | **AI tự dùng** `find-skills` khi cần tìm skill. **Công cụ** Skills CLI để cài skill đã chọn. | Tìm giúp anh một skill để review accessibility. |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-review` (Triết lý Lazy Senior Dev) | [README](https://github.com/DietrichGebert/ponytail/blob/main/README.md) | 2026-09-16 | **AI tự dùng** khi cần thay đổi code gọn, review diff hoặc audit repo theo yêu cầu. | Review diff này, chỉ ra logic sai và phần code có thể bỏ. (`ponytail-review`) |
+| [superpowers](https://github.com/obra/superpowers) | `brainstorming`, `systematic-debugging`, `test-driven-development` | [README](https://github.com/obra/superpowers/blob/main/README.md) · [Cài cho Codex](https://github.com/obra/superpowers#codex-cli) | 2026-09-16 | **AI tự dùng** theo giai đoạn, như làm rõ yêu cầu, debug, TDD hoặc tự triển khai plan. Yêu cầu giao việc rõ nếu muốn dùng subagent. | Tái hiện lỗi bằng một test thất bại rồi sửa đến khi test pass. (`test-driven-development`) |
+| [caveman](https://github.com/JuliusBrussee/caveman) | `caveman`, `caveman-commit`, `caveman-compress` | [README](https://github.com/JuliusBrussee/caveman/blob/main/README.md) | 2026-09-16 | **AI tự dùng** khi bạn muốn câu trả lời hoặc commit message ngắn. **Gọi tay** `$caveman-compress` kèm đường dẫn để nén tệp. | `$caveman-compress ./TODO.md` |
+| [vercel-skills](https://github.com/vercel-labs/skills) | `find-skills`; CLI khám phá và cài skill | [README](https://github.com/vercel-labs/skills/blob/main/README.md) | 2026-09-16 | **AI tự dùng** `find-skills` khi cần tìm skill. **Công cụ** Skills CLI để cài skill đã chọn. | Tìm giúp anh một skill để review accessibility. |
 | [Agent Memory](https://github.com/rohitg00/agentmemory) | Bộ nhớ lâu dài qua MCP: `memory-discipline`, `recall`, `remember`, `forget` | [Cài dịch vụ](https://github.com/rohitg00/agentmemory#install) · [Kết nối agent](https://github.com/rohitg00/agentmemory#other-agents) | 2026-10-14 | **AI tự dùng** khi workflow cần đọc hoặc lưu quyết định, nếu đã kết nối MCP. Chỉ định rõ mục cần quên khi muốn xóa. | Tìm lại quyết định về phân trang rồi lưu phương án team vừa chốt. |
-| [Matt Pocock Skills](https://github.com/mattpocock/skills) | `domain-modeling`, `to-spec`, `grilling`, `code-review`, `retro` | [Hướng dẫn chính chủ](https://github.com/mattpocock/skills#readme) | 2026-10-26 | **AI tự dùng** khi cần làm rõ yêu cầu, mô hình miền hoặc viết spec. **Gọi tay** `$retro` khi muốn nhìn lại một phiên làm việc. | Chuyển trao đổi này thành spec. / `$retro` Nhìn lại phiên làm việc này. |
-| [graphify](https://github.com/Graphify-Labs/graphify) | Biến codebase, docs, schema thành knowledge graph (`/graphify`); ưu tiên tra đồ thị cục bộ trước khi đọc code để tiết kiệm token | [README](https://github.com/Graphify-Labs/graphify#readme) | 2026-10-28 | **AI tự dùng** (ưu tiên tra `graph.json` trước khi `grep`/đọc nhiều file khi repo có đồ thị). Gọi `$graphify` khi muốn tạo/cập nhật graph cho một thư mục cụ thể. | Giải thích module thanh toán phụ thuộc module nào. / `$graphify` Tạo graph cho `src/`. |
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | `domain-modeling`, `grilling`, `code-review`, `to-spec`, `retro` | [README](https://github.com/mattpocock/skills/blob/main/README.md) | 2026-10-26 | **AI tự dùng** khi làm rõ yêu cầu hoặc mô hình miền. **Gọi tay** để [thiết lập dự án, đăng đặc tả hoặc tổng kết phiên](GOI-SKILL-THU-CONG.md#matt-pocock). | `$retro` Nhìn lại phiên làm việc này. |
+| [graphify](https://github.com/Graphify-Labs/graphify) | Biến codebase, docs, schema thành knowledge graph (`/graphify`); ưu tiên tra đồ thị cục bộ trước khi đọc code để tiết kiệm token | [README](https://github.com/Graphify-Labs/graphify/blob/v8/README.md) | 2026-10-28 | **AI tự dùng** (ưu tiên tra `graph.json` trước khi `grep`/đọc nhiều file khi repo có đồ thị). Gọi `$graphify` khi muốn tạo/cập nhật graph cho một thư mục cụ thể. | Giải thích module thanh toán phụ thuộc module nào. / `$graphify ./src` |
 | [Context7](https://context7.com) | Tra cứu tài liệu và code example mới nhất theo phiên bản qua MCP (giảm hallucination) | [Tài liệu chính chủ](https://context7.com) | 2026-10-29 | **Công cụ** dùng khi cần tra API, ví dụ hoặc tài liệu theo phiên bản thư viện. | Dùng Context7 tra cách cấu hình CORS theo bản Spring Boot trong repo. |
-| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | MCP Server kết nối Chrome DevTools: inspect DOM, console logs, network cho Web/Frontend | [README](https://github.com/ChromeDevTools/chrome-devtools-mcp#readme) | 2026-10-29 | **Công cụ** dùng khi cần xem DOM, console, network hoặc kiểm chứng hành vi trong Chrome. | Mở trang checkout bằng Chrome DevTools và kiểm tra request lỗi. |
-| [Playwright MCP](https://github.com/microsoft/playwright) | MCP Server tự động hóa browser: test E2E user flows, tương tác UI tự động | [Tài liệu npm](https://www.npmjs.com/package/@playwright/mcp) | 2026-10-29 | **Công cụ** dùng khi cần chạy luồng E2E hoặc tương tác với web để kiểm tra. | Dùng Playwright kiểm tra luồng đăng nhập trên màn hình điện thoại. |
-| [ECC (Everything Claude Code)](https://github.com/affaan-m/everything-claude-code) | Kho tham khảo mẫu: `database-reviewer`, `security-review`, `backend-patterns` | [README](https://github.com/affaan-m/everything-claude-code#readme) | 2026-10-30 | **Công cụ** tham khảo mẫu theo nhu cầu. Cách gọi tùy skill đã cài từ bộ này. | Tham khảo mẫu `database-reviewer` của ECC để review truy vấn này. |
-| [agent-desktop (Vercel Labs)](https://github.com/vercel-labs/agent-desktop) | `agent-desktop`, `agent-desktop-windows` (Computer Use cho AI qua OS Accessibility Tree, điều khiển GUI Desktop) | [README](https://github.com/vercel-labs/agent-desktop#readme) | 2026-11-05 | **AI tự dùng** khi cần đọc hoặc thao tác với ứng dụng desktop qua giao diện. | Mở ứng dụng desktop và kiểm tra nút Lưu có khả dụng không. |
-| [Modern Web Guidance (Google Chrome)](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` (Tra cứu ~250 tính năng Web Platform hiện đại: CSS, HTML/DOM, Web API cho Frontend) | [README](https://github.com/GoogleChrome/modern-web-guidance#readme) | 2026-11-25 | **AI tự dùng** trước khi sửa HTML, CSS hoặc JavaScript phía trình duyệt. | Tra cách dùng `dialog` native rồi sửa modal này. |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | MCP Server kết nối Chrome DevTools: inspect DOM, console logs, network cho Web/Frontend | [README](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md) | 2026-10-29 | **Công cụ** dùng khi cần xem DOM, console, network hoặc kiểm chứng hành vi trong Chrome. | Mở trang checkout bằng Chrome DevTools và kiểm tra request lỗi. |
+| [Playwright MCP](https://github.com/microsoft/playwright) | MCP Server tự động hóa browser: test E2E user flows, tương tác UI tự động | [Tài liệu chính chủ](https://github.com/microsoft/playwright-mcp) | 2026-10-29 | **Công cụ** dùng khi cần chạy luồng E2E hoặc tương tác với web để kiểm tra. | Dùng Playwright kiểm tra luồng đăng nhập trên màn hình điện thoại. |
+| [ECC (Everything Claude Code)](https://github.com/affaan-m/everything-claude-code) | Kho tham khảo mẫu: `database-reviewer`, `security-review`, `backend-patterns` | [README](https://github.com/affaan-m/everything-claude-code/blob/main/README.md) | 2026-10-30 | **Công cụ** tham khảo mẫu theo nhu cầu. Cách gọi tùy skill đã cài từ bộ này. | Tham khảo mẫu `database-reviewer` của ECC để review truy vấn này. |
+| [agent-desktop (Vercel Labs)](https://github.com/vercel-labs/agent-desktop) | `agent-desktop`, `agent-desktop-windows` (Computer Use cho AI qua OS Accessibility Tree, điều khiển GUI Desktop) | [README](https://github.com/vercel-labs/agent-desktop/blob/main/README.md) | 2026-11-05 | **AI tự dùng** khi cần đọc hoặc thao tác với ứng dụng desktop qua giao diện. | Mở ứng dụng desktop và kiểm tra nút Lưu có khả dụng không. |
 | [Anthropic Skills — DOCX](https://github.com/anthropics/skills/tree/main/skills/docx) | `docx` (Tạo, đọc, sửa file Word `.docx` chuẩn OOXML kèm Tracked Changes, Comments, gộp runs và XSD Validator chống hỏng file) | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md) · [AgenticSkills](https://agenticskills.io/skills/docx) | 2026-11-25 | **AI tự dùng** khi tạo, đọc hoặc sửa file Word. | Sửa chính tả trong file Word này bằng Track Changes. |
 | [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ luồng nghiệp vụ từ codebase thành sơ đồ HTML tương tác, cho phép xem từng bước và các nhánh xử lý | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 2026-11-29 | **AI tự dùng** khi yêu cầu cần sơ đồ hệ thống, luồng xử lý hoặc dữ liệu. | Vẽ sơ đồ tương tác cho luồng xử lý đơn hàng từ code hiện tại. |
 | [Humanizer](https://github.com/blader/humanizer) | `humanizer` biên tập README, bài viết và thông báo phát hành cho tự nhiên hơn, giữ nguyên dữ kiện và có thể bám theo mẫu văn phong của người viết. | [Cài cho Codex hoặc Claude Code](https://github.com/blader/humanizer#installation) | 2026-12-03 | **AI tự dùng** khi được yêu cầu biên tập văn phong cho tự nhiên hơn. Gọi `$humanizer` khi muốn chỉ định bước biên tập. | `$humanizer` Biên tập release note cho tự nhiên và giữ nguyên dữ kiện. |
-| [A2UI](https://a2ui.org/) | Dùng skill `a2ui` trước khi sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi cần giao diện do agent tạo lúc chạy. [Quy tắc trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow) | [Hướng dẫn cài chính chủ](https://a2ui.org/get-help/) | 2026-12-03 | **AI tự dùng** trước khi sửa giao diện theo workflow của repo. Hướng dẫn tích hợp áp dụng cho UI do agent tạo lúc chạy. | Dùng `$a2ui` để tích hợp thẻ đặt lịch do agent tạo lúc chạy. |
-| [The Replica](https://github.com/Jakeschincariol/replica-skill) | 11 skill cho quy trình khảo sát ứng dụng, thiết kế, xây dựng và kiểm thử, gồm `replica-recon`, `replica-build` và `replica-test` | [README upstream](https://github.com/Jakeschincariol/replica-skill#readme) | 2026-12-04 | Chọn skill theo bước cần làm. Gọi đích danh khi muốn chạy riêng bước khảo sát, triển khai hoặc kiểm thử. | `$replica-test` Kiểm tra luồng đăng nhập của ứng dụng này. |
-| [Anthropic Skills](https://github.com/anthropics/skills) | `webapp-testing` kiểm thử ứng dụng web trên trình duyệt bằng Playwright | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) | 2026-12-22 | **AI tự dùng** để chạy luồng thực và chụp ảnh sau khi sửa UI web. | Kiểm tra luồng đặt hàng ở ba cỡ màn hình. |
-| [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) | `web-design-guidelines` rà soát giao diện web và khả năng tiếp cận | [SKILL.md](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | 2026-12-22 | **AI tự dùng** khi review UI web hoặc sau khi sửa. | Rà nhãn và thứ tự focus của biểu mẫu này. |
 
 ---
 
@@ -168,10 +236,8 @@ Ví dụ cài cho Codex hoặc Antigravity:
 npx skills add DietrichGebert/ponytail --skill ponytail --skill ponytail-review -a codex -g
 npx skills add obra/superpowers --skill systematic-debugging -a codex -g
 npx skills add mattpocock/skills --skill domain-modeling --skill to-spec -a codex -g
-npx skills add Jakeschincariol/replica-skill --skill "*" -a codex -g
 npx skills add rohitg00/agentmemory --skill memory-discipline --skill recall --skill remember -a codex -g
 npx skills add blader/humanizer --global --agent codex
-npx skills add a2ui-project/a2ui --skill a2ui --global --agent codex
 ```
 
 ---
@@ -190,7 +256,7 @@ npx skills add mattpocock/skills -a antigravity -g
 
 `-g` cài ở phạm vi người dùng. Để chỉ cài một vài skill, thêm tên cụ thể, ví dụ `--skill domain-modeling --skill retro --skill code-review`. Nếu dùng Antigravity CLI, thay `antigravity` bằng `antigravity-cli`.
 
-Sau khi cài, mở phiên agent mới để nhận skills. Chạy `/setup-matt-pocock-skills` một lần trong project muốn áp dụng theo [hướng dẫn thiết lập](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md); bước này thiết lập issue tracker, nhãn triage và nơi lưu glossary/ADR cho project đó.
+Sau khi cài, mở phiên agent mới. Để [thiết lập dự án](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md) lần đầu, gọi `$setup-matt-pocock-skills` trong Codex hoặc `/setup-matt-pocock-skills` trong Claude Code. Bước này xác định nơi lưu ticket, nhãn phân loại, glossary và ADR.
 
 ---
 
@@ -285,7 +351,7 @@ graphify gemini install
 
 * **Monorepo nhiều app:** Dùng custom git hook (`post-commit`, `post-merge`, `post-checkout` gọi chung một script sync) để kiểm tra `git diff` theo từng app con và chỉ rebuild `<app>/graphify-out/` của app nào thực sự có thay đổi (nhớ lưu file shell hook bằng line ending `LF` trên Windows).
 
-Khởi tạo thủ công lần đầu trong AI coding tool bằng `/graphify .` để sinh thư mục `graphify-out/` gồm `graph.html` (trực quan hóa tương tác), `GRAPH_REPORT.md` (tóm tắt liên kết và khái niệm chính) và `graph.json` (đồ thị cấu trúc).
+Khởi tạo lần đầu bằng `$graphify .` trong Codex hoặc `/graphify .` trong Claude Code để sinh thư mục `graphify-out/` gồm `graph.html` (trực quan hóa tương tác), `GRAPH_REPORT.md` (tóm tắt liên kết và khái niệm chính) và `graph.json` (đồ thị cấu trúc).
 
 ---
 
@@ -388,41 +454,6 @@ args = ["-y", "@playwright/mcp@latest"]
    # Hoặc trích xuất tài liệu skill trực tiếp từ chính binary đã cài:
    agent-desktop skills get desktop
    agent-desktop skills get windows
-   ```
-
----
-
-### Modern Web Guidance: hướng dẫn Web Platform hiện đại (Google Chrome)
-
-> **Khuyến nghị**: Rất nên cài nếu làm **Web / Frontend**. Bổ trợ trực tiếp cho `impeccable` (thẩm mỹ/UX) bằng chuẩn CSS, HTML và Web API gốc của trình duyệt.
-
-**Modern Web Guidance** (phát triển bởi đội ngũ Google Chrome cùng Edge, Firefox và MDN) khắc phục việc AI viết code web lỗi thời hoặc tự chế nhiều JavaScript/cài thêm thư viện thừa cho những thứ trình duyệt đã hỗ trợ sẵn (như `<dialog>`, Popover API, CSS Container Queries, Anchor Positioning, View Transitions...). AI tự tra cứu on-demand (~250 hướng dẫn CSS/layout, HTML/DOM, JS & Web API) đúng lúc đang code mà không nhồi toàn bộ vào context.
-
-1. **Cài đặt tự động qua CLI (Khuyến nghị):**
-   ```bash
-   npx modern-web-guidance@latest install
-   ```
-
-2. **Cài đặt qua Skills CLI (Codex / Antigravity):**
-   ```bash
-   npx skills add GoogleChrome/modern-web-guidance -a codex -g
-   npx skills add GoogleChrome/modern-web-guidance -a antigravity -g
-   ```
-
-3. **Hoặc cài trực tiếp cho từng Agent / CLI:**
-   ```bash
-   # Antigravity CLI
-   agy plugin install https://github.com/GoogleChrome/modern-web-guidance
-
-   # Claude Code
-   claude plugin marketplace add GoogleChrome/modern-web-guidance
-   claude plugin install modern-web-guidance@googlechrome
-   ```
-
-4. **Tra cứu nhanh hoặc quét code web cũ bằng CLI (không cần cài):**
-   ```bash
-   npx modern-web-guidance@latest search "animate a dialog modal backdrop"
-   npx modern-web-guidance@latest legacy-scan .
    ```
 
 ---
