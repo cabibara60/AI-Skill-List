@@ -2,7 +2,7 @@
 
 [Chọn phạm vi trước khi cài](README.md) · [Ví dụ trong chat](GOI-SKILL-THU-CONG.md) · [Hằng ngày](#hằng-ngày) · [Skill của repo](#skill-của-repo) · [Viết code](#viết-code) · [UI](#ui-và-frontend) · [Công cụ](#công-cụ-và-dịch-vụ)
 
-Chạy lệnh trong terminal. Mỗi dòng cài là một lựa chọn riêng. Ngày trong bảng là ngày thêm vào danh mục. Ô trống nghĩa là chưa ghi ngày.
+Chạy lệnh trong terminal. Mỗi dòng cài là một lựa chọn riêng. Ghi ngày thêm vào danh mục theo dạng `dd-mm-yyyy`, ví dụ `23-12-2026`. Ô trống nghĩa là chưa ghi ngày.
 
 ## Cách chọn bản cài
 
@@ -16,11 +16,11 @@ Chạy lệnh trong terminal. Mỗi dòng cài là một lựa chọn riêng. Ng
 
 | Nguồn | Dùng khi | Hướng dẫn | Ngày thêm |
 |---|---|---|---|
-| [Humanizer](https://github.com/blader/humanizer) | `humanizer` sửa văn phong và giữ dữ kiện. Hướng dẫn gốc viết cho tiếng Anh. | [Cài cho Codex hoặc Claude Code](https://github.com/blader/humanizer#installation) | 2026-12-03 |
-| [DOCX của Anthropic](https://github.com/anthropics/skills/tree/main/skills/docx) | `docx` đọc và sửa Word, gồm nhận xét và Track Changes. | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md) · [AgenticSkills](https://agenticskills.io/skills/docx) | 2026-11-25 |
-| [vercel-skills](https://github.com/vercel-labs/skills) | `find-skills` tìm skill theo nhu cầu. | [README](https://github.com/vercel-labs/skills/blob/main/README.md) | 2026-09-16 |
-| [caveman](https://github.com/JuliusBrussee/caveman) | `caveman` cho câu trả lời ngắn, `caveman-commit` cho thông điệp commit, `caveman-compress` ghi đè tệp. | [README](https://github.com/JuliusBrussee/caveman/blob/main/README.md) | 2026-09-16 |
-| [PDF của Anthropic](https://github.com/anthropics/skills/tree/main/skills/pdf) | Cần trích bảng, ghép hoặc tách trang PDF. | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md) | 2026-12-23 |
+| [Humanizer](https://github.com/blader/humanizer) | `humanizer` sửa văn phong và giữ dữ kiện. Hướng dẫn gốc viết cho tiếng Anh. | [Cài cho Codex hoặc Claude Code](https://github.com/blader/humanizer#installation) | 03-12-2026 |
+| [DOCX của Anthropic](https://github.com/anthropics/skills/tree/main/skills/docx) | `docx` đọc và sửa Word, gồm nhận xét và Track Changes. | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md) · [AgenticSkills](https://agenticskills.io/skills/docx) | 25-11-2026 |
+| [vercel-skills](https://github.com/vercel-labs/skills) | `find-skills` tìm skill theo nhu cầu. | [README](https://github.com/vercel-labs/skills/blob/main/README.md) | 16-09-2026 |
+| [caveman](https://github.com/JuliusBrussee/caveman) | `caveman` cho câu trả lời ngắn, `caveman-commit` cho thông điệp commit, `caveman-compress` ghi đè tệp. | [README](https://github.com/JuliusBrussee/caveman/blob/main/README.md) | 16-09-2026 |
+| [PDF của Anthropic](https://github.com/anthropics/skills/tree/main/skills/pdf) | Cần trích bảng, ghép hoặc tách trang PDF. | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md) | 23-12-2026 |
 
 Chọn dòng tương ứng với việc thường làm. Trước khi dùng `caveman-compress`, đọc [lưu ý về dữ liệu và bản sao](GOI-SKILL-THU-CONG.md#văn-bản-và-tệp).
 
@@ -75,11 +75,11 @@ Kiểm tra Orca CLI, Python và các skill mà chế độ đã chọn sử dụ
 
 | Nguồn | Dùng khi | Hướng dẫn | Ngày thêm |
 |---|---|---|---|
-| [ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail` chọn cách sửa gọn. `ponytail-review` rà diff, `ponytail-audit` rà repo, `ponytail-debt` liệt kê nợ kỹ thuật. | [README](https://github.com/DietrichGebert/ponytail/blob/main/README.md) | 2026-09-16 |
-| [superpowers](https://github.com/obra/superpowers) | `brainstorming` làm rõ ý tưởng, `systematic-debugging` tìm nguyên nhân, `test-driven-development` viết test trước. Còn có các bước lập kế hoạch, triển khai và kiểm chứng. | [README](https://github.com/obra/superpowers/blob/main/README.md) · [Cài cho Codex](https://github.com/obra/superpowers#codex-cli) | 2026-09-16 |
-| [Matt Pocock Skills](https://github.com/mattpocock/skills) | Làm rõ yêu cầu, chia ticket, triển khai và review. | [README](https://github.com/mattpocock/skills/blob/main/README.md) | 2026-10-26 |
-| [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ sơ đồ HTML tương tác từ mã nguồn. | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 2026-11-29 |
-| [ECC (Everything Claude Code)](https://github.com/affaan-m/everything-claude-code) | Nguồn mẫu cho `database-reviewer`, `security-review` và `backend-patterns`. Kiểm tra từng mẫu trước khi dùng. | [README](https://github.com/affaan-m/everything-claude-code/blob/main/README.md) | 2026-10-30 |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail` chọn cách sửa gọn. `ponytail-review` rà diff, `ponytail-audit` rà repo, `ponytail-debt` liệt kê nợ kỹ thuật. | [README](https://github.com/DietrichGebert/ponytail/blob/main/README.md) | 16-09-2026 |
+| [superpowers](https://github.com/obra/superpowers) | `brainstorming` làm rõ ý tưởng, `systematic-debugging` tìm nguyên nhân, `test-driven-development` viết test trước. Còn có các bước lập kế hoạch, triển khai và kiểm chứng. | [README](https://github.com/obra/superpowers/blob/main/README.md) · [Cài cho Codex](https://github.com/obra/superpowers#codex-cli) | 16-09-2026 |
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | Làm rõ yêu cầu, chia ticket, triển khai và review. | [README](https://github.com/mattpocock/skills/blob/main/README.md) | 26-10-2026 |
+| [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ sơ đồ HTML tương tác từ mã nguồn. | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 29-11-2026 |
+| [ECC (Everything Claude Code)](https://github.com/affaan-m/everything-claude-code) | Nguồn mẫu cho `database-reviewer`, `security-review` và `backend-patterns`. Kiểm tra từng mẫu trước khi dùng. | [README](https://github.com/affaan-m/everything-claude-code/blob/main/README.md) | 30-10-2026 |
 
 ```bash
 npx skills add DietrichGebert/ponytail --list
@@ -101,15 +101,15 @@ Với Matt Pocock, đối chiếu [manifest](https://github.com/mattpocock/skill
 
 | Nguồn | Khi cần | Ngày thêm |
 |---|---|---|
-| [A2UI](https://a2ui.org/) | Đọc trước khi sửa UI theo workflow. Chỉ tích hợp A2UI cho giao diện do agent tạo lúc chạy. | 2026-12-03 |
-| [Impeccable](https://github.com/pbakaus/impeccable) | Định hướng thiết kế, nhận xét luồng thao tác và rà chất lượng giao diện. | 2026-09-16 |
-| [Webapp Testing](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) | Chạy luồng thật trên trình duyệt bằng Playwright và chụp ảnh. | 2026-12-22 |
-| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Rà bàn phím, nhãn, trạng thái focus và khả năng tiếp cận. | 2026-12-22 |
-| [Unslop](https://github.com/heydamir/unslop) | Tìm phần trang trí thừa và chỗ khó đọc. | 2026-12-22 |
-| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Kiểm tra HTML, CSS và Web API mà trình duyệt hỗ trợ. | 2026-11-25 |
-| [The Replica](https://github.com/Jakeschincariol/replica-skill) | Chọn [bước cần dùng](GOI-SKILL-THU-CONG.md#the-replica) từ khảo sát đến kiểm thử và phát hành. | 2026-12-04 |
-| [Anatomy](https://github.com/wheresryan22/anatomy) | Minh họa cơ chế bằng SVG tương tác, có thể dùng WebGL. | 2026-12-22 |
-| [Pixelcore](https://github.com/xikhar/pixelcore) | Vẽ pixel art với [skill và thư viện WebGL2](https://github.com/xikhar/pixelcore/blob/main/skills/pixelcore/SKILL.md). | 2026-12-22 |
+| [A2UI](https://a2ui.org/) | Đọc trước khi sửa UI theo workflow. Chỉ tích hợp A2UI cho giao diện do agent tạo lúc chạy. | 03-12-2026 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Định hướng thiết kế, nhận xét luồng thao tác và rà chất lượng giao diện. | 16-09-2026 |
+| [Webapp Testing](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) | Chạy luồng thật trên trình duyệt bằng Playwright và chụp ảnh. | 22-12-2026 |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Rà bàn phím, nhãn, trạng thái focus và khả năng tiếp cận. | 22-12-2026 |
+| [Unslop](https://github.com/heydamir/unslop) | Tìm phần trang trí thừa và chỗ khó đọc. | 22-12-2026 |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Kiểm tra HTML, CSS và Web API mà trình duyệt hỗ trợ. | 25-11-2026 |
+| [The Replica](https://github.com/Jakeschincariol/replica-skill) | Chọn [bước cần dùng](GOI-SKILL-THU-CONG.md#the-replica) từ khảo sát đến kiểm thử và phát hành. | 04-12-2026 |
+| [Anatomy](https://github.com/wheresryan22/anatomy) | Minh họa cơ chế bằng SVG tương tác, có thể dùng WebGL. | 22-12-2026 |
+| [Pixelcore](https://github.com/xikhar/pixelcore) | Vẽ pixel art với [skill và thư viện WebGL2](https://github.com/xikhar/pixelcore/blob/main/skills/pixelcore/SKILL.md). | 22-12-2026 |
 
 Theo [workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow), đọc `a2ui` trước khi sửa giao diện. Giữ component hiện có cho màn hình thường. Với UI mới, thống nhất thiết kế và duyệt bản thử trước khi triển khai đầy đủ. [Kiểm tra giao diện web](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện) bằng `webapp-testing` và `web-design-guidelines`. Nếu thiếu skill, dùng công cụ hiện có để kiểm tra tương đương và báo giới hạn.
 
@@ -157,12 +157,12 @@ claude plugin install modern-web-guidance@googlechrome
 
 | Nguồn | Dùng khi | Hướng dẫn | Ngày thêm |
 |---|---|---|---|
-| [agent-desktop (Vercel Labs)](https://github.com/vercel-labs/agent-desktop) | Đọc và thao tác giao diện ứng dụng qua cây trợ năng. | [README](https://github.com/vercel-labs/agent-desktop/blob/main/README.md) | 2026-11-05 |
-| [Agent Memory](https://github.com/rohitg00/agentmemory) | Lưu và tìm quyết định của dự án. | [Cài dịch vụ](https://github.com/rohitg00/agentmemory#install) · [Kết nối agent](https://github.com/rohitg00/agentmemory#other-agents) | 2026-10-14 |
-| [graphify](https://github.com/Graphify-Labs/graphify) | Tra quan hệ giữa mã nguồn, tài liệu và dữ liệu. | [README](https://github.com/Graphify-Labs/graphify/blob/v8/README.md) | 2026-10-28 |
-| [Context7](https://context7.com) | Tra tài liệu theo phiên bản thư viện. | [Tài liệu chính chủ](https://context7.com) | 2026-10-29 |
-| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Xem DOM, console và yêu cầu mạng trong Chrome. | [README](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md) | 2026-10-29 |
-| [Playwright MCP](https://github.com/microsoft/playwright) | Thử luồng người dùng trên trình duyệt. | [Tài liệu chính chủ](https://github.com/microsoft/playwright-mcp) | 2026-10-29 |
+| [agent-desktop (Vercel Labs)](https://github.com/vercel-labs/agent-desktop) | Đọc và thao tác giao diện ứng dụng qua cây trợ năng. | [README](https://github.com/vercel-labs/agent-desktop/blob/main/README.md) | 05-11-2026 |
+| [Agent Memory](https://github.com/rohitg00/agentmemory) | Lưu và tìm quyết định của dự án. | [Cài dịch vụ](https://github.com/rohitg00/agentmemory#install) · [Kết nối agent](https://github.com/rohitg00/agentmemory#other-agents) | 14-10-2026 |
+| [graphify](https://github.com/Graphify-Labs/graphify) | Tra quan hệ giữa mã nguồn, tài liệu và dữ liệu. | [README](https://github.com/Graphify-Labs/graphify/blob/v8/README.md) | 28-10-2026 |
+| [Context7](https://context7.com) | Tra tài liệu theo phiên bản thư viện. | [Tài liệu chính chủ](https://context7.com) | 29-10-2026 |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Xem DOM, console và yêu cầu mạng trong Chrome. | [README](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md) | 29-10-2026 |
+| [Playwright MCP](https://github.com/microsoft/playwright) | Thử luồng người dùng trên trình duyệt. | [Tài liệu chính chủ](https://github.com/microsoft/playwright-mcp) | 29-10-2026 |
 
 ### Ứng dụng trên máy
 
