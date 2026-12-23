@@ -20,7 +20,7 @@ Chạy lệnh trong terminal. Mỗi dòng cài là một lựa chọn riêng. Ng
 | [DOCX của Anthropic](https://github.com/anthropics/skills/tree/main/skills/docx) | `docx` đọc và sửa Word, gồm nhận xét và Track Changes. | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md) · [AgenticSkills](https://agenticskills.io/skills/docx) | 2026-11-25 |
 | [vercel-skills](https://github.com/vercel-labs/skills) | `find-skills` tìm skill theo nhu cầu. | [README](https://github.com/vercel-labs/skills/blob/main/README.md) | 2026-09-16 |
 | [caveman](https://github.com/JuliusBrussee/caveman) | `caveman` cho câu trả lời ngắn, `caveman-commit` cho thông điệp commit, `caveman-compress` ghi đè tệp. | [README](https://github.com/JuliusBrussee/caveman/blob/main/README.md) | 2026-09-16 |
-| [PDF của Anthropic](https://github.com/anthropics/skills/tree/main/skills/pdf) | Cần trích bảng, ghép hoặc tách trang PDF. | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md) | |
+| [PDF của Anthropic](https://github.com/anthropics/skills/tree/main/skills/pdf) | Cần trích bảng, ghép hoặc tách trang PDF. | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md) | 2026-12-23 |
 
 Chọn dòng tương ứng với việc thường làm. Trước khi dùng `caveman-compress`, đọc [lưu ý về dữ liệu và bản sao](GOI-SKILL-THU-CONG.md#văn-bản-và-tệp).
 
