@@ -1,92 +1,142 @@
-# Hướng dẫn gọi skill thủ công
+# Chọn và gọi skill trong chat
 
-[Danh mục và cách cài](README.md) · [Orca Loop](#orca-loop) · [Matt Pocock](#matt-pocock) · [Gọi theo bước](#gọi-theo-bước) · [UI và frontend](#ui-và-frontend) · [The Replica](#the-replica) · [Skill tự kích hoạt](#skill-tự-kích-hoạt)
+Bạn có thể nói thẳng việc cần làm, chẳng hạn “Bộ lọc mất ngày khi tải lại trang. Tìm nguyên nhân giúp tôi, khoan sửa code.” Nếu agent nhận đúng skill và cho phép tự chọn, bạn không cần nhớ tên.
 
-Dán **một ví dụ** vào ô chat sau khi cài skill. Thay tên tệp, đường dẫn hoặc số ticket bằng dữ liệu của dự án. Nếu ví dụ nằm trong bảng, sao chép nội dung trong ô cuối.
+Muốn chỉ định một skill, chọn một ví dụ rồi thay tên tệp, màn hình hoặc số ticket. Gõ `$` hoặc mở `/skills` trong [Codex CLI và IDE](https://developers.openai.com/codex/skills/). Trong [Claude Code](https://code.claude.com/docs/en/skills), dùng `/tên-skill` hoặc tên kèm plugin trong menu. Nếu không thấy tên, kiểm tra [phạm vi cài](README.md) và [nguồn](DANH-MUC.md) trước khi cài thêm.
 
-- Trong [Codex CLI hoặc IDE](https://developers.openai.com/codex/skills/), gõ `$` để chọn skill hoặc mở `/skills` để kiểm tra tên. Ví dụ `$retro`.
-- Trong [Claude Code](https://code.claude.com/docs/en/skills), skill cài trực tiếp thường có dạng `/tên-skill`. Plugin có thể thêm tên gói, như `/replica-skill:replica-test`. Dùng tên hiện trong menu của agent.
-- **Cần gọi trực tiếp** khi quy tắc của skill yêu cầu hoặc agent tôn trọng `disable-model-invocation: true`. **Gọi theo bước** khi muốn chọn đúng thao tác hay đối tượng. **Tự kích hoạt** nghĩa là agent có thể chọn theo yêu cầu nếu đã cài và cho phép. Khả năng tự chọn tùy agent và cấu hình.
-
-Các ví dụ bên dưới dùng Codex. Lệnh `npx`, `git` và các CLI trong [README](README.md) chạy ở terminal.
-
-## Orca Loop
-
-[`orca-loop`](skills/orca-loop/SKILL.md) chỉ chạy khi được yêu cầu trực tiếp trong Orca. Dùng `$orca-loop task <yêu cầu>` cho một việc cần worker triển khai, kiểm thử và review. `task` là mặc định, không tự commit hay push. Claude Code có thể dùng `/orca-loop task …` khi đã cài skill.
-
-```text
-$orca-loop task Giao worker sửa lỗi bộ lọc ngày mất giá trị khi tải lại trang. Chạy test hồi quy và báo kết quả review.
-```
-
-Dùng `$orca-loop batch <danh sách ticket>` khi muốn xử lý một lô ticket GitHub hoặc Linear theo thứ tự phụ thuộc. Chế độ này tạo commit riêng theo ticket và có bước báo cáo lên hệ thống quản lý công việc.
-
-```text
-$orca-loop batch #41 #42 Kiểm tra phụ thuộc rồi xử lý lần lượt hai ticket.
-```
-
-Chọn `--profile self`, `--profile codex` hoặc `--profile antigravity` nếu cần chỉ định cách review. `--commit` yêu cầu commit trong chế độ `task`. `--ship` cho phép push và mở PR. Chỉ thêm khi muốn thực hiện các thao tác đó.
-
-## Matt Pocock
-
-Các skill dưới đây có `disable-model-invocation: true` trong `SKILL.md` của [bộ Matt Pocock](https://github.com/mattpocock/skills/blob/main/.claude-plugin/plugin.json). Chỉ gọi mục đã cài. Trong Claude Code, khi cài trực tiếp, hai ví dụ tương ứng là `/setup-matt-pocock-skills` và `/retro`.
-
-### Thiết lập và chốt yêu cầu
-
-| Khi cần | Ví dụ gọi tay |
+| Bạn muốn làm gì? | Bắt đầu ở đâu? |
 |---|---|
-| Chọn đúng skill của bộ này | `$ask-matt Tôi đã có đặc tả nhưng chưa chia việc. Nên dùng skill nào tiếp theo?` |
-| [Thiết lập một lần cho dự án](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md), gồm nơi lưu ticket, nhãn, glossary và quyết định kiến trúc | `$setup-matt-pocock-skills` |
-| Hỏi sâu về một ý tưởng. `grill-me` gọi `grilling` | `$grill-me Hỏi tôi từng điểm còn mơ hồ trong kế hoạch đặt lịch định kỳ.` |
-| Phỏng vấn và ghi lại thuật ngữ, quyết định. Cần `grilling` và `domain-modeling` | `$grill-with-docs Cùng tôi chốt khái niệm ca trực và quy tắc đổi ca.` |
-| Lấy ý kiến từ người khác | `$to-questionnaire Soạn bảng câu hỏi cho kế toán về quy tắc làm tròn tiền hoàn.` |
-| Lập bản đồ các quyết định cho việc kéo dài nhiều phiên | `$wayfinder Lập kế hoạch chuyển dữ liệu khách hàng sang hệ thống mới. Dùng subagent cho các bước tra cứu.` |
-| [Ghi đặc tả](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md) từ nội dung đã thống nhất | `$to-spec Viết đặc tả đổi ca từ các quyết định vừa chốt và đăng vào nơi quản lý công việc đã cấu hình.` |
-| Chia đặc tả thành ticket có quan hệ phụ thuộc | `$to-tickets Chia đặc tả #41 thành các ticket có thể kiểm thử độc lập.` |
+| Sửa câu chữ, đọc Word, lấy bảng từ PDF | [Văn bản và tệp](#văn-bản-và-tệp) |
+| Bàn ý tưởng, tìm lỗi, sửa code hay soạn commit | [Làm việc với code](#làm-việc-với-code) |
+| Chọn ai thực hiện kế hoạch | [Gọi theo bước](#gọi-theo-bước) hoặc [giao worker Orca](#orca-loop) |
+| Chốt yêu cầu, tạo ticket, bàn giao phiên | [Matt Pocock](#matt-pocock) |
+| Tìm nơi xử lý một chức năng hoặc quyết định cũ | [Graphify](#graphify) hoặc [Agent Memory](#agent-memory) |
+| Rà màn hình, thử luồng, vẽ hình | [UI và frontend](#ui-và-frontend) hoặc [The Replica](#the-replica) |
+| Tìm skill, tra API hoặc thao tác trên máy | [Công cụ khác](#công-cụ-khác) |
 
-Kiểm tra nơi lưu trước khi gọi `wayfinder`, `to-spec` hoặc `to-tickets`. Các skill này có thể tạo mục trên hệ thống dùng chung hoặc ghi tệp cục bộ tùy cấu hình. Nếu chỉ muốn bản nháp trong chat, hãy yêu cầu tóm tắt mà chưa gọi bước đăng.
+Các ví dụ dùng Codex. Gửi từng yêu cầu trong chat. Lệnh `git`, `npx` và các lệnh cài trong [danh mục](DANH-MUC.md) chạy ở terminal.
 
-### Triển khai và tổng kết
+## Văn bản và tệp
 
-| Khi cần | Ví dụ gọi tay |
-|---|---|
-| Phân loại issue hoặc PR, có thể cập nhật nhãn và bình luận | `$triage Phân loại issue #42 và xác định thông tin còn thiếu.` |
-| Làm một ticket, kiểm thử, commit trên nhánh hiện tại và review | `$implement Triển khai ticket #42. Cho phép commit và dùng subagent để review theo quy trình.` |
-| Giao các ticket của cả đặc tả cho subagent, hợp nhất trên nhánh tích hợp. Có thể mở PR và đóng ticket | `$implement-spec Dùng subagent triển khai đặc tả #41 theo các ticket liên quan.` |
-| Xem cơ hội cải thiện kiến trúc qua báo cáo HTML | `$improve-codebase-architecture Dùng subagent khảo sát phần đặt lịch và đề xuất cách đơn giản hóa các module.` |
-| Học qua ví dụ trong dự án | `$teach Hướng dẫn tôi cách viết test cho quy tắc đổi ca.` |
-| Yêu cầu giải thích lại câu trả lời vừa rồi bằng tiếng Anh đơn giản | `$wait-what` |
-| Bàn giao bối cảnh sang phiên mới | `$handoff Phiên kế tiếp sẽ kiểm chứng luồng đổi ca trên điện thoại.` |
-| [Nhìn lại phiên làm việc](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) và đề xuất cải tiến hướng dẫn hoặc kiểm tra tự động | `$retro Nhìn lại phiên này và đề xuất cách phát hiện lỗi ngày tháng sớm hơn.` |
-
-## Gọi theo bước
-
-Những skill này có thể được agent chọn theo ngữ cảnh. Gọi đích danh để kiểm soát thao tác, đường dẫn hoặc phạm vi. Với worker và subagent, hãy nói rõ việc muốn giao trong yêu cầu hiện tại.
-
-### Thực hiện kế hoạch
-
-| Khi cần | Ví dụ gọi tay |
-|---|---|
-| Agent chính tự thực hiện [kế hoạch đã duyệt](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) | `$executing-plans Tự triển khai kế hoạch đã chốt, kiểm thử từng bước. Không giao việc cho agent khác.` |
-| [Giao từng việc độc lập](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) và review từng kết quả | `$subagent-driven-development Giao từng việc trong kế hoạch cho subagent và review sau mỗi việc.` |
-| [Review theo chuẩn dự án và đặc tả](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) bằng hai subagent | `$code-review Dùng hai subagent review thay đổi từ origin/main theo quy chuẩn dự án và đặc tả #41.` |
-
-### Nén tệp và biên tập văn bản
-
-[`caveman-compress`](https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman-compress/SKILL.md) cần đường dẫn tệp. Lệnh gửi nội dung cho nhà cung cấp mô hình đã cấu hình, ghi đè tệp và giữ bản sao lưu bên ngoài dự án. Chỉ dùng với tệp được phép gửi. Trong Claude Code, dùng `/caveman-compress ./TODO.md`.
-
-```text
-$caveman-compress ./TODO.md
-```
-
-Để biên tập văn phong mà vẫn giữ dữ kiện, dùng [Humanizer](https://github.com/blader/humanizer).
+Muốn sửa câu chữ, chọn [Humanizer](https://github.com/blader/humanizer). Nếu chỉ cần xem đề xuất, nói rõ muốn nhận bản nháp.
 
 ```text
 $humanizer Viết lại phần giới thiệu trong README.md cho tự nhiên, giữ nguyên tên lệnh và số liệu. Cho tôi xem bản nháp.
 ```
 
-### Graphify
+| Bạn cần | Ví dụ |
+|---|---|
+| Đọc nhận xét trong Word | `$docx Tóm tắt các nhận xét chưa xử lý trong đặc tả. Ghi rõ từng nhận xét nằm ở mục nào.` |
+| Lấy bảng từ PDF | `$pdf Trích bảng chi phí ở trang 4 và giữ nguyên đơn vị tiền.` |
+| Câu trả lời ngắn | `$caveman Tóm tắt nguyên nhân lỗi trong hai dòng.` |
+| Thông điệp commit ngắn | `$caveman-commit Viết một dòng cho phần vừa sửa, chưa commit.` |
 
-Khi đã có `graphify-out/graph.json`, agent có thể tra đồ thị sẵn có. Dùng [Graphify](https://github.com/Graphify-Labs/graphify) để chủ động tạo hoặc cập nhật. Chạy từ thư mục ứng dụng cần phân tích, nhất là trong monorepo.
+[`caveman-compress`](https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman-compress/SKILL.md) gửi nội dung tệp đến nhà cung cấp mô hình đã cấu hình, ghi đè bản gốc và giữ bản sao ngoài dự án. Chỉ dùng với tệp được phép gửi và sửa. Trong Claude Code, dùng `/caveman-compress ./TODO.md`.
+
+```text
+$caveman-compress ./TODO.md
+```
+
+## Làm việc với code
+
+Hỏi về lỗi thì nói rõ muốn tìm nguyên nhân hay sửa luôn. Khi [rà đặc tả](skills/project-coding-workflow/SKILL.md#phạm-vi-và-bằng-chứng), yêu cầu dẫn từng ô Excel hoặc mục Word. Gửi bản gốc để agent phân biệt nội dung còn hiệu lực với phần đã gạch bỏ, kể cả nhận xét, Track Changes và chú giải màu.
+
+| Bạn cần | Ví dụ |
+|---|---|
+| So sánh hướng làm | `$brainstorming Khách hay quên lịch. Có cách nào nhắc mà không gửi quá nhiều thông báo?` |
+| Làm rõ ngoại lệ | `$grilling Hỏi tôi từng câu về việc đổi lịch sát giờ.` |
+| Thống nhất thuật ngữ | `$domain-modeling Trong dự án này, ca trực và lịch hẹn khác nhau thế nào?` |
+| Thử ý tưởng | `$prototype Dựng bản thử để so sánh hai cách chọn giờ.` |
+| Tìm lỗi | `$systematic-debugging Vì sao tải lại trang thì ngày đã chọn biến mất? Chỉ chẩn đoán trước.` |
+| Sửa lỗi, kể cả lỗi nhỏ | `$project-coding-workflow Tái hiện lỗi mất ngày rồi sửa và chạy lại cùng ca. Nếu chưa tái hiện được, báo tôi cần thêm dữ liệu gì.` |
+| Viết test trước | `$test-driven-development Viết test cho ca trùng giờ. Cho tôi xem test thất bại trước khi sửa.` |
+| Tách phần dùng chung | `$ducanh-code-rule Hai màn hình đang kiểm tra giờ hẹn giống nhau. Tách phần đó theo cách dự án đang dùng.` |
+| Tìm truy vấn chậm | `$sql-query-tuning Xem danh sách lịch hẹn đang gọi bao nhiêu truy vấn và có cần thêm chỉ mục không.` |
+| Rà thay đổi về quyền | `$security-audit Đối chiếu quy tắc xem lịch với phần kiểm tra quyền vừa sửa.` |
+| Kiểm chứng | `$verification-before-completion Chạy lại các test liên quan và ghi rõ ca nào chưa chạy được.` |
+| Soạn commit | `$conventional-commits Viết thông điệp cho phần đã stage. Chưa tạo commit.` |
+
+Với dự án mới, chốt [thiết kế tổng thể](skills/project-coding-workflow/SKILL.md#thiết-kế-tổng-thể-trước-khi-dựng-khung) trước khi dựng khung. Nếu `DESIGN.md` đã mô tả giao diện, liên kết đến nó từ tài liệu kiến trúc và giữ nguyên nội dung.
+
+```text
+$project-coding-workflow Đề xuất thiết kế dịch vụ đặt lịch trong tài liệu hiện có. Nêu cách xử lý khi hai người chọn cùng giờ. Chờ tôi duyệt trước khi viết code.
+```
+
+Với [Ponytail](https://github.com/DietrichGebert/ponytail#commands), dùng `$ponytail full` để chọn mức áp dụng. Gọi `$ponytail-review Kiểm tra diff hiện tại.` cho thay đổi vừa làm, `$ponytail-audit Rà toàn bộ repo.` khi cần xem rộng hơn, hoặc `$ponytail-debt Liệt kê các chú thích shortcut còn tồn đọng.`
+
+## Gọi theo bước
+
+Nếu muốn tự làm để học, chỉ cần nhắn “Hướng dẫn tôi từng bước. Đợi tôi làm xong rồi mới tiếp.” Khi giao việc, nói rõ ai sẽ triển khai và ai sẽ kiểm tra.
+
+| Cách làm | Ví dụ |
+|---|---|
+| [Agent chính triển khai](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) | `$executing-plans Tự làm từng bước trong kế hoạch đã duyệt và kiểm thử sau mỗi bước. Không giao phần triển khai cho agent khác.` |
+| [Chia việc cho subagent](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) | `$subagent-driven-development Giao từng việc độc lập trong kế hoạch cho subagent và review sau mỗi việc.` |
+| [Chỉ review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) | `$code-review Dùng hai subagent so phần thay đổi từ origin/main với quy chuẩn dự án và đặc tả #41.` |
+
+## Orca Loop
+
+[`orca-loop`](skills/orca-loop/SKILL.md) chỉ chạy khi bạn gọi trực tiếp trong Orca. Một việc dùng `task`. Theo mặc định, worker triển khai, sau đó agent điều phối kiểm tra kết quả và review. Chế độ này không tự commit hay push. Trong Claude Code, có thể gọi `/orca-loop task …` nếu đã cài.
+
+```text
+$orca-loop task Giao worker sửa lỗi bộ lọc ngày mất giá trị khi tải lại trang. Chạy test hồi quy và báo kết quả review.
+```
+
+Một lô ticket GitHub hoặc Linear dùng `batch`. Orca xử lý theo thứ tự phụ thuộc, tạo commit riêng cho từng ticket và đăng báo cáo lên hệ thống quản lý công việc. Mặc định các nhánh nối tiếp nhau, chưa push.
+
+```text
+$orca-loop batch #41 #42 Kiểm tra phụ thuộc rồi xử lý lần lượt hai ticket.
+```
+
+`--profile self` để agent điều phối tự lập kế hoạch và review. Chọn `--profile codex` hoặc `--profile antigravity` nếu muốn tách vai trò. Trong `task`, thêm `--commit` để tạo commit. Chỉ dùng `--ship` khi muốn push và mở PR. Với `batch --ship`, mỗi ticket dùng nhánh riêng từ `origin/main`.
+
+## Matt Pocock
+
+Các skill trong hai bảng đầu của [bộ Matt Pocock](https://github.com/mattpocock/skills/blob/main/.claude-plugin/plugin.json) có `disable-model-invocation: true`. Với agent hỗ trợ cờ này, bạn cần gọi đích danh. Trong Claude Code, ví dụ `/setup-matt-pocock-skills` hoặc `/retro` khi cài trực tiếp.
+
+### Từ ý tưởng đến ticket
+
+Kiểm tra trước dự án lưu ticket ở đâu. `wayfinder`, `to-spec` và `to-tickets` có thể ghi tệp hoặc đăng lên hệ thống dùng chung. Nếu chỉ muốn xem bản nháp, nhắn “Tóm tắt các quyết định ở đây, chưa tạo ticket.”
+
+| Bạn cần | Ví dụ |
+|---|---|
+| Chọn bước tiếp theo | `$ask-matt Tôi đã có đặc tả nhưng chưa chia việc. Nên dùng skill nào tiếp theo?` |
+| [Thiết lập dự án](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md) lần đầu | `$setup-matt-pocock-skills` |
+| Hỏi sâu bằng `grilling` | `$grill-me Hỏi tôi lần lượt những điểm còn mơ hồ trong kế hoạch đặt lịch định kỳ.` |
+| Ghi thuật ngữ và quyết định, cần `grilling` và `domain-modeling` | `$grill-with-docs Cùng tôi chốt khái niệm ca trực và ghi lại quy tắc đổi ca.` |
+| Hỏi người khác | `$to-questionnaire Soạn câu hỏi cho kế toán về cách làm tròn tiền hoàn.` |
+| Lập kế hoạch qua nhiều phiên | `$wayfinder Lập bản đồ các quyết định khi chuyển dữ liệu sang hệ thống mới. Dùng subagent để tra cứu.` |
+| [Đăng đặc tả](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md) | `$to-spec Viết đặc tả đổi ca từ những điểm vừa chốt và đăng vào nơi dự án lưu ticket.` |
+| Chia việc | `$to-tickets Chia đặc tả #41 thành các ticket có thể kiểm thử riêng. Ghi rõ việc nào phải làm trước.` |
+
+### Triển khai và bàn giao
+
+| Bạn cần | Ví dụ |
+|---|---|
+| Phân loại issue hoặc PR, có thể thay nhãn và bình luận | `$triage Phân loại issue #42 và xác định thông tin còn thiếu.` |
+| Làm một ticket và commit trên nhánh hiện tại | `$implement Triển khai ticket #42, chạy test, commit và dùng subagent để review.` |
+| Làm cả đặc tả trên nhánh tích hợp, có thể tạo PR và đóng ticket | `$implement-spec Dùng subagent triển khai các ticket của đặc tả #41.` |
+| Xem đề xuất kiến trúc bằng HTML | `$improve-codebase-architecture Dùng subagent xem phần đặt lịch. Có thể đơn giản hóa module nào?` |
+| Học qua ví dụ | `$teach Hướng dẫn tôi viết test cho quy tắc đổi ca.` |
+| Nghe lại bằng tiếng Anh đơn giản | `$wait-what` |
+| Chuyển sang phiên mới | `$handoff Ghi lại phần đã xong để phiên sau kiểm tra luồng đổi ca trên điện thoại.` |
+| [Nhìn lại phiên làm việc](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) | `$retro Lần sau làm sao phát hiện lỗi ngày tháng sớm hơn?` |
+
+Những skill khác trong manifest có thể được chọn theo ngữ cảnh. Đã có ví dụ cho `grilling`, `domain-modeling`, `prototype` và `code-review` ở trên.
+
+| Bạn cần | Ví dụ |
+|---|---|
+| Chẩn đoán lỗi khó lặp lại | `$diagnosing-bugs Tìm nguyên nhân khiến lịch tải chậm từ bản phát hành trước.` |
+| Viết test theo từng thay đổi | `$tdd Bắt đầu với trường hợp hai người đặt cùng giờ.` |
+| Chọn cách chia module | `$codebase-design Nên đặt quy tắc giữ chỗ ở đâu để cả web và ứng dụng dùng chung?` |
+| Tra nguồn và lưu kết quả | `$research Tra tài liệu gốc về múi giờ và lưu kết quả vào tệp Markdown trong dự án.` |
+| Soạn nội dung PR | `$pr Viết phần mô tả từ diff và kết quả test, chưa mở PR.` |
+| Hướng dẫn thao tác cần người thực hiện | `$wizard Tạo hướng dẫn Bash tương tác cho các bước tôi phải tự làm khi chuyển môi trường.` |
+| Viết hướng dẫn cho agent | `$writing-for-agents Rút gọn phần chạy test trong AGENTS.md, giữ nguyên lệnh.` |
+
+## Graphify
+
+Đã có `graphify-out/graph.json` thì hỏi thẳng “Từ lúc chọn giờ đến khi lưu lịch, dữ liệu đi qua những bước nào?” Để tạo hoặc cập nhật đồ thị, mở đúng thư mục ứng dụng, nhất là khi một repo chứa nhiều ứng dụng. Xem [cách chọn đồ thị](DANH-MUC.md#graphify).
 
 | Khi cần | Ví dụ gọi tay |
 |---|---|
@@ -94,39 +144,39 @@ Khi đã có `graphify-out/graph.json`, agent có thể tra đồ thị sẵn c�
 | Cập nhật phần thay đổi trong thư mục đã phân tích | `$graphify ./docs --update` |
 | Tra quan hệ giữa hai thành phần | `$graphify path "OrderService" "PaymentGateway"` |
 
-### Agent Memory
+## Agent Memory
 
-Cần kết nối [Agent Memory qua MCP](README.md#agent-memory-dịch-vụ-mcp-và-skills). [`memory-discipline`](https://github.com/rohitg00/agentmemory/blob/main/plugin/skills/memory-discipline/SKILL.md) là hướng dẫn nền có `user-invocable: false`. Chọn thao tác cụ thể bên dưới.
+Kiểm tra [kết nối MCP](DANH-MUC.md#agent-memory) và đúng dự án trước khi đọc hoặc lưu. [`memory-discipline`](https://github.com/rohitg00/agentmemory/blob/main/plugin/skills/memory-discipline/SKILL.md) là hướng dẫn nền có `user-invocable: false`. Gọi từng thao tác dưới đây.
 
-| Khi cần | Ví dụ gọi tay |
+| Bạn cần | Ví dụ |
 |---|---|
-| Đọc lại quyết định | `$recall Quy tắc phân trang danh sách đơn hàng của dự án này` |
-| Lưu quyết định đã thống nhất | `$remember Dự án này dùng con trỏ cho danh sách đơn hàng, sắp theo ngày tạo và ID.` |
-| [Quên một ghi chú](https://github.com/rohitg00/agentmemory/blob/main/plugin/skills/forget/SKILL.md). Kiểm tra đúng kho và xác nhận từng ID trước khi xóa | `$forget Tìm ghi chú cũ về phân trang theo số trang. Cho tôi xem ID và phạm vi trước khi xóa.` |
+| Tìm lại quyết định | `$recall Lần trước nhóm đã chốt cách phân trang danh sách đơn hàng thế nào?` |
+| Lưu quyết định | `$remember Danh sách đơn hàng dùng con trỏ, sắp theo ngày tạo và ID.` |
+| [Quên một ghi chú](https://github.com/rohitg00/agentmemory/blob/main/plugin/skills/forget/SKILL.md) | `$forget Tìm ghi chú cũ về phân trang theo số trang. Cho tôi xem kho lưu và chờ tôi xác nhận từng ID trước khi xóa.` |
 
 ## UI và frontend
 
-[Chọn và cài từng skill](README.md#ui-và-frontend). Các skill này có thể tự kích hoạt theo yêu cầu. Nếu muốn xác định rõ màn hình hoặc chỉ chạy một bước, dùng một trong các ví dụ sau.
+Nếu chưa biết tên skill, thử nhắn “Trên điện thoại, bàn phím che nút Đặt lịch. Kiểm tra giúp tôi và đề xuất cách sửa.” Khi muốn làm một bước cụ thể, chọn ví dụ bên dưới. [Nguồn và cách cài](DANH-MUC.md#ui-và-frontend).
 
 | Khi cần | Ví dụ gọi tay |
 |---|---|
 | [A2UI](https://github.com/a2ui-project/a2ui/blob/main/skills/a2ui/SKILL.md) cho giao diện do agent tạo khi ứng dụng đang chạy | `$a2ui Thiết kế thẻ chọn giờ hẹn do agent gửi về, hiển thị bằng component có sẵn của ứng dụng.` |
 | [Impeccable](https://github.com/pbakaus/impeccable#how-it-works) thiết lập ngữ cảnh sản phẩm một lần mỗi dự án, ghi `PRODUCT.md` | `$impeccable init` |
-| Kiểm tra luồng web trên trình duyệt | `$webapp-testing Thử đặt lịch bằng dữ liệu thử nghiệm. Chụp và kiểm tra ảnh desktop, tablet, mobile.` |
+| Thử luồng trên trình duyệt | `$webapp-testing Dùng dữ liệu mẫu để đặt lịch. Chụp và xem lại màn hình trên máy tính, máy tính bảng và điện thoại.` |
 | Rà giao diện và khả năng tiếp cận | `$web-design-guidelines Chỉ review biểu mẫu đặt lịch, kiểm tra nhãn, thứ tự focus và độ tương phản.` |
 | Nhận xét UX trước khi chỉnh sửa | `$impeccable critique Luồng thanh toán trên điện thoại` |
-| Kiểm tra chất lượng kỹ thuật | `$impeccable audit Form đăng ký` |
+| Kiểm tra chất lượng kỹ thuật | `$impeccable audit Biểu mẫu đăng ký` |
 | Tinh chỉnh trước khi phát hành | `$impeccable polish Trang cài đặt tài khoản` |
-| [Unslop](https://github.com/heydamir/unslop#use) rà dấu hiệu giao diện rập khuôn | `$unslop Rà trang tổng quan doanh thu. Đề xuất cách làm nổi bật số liệu chính, đợi tôi duyệt rồi mới sửa.` |
-| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) tra tính năng trình duyệt | `$modern-web-guidance Kiểm tra có thể dùng dialog gốc cho hộp xác nhận này không.` |
+| [Unslop](https://github.com/heydamir/unslop#use) rà dấu hiệu giao diện rập khuôn | `$unslop Trang doanh thu có chỗ nào khó đọc? Đề xuất cách làm nổi bật số liệu chính và chờ tôi duyệt.` |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) tra tính năng trình duyệt | `$modern-web-guidance Hộp xác nhận này dùng được phần tử dialog có sẵn của trình duyệt không?` |
 | [Anatomy](https://github.com/wheresryan22/anatomy) minh họa cơ chế bằng SVG tương tác | `$anatomy Vẽ đồng hồ đo áp suất đẳng cự, cho người đọc kéo thanh trượt để xem kim thay đổi.` |
 | [Pixelcore](https://github.com/xikhar/pixelcore#how-to-use) tạo hình pixel art | `$pixelcore Vẽ màn hình kho vật phẩm 320×180 theo phong cách pixel art, nền tối, vật phẩm đã chọn có viền sáng.` |
 
-Trong Claude Code có thể dùng `/impeccable init`, `/impeccable critique checkout`, `/unslop` hoặc `/anatomy`. Các từ `init`, `critique`, `audit` và `polish` là lệnh con của Impeccable. Với Pixelcore, tác giả hướng dẫn mô tả hình bằng lời. `$pixelcore` là cách chọn skill theo tên trong Codex.
+`init`, `critique`, `audit` và `polish` là lệnh con của Impeccable. Trong Claude Code, thử `/impeccable init`, `/impeccable critique checkout`, `/unslop` hoặc `/anatomy`. Với Pixelcore, tác giả hướng dẫn mô tả hình bằng lời. Dùng `$pixelcore` khi Codex đã nhận tên đó.
 
 ### Cài Unslop trong Codex
 
-Nếu Codex có `skill-installer`, có thể dùng [lệnh cài do tác giả hướng dẫn](https://github.com/heydamir/unslop#install) thay cho dòng Skills CLI trong README. Chỉ dùng khi chưa cài Unslop. Sau khi cài, dùng `$unslop` để rà màn hình.
+Đây là yêu cầu **cài** skill. Nếu chưa có Unslop và Codex có `skill-installer`, kiểm tra thư mục đích trước khi dùng [cách cài của tác giả](https://github.com/heydamir/unslop#install). Nếu chỉ dùng cho dự án, chọn [lệnh cài trong dự án](DANH-MUC.md#ui-và-frontend). Khi đã có skill, dùng `$unslop` để rà màn hình.
 
 ```text
 $skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop
@@ -134,41 +184,31 @@ $skill-installer install https://github.com/heydamir/unslop/tree/main/skills/uns
 
 ### The Replica
 
-[Bộ 11 skill](https://github.com/Jakeschincariol/replica-skill#the-eleven) chia sẻ dữ liệu trong thư mục `replica/`. Chọn bước đã có đủ đầu vào, chẳng hạn ảnh chụp cho bước thiết kế hoặc bản chạy thử cho bước kiểm thử. Dùng tài liệu, ảnh và tài khoản bạn được phép sử dụng, tự tạo nội dung và nhận diện riêng.
+[Bộ 11 skill](https://github.com/Jakeschincariol/replica-skill#the-eleven) dùng chung dữ liệu trong `replica/`. Nếu đã có bản chạy thử và muốn kiểm tra luồng, chọn ngay `replica-test`. Chỉ dùng tài liệu, hình ảnh và tài khoản bạn được phép sử dụng. Tạo nội dung và nhận diện riêng cho sản phẩm.
 
-Trong Claude Code, dùng `/replica-test` khi cài trực tiếp hoặc `/replica-skill:replica-test` khi cài plugin. Các ví dụ Codex giả định đã cài từng skill theo đúng tên.
+Trong Claude Code, dùng `/replica-test` khi cài trực tiếp hoặc `/replica-skill:replica-test` khi cài plugin. Trong Codex, chọn đúng bước đã cài.
 
 | Khi cần | Ví dụ gọi tay |
 |---|---|
 | Khảo sát luồng và màn hình | `$replica-recon Lập bản đồ luồng đặt lịch từ bộ ảnh chụp đính kèm.` |
 | Chọn kiến trúc | `$replica-architect Dựa vào bản khảo sát để đề xuất schema và API giữ chỗ.` |
-| Thiết kế giao diện | `$replica-design Từ ảnh và bản khảo sát, lập bộ màu, cỡ chữ và trạng thái nút chọn giờ với bộ nhận diện riêng.` |
+| Thiết kế giao diện | `$replica-design Dựa vào ảnh và bản khảo sát, đề xuất màu, cỡ chữ và các trạng thái của nút chọn giờ theo nhận diện riêng.` |
 | Dựng màn hình | `$replica-build Dựng màn hình chọn giờ bằng dữ liệu mẫu, gồm trạng thái hết chỗ.` |
 | Nối backend | `$replica-backend Kết nối API giữ chỗ với cơ sở dữ liệu thử nghiệm.` |
 | Kiểm thử | `$replica-test Kiểm tra luồng đăng nhập và đặt lịch bằng tài khoản thử nghiệm.` |
 | Đối chiếu mức độ hoàn thiện | `$replica-diff So với danh sách tính năng đã khảo sát, luồng đặt lịch còn thiếu gì?` |
-| Tìm cơ hội cải tiến | `$replica-entrepreneur Tổng hợp các bất tiện khi đổi lịch từ đánh giá công khai.` |
+| Tìm cơ hội cải tiến | `$replica-entrepreneur Tổng hợp các bất tiện khi đổi lịch từ các đánh giá công khai.` |
 | Xây dựng thương hiệu riêng | `$replica-brand Đề xuất tên và bảng màu riêng cho ứng dụng đặt lịch.` |
 | Chuẩn bị nội dung ra mắt | `$replica-launch Soạn bản nháp trang giới thiệu và bảng giá.` |
 | Kiểm tra trước khi triển khai | `$replica-deploy Chỉ kiểm tra điều kiện triển khai và báo các mục còn thiếu. Chưa đưa ứng dụng lên mạng.` |
 
-## Skill tự kích hoạt
+## Công cụ khác
 
-Với dự án mới, xem [thiết kế tổng thể trước khi dựng khung](skills/project-coding-workflow/SKILL.md#thiết-kế-tổng-thể-trước-khi-dựng-khung). Nếu `DESIGN.md` đã dành cho giao diện, giữ nguyên tệp đó và liên kết từ tài liệu kiến trúc. `PRODUCT.md` của Impeccable ghi bối cảnh sản phẩm.
-
-Với các skill còn lại trong danh mục, có thể mô tả kết quả cần đạt. Các ví dụ dưới đây dùng `$` để chọn rõ một skill nếu cần. Mỗi dòng trong ô ví dụ là một yêu cầu riêng.
-
-| Công việc | Ví dụ chỉ định trong Codex |
+| Bạn cần | Ví dụ |
 |---|---|
-| Quy trình và quy tắc nội bộ | `$project-coding-workflow Khảo sát thay đổi địa chỉ giao hàng.`<br>`$ducanh-code-rule Tách phần kiểm tra địa chỉ để dùng chung.` |
-| Chốt thiết kế backend trước khi viết code | `$project-coding-workflow Đề xuất thiết kế dịch vụ đặt lịch trong DESIGN.md hoặc tài liệu hiện có. Dẫn nguồn hợp đồng API, nêu quyền và cách xử lý hai yêu cầu trùng giờ. Chờ tôi duyệt trước khi dựng khung.` |
-| Sửa bug nhỏ | `$project-coding-workflow Bộ lọc mất ngày khi tải lại. Xác nhận và tái hiện trước khi sửa. Nếu chưa tái hiện được, báo trở ngại và hỏi tôi dữ liệu còn thiếu. Sau khi sửa, chạy lại cùng ca và test liên quan.` |
-| Truy vấn, quyền truy cập và commit | `$sql-query-tuning Tìm nguyên nhân truy vấn danh sách đơn hàng chậm.`<br>`$security-audit Kiểm tra phân quyền đọc đơn hàng.`<br>`$conventional-commits Soạn thông điệp commit cho diff hiện tại.` |
-| Làm rõ ý tưởng và thử nghiệm | `$brainstorming Đề xuất cách nhắc lịch hẹn.`<br>`$grilling Hỏi tôi về ngoại lệ khi đổi lịch.`<br>`$domain-modeling Thống nhất thuật ngữ ca và lịch hẹn.`<br>`$prototype Dựng bản thử bộ chọn giờ để so sánh hai cách nhập.` |
-| Tìm lỗi, viết test và kiểm chứng | `$systematic-debugging Tái hiện lỗi lệch ngày hẹn.`<br>`$test-driven-development Viết test thất bại trước khi sửa lỗi.`<br>`$verification-before-completion Chạy lại kiểm tra và báo kết quả thực tế.` |
-| [Ponytail](https://github.com/DietrichGebert/ponytail#commands) cho mức độ tinh gọn, review diff, rà cả repo hoặc thống kê nợ kỹ thuật | `$ponytail full`<br>`$ponytail-review Kiểm tra diff hiện tại.`<br>`$ponytail-audit Rà toàn bộ repo.`<br>`$ponytail-debt Liệt kê các chú thích shortcut còn tồn đọng.` |
-| Viết ngắn gọn | `$caveman Tóm tắt nguyên nhân trong hai dòng.`<br>`$caveman-commit Soạn thông điệp commit ngắn cho diff này.` |
-| Tìm skill và vẽ sơ đồ | `$find-skills Tìm skill kiểm tra độ tương phản, chưa cài.`<br>`$archify Vẽ sơ đồ luồng đặt lịch từ code.` |
-| Kiểm tra ứng dụng desktop và tài liệu | `$agent-desktop Xem nút Lưu có khả dụng không.`<br>`$agent-desktop-windows Kiểm tra cấu hình điều khiển desktop trên Windows.`<br>`$docx Đọc các nhận xét trong đặc tả đính kèm.` |
+| Tìm skill | `$find-skills Có skill nào kiểm tra độ tương phản không? Chỉ tìm, chưa cài.` |
+| Vẽ sơ đồ | `$archify Vẽ sơ đồ luồng đặt lịch từ code hiện có.` |
+| Xem ứng dụng | `$agent-desktop Kiểm tra xem nút Lưu có bấm được không. Đừng bấm thử.` |
+| Kiểm tra môi trường | `$agent-desktop-windows Xem ứng dụng đã có đủ quyền trên Windows chưa.` hoặc `$agent-desktop-linux Kiểm tra kết nối AT-SPI trên máy Linux này.` |
 
-Context7, Chrome DevTools MCP và Playwright MCP là công cụ kết nối riêng. Trong danh mục này, ECC là nguồn mẫu tham khảo. Kiểm tra công cụ hoặc skill thực sự đã cài trước khi dùng một tên lệnh.
+[Context7, Chrome DevTools MCP và Playwright MCP](DANH-MUC.md#context7-và-trình-duyệt) cần kết nối riêng. Gọi bằng lời, chẳng hạn “Dùng Context7 tra cấu hình CORS theo phiên bản Spring Boot của dự án” hoặc “Dùng Playwright thử đặt lịch, rồi xem yêu cầu nào lỗi trong Chrome DevTools.” ECC là nguồn tham khảo. Chỉ gọi tên skill có trong menu của agent.
