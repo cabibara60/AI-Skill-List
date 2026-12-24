@@ -80,11 +80,13 @@ Kiểm tra Orca CLI, Python và các skill mà chế độ đã chọn sử dụ
 | [Matt Pocock Skills](https://github.com/mattpocock/skills) | Làm rõ yêu cầu, chia ticket, triển khai và review. | [README](https://github.com/mattpocock/skills/blob/main/README.md) | 26‑10‑2026 |
 | [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ sơ đồ HTML tương tác từ mã nguồn. | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 29‑11‑2026 |
 | [ECC (Everything Claude Code)](https://github.com/affaan-m/everything-claude-code) | Nguồn mẫu cho `database-reviewer`, `security-review` và `backend-patterns`. Kiểm tra từng mẫu trước khi dùng. | [README](https://github.com/affaan-m/everything-claude-code/blob/main/README.md) | 30‑10‑2026 |
+| [Android Profiler của Google](https://github.com/android/skills/tree/main/profilers/android-profiler) | `android-profiler` phân tích bản ghi Perfetto khi ứng dụng Android bị giật, dùng nhiều CPU hoặc tốn RAM. | [SKILL.md](https://github.com/android/skills/blob/main/profilers/android-profiler/SKILL.md) | 24‑12‑2026 |
 
 ```bash
 npx skills add DietrichGebert/ponytail --list
 npx skills add obra/superpowers --list
 npx skills add mattpocock/skills --list
+npx skills add android/skills --list
 ```
 
 Chọn dòng phù hợp với công việc trong dự án đang mở. Nếu chỉ cần một skill, giữ lại đúng cặp `--skill` và tên của nó.
@@ -93,7 +95,10 @@ Chọn dòng phù hợp với công việc trong dự án đang mở. Nếu ch�
 npx skills add DietrichGebert/ponytail --skill ponytail --skill ponytail-review -a codex
 npx skills add obra/superpowers --skill systematic-debugging -a codex
 npx skills add mattpocock/skills --skill domain-modeling --skill to-spec -a codex
+npx skills add android/skills --skill android-profiler -a codex
 ```
+
+Với `android-profiler`, chạy lệnh ở gốc dự án Android và chọn phạm vi dự án. Giữ cả `references/` và `workflows/` trong `.agents/skills/android-profiler/`.
 
 Với Matt Pocock, đối chiếu [manifest](https://github.com/mattpocock/skills/blob/main/.claude-plugin/plugin.json) với `SKILL.md` trong `skills/engineering/` hoặc `skills/productivity/`. [Thiết lập dự án](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md) khi cần xác định nơi lưu ticket, nhãn, thuật ngữ và quyết định kiến trúc. [Ví dụ gọi từng bước](GOI-SKILL-THU-CONG.md#matt-pocock).
 

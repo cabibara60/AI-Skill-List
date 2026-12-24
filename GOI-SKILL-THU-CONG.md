@@ -52,6 +52,7 @@ Hỏi về lỗi thì nói rõ muốn tìm nguyên nhân hay sửa luôn. Khi [r
 | Viết test trước | `$test-driven-development Viết test cho ca trùng giờ. Cho tôi xem test thất bại trước khi sửa.` |
 | Tách phần dùng chung | `$ducanh-code-rule Hai màn hình đang kiểm tra giờ hẹn giống nhau. Tách phần đó theo cách dự án đang dùng.` |
 | Tìm truy vấn chậm | `$sql-query-tuning Xem danh sách lịch hẹn đang gọi bao nhiêu truy vấn và có cần thêm chỉ mục không.` |
+| Tìm nguyên nhân giật hình trên Android | `$android-profiler Ứng dụng bị giật khi cuộn danh sách lịch hẹn. Phân tích bản ghi Perfetto cuon-lich.perfetto-trace. Trong các khung hình bị trễ, luồng chính đang dùng CPU hay phải chờ? Chưa sửa code.` |
 | Rà thay đổi về quyền | `$security-audit Đối chiếu quy tắc xem lịch với phần kiểm tra quyền vừa sửa.` |
 | Kiểm chứng | `$verification-before-completion Chạy lại các test liên quan và ghi rõ ca nào chưa chạy được.` |
 | Soạn commit | `$conventional-commits Viết thông điệp cho phần đã stage. Chưa tạo commit.` |
