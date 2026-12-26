@@ -1,31 +1,31 @@
 # AI-Skill-List
 
-**Chọn skill theo công việc, không cài cả danh mục.** Hướng dẫn này thay thế cách cài hàng loạt vào thư mục chung. Nếu máy đã cài theo cách cũ, [kiểm kê trước](#máy-đã-cài-theo-cách-cũ).
+**Lưu chung trên từng máy, bật riêng theo dự án.** Máy mới có thể dùng lại cùng danh mục, nguồn và phiên bản. Mỗi dự án quyết định cần skill nào, lúc nào dùng và có giữ bản riêng hay không.
 
-[Tra nguồn và lệnh cài](DANH-MUC.md) · [Chọn skill và xem ví dụ gọi trong chat](GOI-SKILL-THU-CONG.md)
+[Đồng bộ trên Linux, macOS và Windows](DONG-BO.md) · [Danh mục và phiên bản chuẩn](DANH-MUC.md#phiên-bản-chuẩn) · [Mẫu AGENTS.md](mau/AGENTS.md) · [Ví dụ gọi tay](GOI-SKILL-THU-CONG.md)
 
-## Chọn nơi cài
+## Chọn nơi lưu
 
-| Nhu cầu | Cách chọn |
-|---|---|
-| Hằng ngày (Daily) | Dùng chung ở `~/.agents/skills/` cho các agent hỗ trợ. Chọn `humanizer`, `docx`, `find-skills` theo việc thường làm. Chỉ thêm `pdf` khi cần xử lý PDF. |
-| Theo môi trường (Platform) | Kiểm tra máy chạy Windows hay Linux, có giao diện và có dùng Orca không. Giữ công cụ đi kèm phù hợp. Xem [ngoại lệ của Orca Loop](DANH-MUC.md#orca-loop) trước khi di chuyển. |
-| Viết code | Đọc quy ước, tệp khai báo phụ thuộc và mã nguồn của dự án. Chọn theo công nghệ và phần việc, cài vào `<dự án>/.agents/skills/` cho Codex. Dự án chỉ có API có thể bỏ qua nhóm giao diện. |
-| Riêng từng bot | Để trong `skills/` của chính bot. Không đồng bộ sang thư mục chung hoặc dự án. |
+| Phạm vi | Khi nào chọn | Cách dùng với Codex |
+|---|---|---|
+| Chung cho người dùng | Thường dùng ở nhiều nơi, như `humanizer`, `docx`, `find-skills`. Giữ công cụ phù hợp với máy như Orca hoặc Graphify nếu nhiều dự án cần | Cài một lần ở `~/.agents/skills/` hoặc dùng bản có sẵn của nền tảng. Chỉ chọn những mục thực sự cần |
+| Thư viện của máy | Chỉ vài dự án cần, như SQL, thiết kế giao diện, phân tích Android hoặc thiết lập ticket | Lưu ngoài các thư mục agent tự quét. Đọc theo đường dẫn khi dùng một lần hoặc liên kết **một skill** vào `.agents/skills/` của dự án cần nó |
+| Bản riêng của dự án | Có tùy chỉnh, cần ghim độc lập hoặc phải dùng ngay sau khi clone | Lưu thư mục thật tại `.agents/skills/<tên>/` trong Git nếu giấy phép cho phép. Giữ nguồn, phiên bản gốc, ghi chú sửa đổi và giấy phép. Nếu không thể phân phối, ghi cách lấy đúng bản |
+| Riêng một bot | Hướng dẫn chỉ dành cho bot đó | Giữ trong phạm vi bot. Không đồng bộ sang máy khác như skill dùng chung |
 
-## Máy mới
+**Ví dụ.** Hai dự án dùng cùng quy tắc viết code có thể cùng trỏ đến một bản `ducanh-code-rule` trên máy. Dự án có quy tắc khác giữ bản của mình trong Git. Nâng thư viện không được thay bản riêng đó. Với mục chỉ cần đọc một lần, có thể [gọi tay bằng đường dẫn](GOI-SKILL-THU-CONG.md#gọi-từ-thư-viện).
 
-1. Xác định agent và những thư mục nó đọc. Kiểm tra skill có sẵn, kể cả bản đi kèm nền tảng.
-2. Tra [danh mục](DANH-MUC.md), đọc `SKILL.md` và kiểm tra phụ thuộc. Chỉ cài mục còn thiếu đã được chọn. Với Skills CLI, chạy ở gốc dự án đích và bỏ `-g` cho skill dự án. `-g` là phạm vi người dùng.
-3. [Kiểm tra lại](#kiểm-tra-lại) trong phiên mới. Clone hay `git pull` ở repo này không tự cài skill. Nếu có liên kết trỏ thẳng vào bản clone, cập nhật nguồn cũng thay đổi nội dung agent đọc.
+## Bắt đầu ở một máy khác
+
+1. [Clone AI-Skill-List](DONG-BO.md#chuẩn-bị-thư-viện) ngoài thư mục tự nạp. Repo chứa sáu skill nội bộ trong `skills/` và [danh mục nguồn ngoài](DANH-MUC.md). Clone hoặc pull chỉ cập nhật bản nguồn.
+2. Mở đúng checkout hay worktree của **dự án đích**. Đọc quy tắc hiện hành. Nếu đang chuẩn bị hướng dẫn cho nhóm, ghép các dòng cần dùng từ [mẫu](mau/AGENTS.md) vào `AGENTS.md`, giữ nội dung đã có. Khai báo không tự cài hay bật skill.
+3. [Kiểm tra trước](DONG-BO.md#kiểm-tra-trong-dự-án). Ghi riêng những gì **dùng được trong phiên**, **chỉ có trên máy** và **chưa cài**. Nếu lệch phiên bản hoặc chưa thử được, ghi rõ. Tên trong menu chưa chứng minh CLI, engine, hook hoặc dịch vụ hoạt động.
+4. Bổ sung đúng phần thiếu được phép. Mở phiên mới trong và ngoài dự án, kiểm tra lại bản agent nhận và thử một yêu cầu chỉ đọc. Sau này [đồng bộ từng mục](DONG-BO.md#đồng-bộ-và-nâng-cấp) theo cùng cách.
 
 ## Máy đã cài theo cách cũ
 
-1. **Kiểm kê trước khi ghi.** So sánh thư mục chung, từng agent, bot và dự án. Ghi tên trong `SKILL.md`, đường dẫn thật, liên kết (symlink hoặc junction), nguồn, phiên bản hoặc commit ghim, tệp khóa, chỉnh sửa riêng và nơi đang dùng.
-2. Sao lưu các mục sắp đổi và tệp khóa ra ngoài mọi thư mục agent quét. Lưu cả đích liên kết và cách khôi phục đường dẫn cũ. Kiểm tra bản sao trước khi chuyển.
-3. Giữ nguyên các bản đang dùng, phụ thuộc và tùy chỉnh. Chưa rõ nguồn, bản ghim hay ai đang dùng thì để nguyên và báo lại. Với skill code, đặt đúng bản cùng các tệp đi kèm vào từng dự án cần dùng. Kiểm tra agent đọc được bản đó mà không phụ thuộc vào thư mục sắp chuyển.
-4. Chỉ chuyển phần dư đã xác nhận ra ngoài thư mục agent quét. Ghi lại nơi đi và nơi đến. Giữ nguyên đích của liên kết còn dùng. Không ghi đè bản tùy chỉnh hay dọn theo số lượng. Nếu mất skill, khôi phục tệp, liên kết và tệp khóa theo bản kiểm kê.
+- Kiểm kê tên trong `SKILL.md`, nguồn, phiên bản, đường dẫn thật, liên kết, tệp khóa, hook và tùy chỉnh. Tìm nơi còn sử dụng, kể cả bot, plugin và worktree khác.
+- Sao lưu trước khi chuyển, giữ đủ tệp đi kèm và thông tin khôi phục ở ngoài thư mục tự nạp. Thử bản sao. Không di chuyển bản do công cụ quản lý hoặc đích của liên kết đang dùng.
+- Chuyển từng mục chuyên biệt sang thư viện khi đã xác nhận nhu cầu. Kiểm tra lại các dự án phụ thuộc trước khi dọn bản dư. Chưa rõ nguồn hoặc còn khác biệt thì giữ nguyên. Nếu cần hoàn tác, khôi phục bản cũ, liên kết và tệp khóa tương ứng.
 
-## Kiểm tra lại
-
-Mở phiên mới trong và ngoài dự án. Kiểm tra đường dẫn của từng skill. Skill dự án chỉ nên hiện trong dự án đó. Thử một yêu cầu chỉ đọc và rà liên kết hỏng. Đối chiếu lại danh sách với kế hoạch. Nếu chạy lại với cùng nhu cầu, bỏ qua các mục đã đúng để tránh tạo bản trùng, đổi bản ghim hay di chuyển thêm. Báo mục đã giữ, đã đổi, còn thiếu và nơi khôi phục.
+Khi thêm nguồn hoặc đổi bản chuẩn, làm theo [quy tắc bảo trì danh mục](AGENTS.md).

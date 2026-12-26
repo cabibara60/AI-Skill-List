@@ -11,7 +11,8 @@ Bạn là worker triển khai code trong worktree hiện tại (nhánh `{{BRANCH
 ## 2. Đọc quy tắc repo trước khi sửa
 1. Đọc kỹ các quy tắc nội bộ hiện có của repo: `.local-rules/` (nếu có), `AGENTS.md` / `AGENT.md`, `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/`, và file cấu hình build (`pom.xml`, `build.gradle*`, `go.mod`, `package.json`, `Cargo.toml`, `pyproject.toml`).
 2. **Quy tắc cứng với `.local-rules/`:** Tài liệu SRS và rule trong `.local-rules/` là nguồn **chỉ đọc** — tuyệt đối cấm sửa, cấm redline, cấm stage hoặc commit bất kỳ file nào trong `.local-rules/`.
-3. Mở `ducanh-code-rule` và `ponytail` (mặc định `full`). Đọc README, đặc tả và cách triển khai gần nhất. Lần theo luồng thực tế từ entrypoint/controller → service → repository → DB/external client và đọc các caller liên quan để giữ nguyên hợp đồng hiện hữu ngoài phạm vi sửa. Dẫn nguồn cho kết quả cần đạt, hành vi cần giữ, file dự kiến sửa và cách kiểm chứng.
+3. Đối chiếu `ducanh-code-rule` và `ponytail` (mặc định `full`) với bản dự án yêu cầu trong worktree này. Ưu tiên bản riêng. Nếu chỉ có trong thư viện, đọc theo chỉ định. Báo phần thiếu hoặc sai phiên bản, không tự bật thêm skill.
+4. Đọc README, đặc tả và cách triển khai gần nhất. Lần theo luồng thực tế từ entrypoint/controller → service → repository → DB/external client và đọc các caller liên quan để giữ nguyên hợp đồng hiện hữu ngoài phạm vi sửa. Dẫn nguồn cho kết quả cần đạt, hành vi cần giữ, file dự kiến sửa và cách kiểm chứng.
 
 ## 3. Quy chuẩn triển khai bắt buộc (`ducanh-code-rule` + `ponytail` + `sql-query-tuning` + `security-audit`)
 - **Tái sử dụng & Shortest Working Diff:** Rà soát và tái sử dụng tối đa helper, service, DTO, mapper, enum lỗi và constants sẵn có của dự án. Chọn phương án ít bước, ít lớp trung gian nhất đáp ứng trọn vẹn yêu cầu; không đẻ thêm interface/abstraction dự phòng khi chỉ có một implementation.

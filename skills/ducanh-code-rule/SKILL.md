@@ -9,6 +9,8 @@ Skill này thay thế `java-code` và áp dụng cho **mọi ngôn ngữ/stack**
 
 Áp dụng khi triển khai, sửa lỗi hoặc refactor code. Dùng các quy tắc chung theo yêu cầu, cấu hình và kiến trúc của project đang mở; không mặc định ngôn ngữ, phiên bản, framework hay mô hình nghiệp vụ.
 
+Đọc hướng dẫn của dự án ở thư mục đang làm, kể cả `AGENTS.md` nếu có. Ưu tiên quy tắc riêng và bản skill dự án đã ghim. Nếu bản đang mở khác bản được yêu cầu, báo rõ chênh lệch trước khi áp dụng phần liên quan. Không ghi đè tùy chỉnh hoặc tự cài thêm skill.
+
 ## Yêu cầu cốt lõi của người dùng
 
 - **Đề xuất trước khi thay đổi logic.** Trước khi thay đổi nghiệp vụ hoặc hành vi xử lý, phải trình bày vấn đề và bằng chứng, phương án sửa và phạm vi, ưu/nhược điểm, ảnh hưởng/rủi ro và cách kiểm chứng. Đặc biệt áp dụng cho async, transaction, locking, retry, chuyển trạng thái, validation và refactor làm thay đổi hành vi. Chờ người dùng chọn hoặc chấp thuận phương án rồi mới sửa code. Nếu người dùng đã chỉ rõ phương án/phạm vi hoặc đã chấp thuận chúng, thực hiện đúng phần đó và không hỏi lại cho cùng phương án.
