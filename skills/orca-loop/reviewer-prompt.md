@@ -8,6 +8,8 @@ Hãy đọc trực tiếp các file mã nguồn thật trong worktree và lần 
 
 ## Đánh giá toàn diện theo 3 trục
 
+Đọc quy tắc có hiệu lực tại thư mục đang rà. Kiểm tra nguồn và phiên bản skill theo khai báo dự án, ưu tiên bản riêng. Phân biệt skill dùng được trong phiên với tài liệu chỉ có trong thư viện máy. Ghi rõ bước bị ảnh hưởng nếu thiếu hoặc lệch bản. Không tự cài, bật hoặc thay bản.
+
 1. **Trục 1 — Spec & Local Rules:**
    - Thay đổi có đáp ứng đầy đủ mọi yêu cầu trong `{{SCOPE}}`, tài liệu SRS trong `.local-rules/` (nếu có), `AGENTS.md`/`CLAUDE.md`/`GLOSSARY.md` không? Đối chiếu từng yêu cầu với code, test và tài liệu. Kiểm tra mâu thuẫn, thiếu sót, ca biên, lỗi, quyền và tiêu chí nghiệm thu. Phân biệt kế hoạch với lỗi hiện tại.
    - Có bảo toàn nguyên vẹn contract API/JSON, mã lỗi, DTO dùng chung, schema DB và logic module Core ngoài phạm vi yêu cầu không? Thư mục `.local-rules/` có giữ nguyên trạng (không bị sửa/redline/stage) không?

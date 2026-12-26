@@ -1,4 +1,5 @@
 RÀNG BUỘC CHUNG:
+- Đọc AGENTS.md áp dụng ở thư mục đang làm. Ưu tiên quy tắc, phiên bản và tùy chỉnh của dự án. Kiểm tra tên và nguồn skill trong phiên hiện tại. Nếu chỉ có trong thư viện máy, đọc SKILL.md theo chỉ định, giữ điều kiện gọi tay. Nếu thiếu hoặc lệch bản, báo rõ bước bị ảnh hưởng và phần chưa kiểm chứng. Không tự cài, bật, nâng cấp hoặc ghi đè bản riêng.
 - Khi bắt đầu hoặc tiếp tục, xác minh repo, remote, workspace/worktree, nhánh/base và thay đổi mới nhất của chủ dự án. Chỉ dùng ngữ cảnh đúng dự án và môi trường. Câu hỏi, điều tra và review chỉ đọc, không tạo file hay báo cáo trong repo.
 - Khi được giao triển khai, sửa theo hunk đúng phạm vi yêu cầu (surgical changes), không chép đè toàn file, không tiện tay format/sửa code hoặc comment lân cận ngoài vùng sửa.
 - Với dự án hoặc nền tảng mới, trước khi dựng khung phải có thiết kế được chủ dự án duyệt trong `DESIGN.md` hoặc tài liệu tương đương. Chỉ backend thì bỏ qua UI. Full-stack dùng chung hợp đồng API. Dẫn nguồn và tái sử dụng mẫu sẵn có, không tạo tài liệu trùng hay yêu cầu duyệt thiết kế riêng cho sửa nhỏ.

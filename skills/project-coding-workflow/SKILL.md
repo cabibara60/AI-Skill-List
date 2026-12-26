@@ -20,6 +20,8 @@ Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đế
 
 ## Phạm vi và bằng chứng
 
+* Đọc `AGENTS.md` và hướng dẫn có hiệu lực ở thư mục đang làm. Quy tắc, bản ghim và tùy chỉnh riêng của dự án được ưu tiên hơn mặc định của workflow. Nếu có nhiều skill trùng tên, đối chiếu nguồn, phiên bản và đường dẫn thật trước khi chọn.
+* Kiểm tra từng skill cần cho bước hiện tại. Các liên kết tương đối trong tài liệu trỏ đến cây nguồn, có thể thiếu khi chỉ bật một skill. Với bản chỉ có trong thư viện máy, đọc trực tiếp `SKILL.md` và tài liệu đi kèm khi dự án hoặc người dùng đã chỉ định. Tôn trọng yêu cầu gọi tay. Nếu thiếu hoặc lệch bản, báo bước bị ảnh hưởng, dùng cách tương đương khi được phép và nêu phần chưa kiểm chứng. Không tự cài, bật hoặc nâng cấp.
 * Khi bắt đầu hoặc tiếp tục tác vụ, đọc bản hiện hành của skill này. Đọc lại sau khi cập nhật. Xác minh repo, remote, workspace/worktree, nhánh và base theo yêu cầu. Kiểm tra thay đổi mới nhất của chủ dự án, phần đã stage, chưa stage và file mới trước khi sửa. Nếu nguồn đã đổi, đọc lại phần liên quan và điều chỉnh kế hoạch. Chỉ dùng quy tắc, bộ nhớ và dữ liệu đã đối chiếu đúng dự án và môi trường.
 * Câu hỏi, điều tra và review mặc định **chỉ đọc**. Nếu chưa được yêu cầu sửa, trả lời trực tiếp, không tạo file, khung dự án, báo cáo trong repo hoặc commit. Fast Path không áp dụng cho sửa bug, thay đổi hành vi hay đánh giá nội dung đặc tả.
 * Khi review hoặc trước khi triển khai, xác định bản đang có hiệu lực. Đọc đầy đủ tài liệu trong phạm vi, gồm phụ lục, chú thích, lịch sử sửa đổi và định dạng mang ý nghĩa. Với yêu cầu phức tạp, đối chiếu từng mục theo mẫu `Yêu cầu → nguồn và phiên bản → hành động → test và kết quả`. Ghi cả phần cần giữ, đã bỏ hoặc còn vướng. Dùng lại đối chiếu này khi bàn giao.

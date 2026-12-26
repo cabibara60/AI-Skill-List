@@ -14,7 +14,17 @@ Muốn chỉ định một skill, chọn một ví dụ rồi thay tên tệp, m
 | Rà màn hình, thử luồng, vẽ hình | [UI và frontend](#ui-và-frontend) hoặc [The Replica](#the-replica) |
 | Tìm skill, tra API hoặc thao tác trên máy | [Công cụ khác](#công-cụ-khác) |
 
-Các ví dụ dùng Codex. Gửi từng yêu cầu trong chat. Lệnh `git`, `npx` và các lệnh cài trong [danh mục](DANH-MUC.md) chạy ở terminal.
+Các ví dụ dùng Codex khi phiên hiện tại đã nhận đúng skill. Gửi từng yêu cầu trong chat. Lệnh `git`, `npx` và các lệnh cài trong [danh mục](DANH-MUC.md) chạy ở terminal.
+
+## Gọi từ thư viện
+
+Nếu tên không có trong menu, [kiểm tra thư viện và phạm vi](DONG-BO.md#kiểm-tra-trong-dự-án) trước. Khi agent có quyền đọc thư viện, chỉ rõ đường dẫn đến bản đã chọn trong chat. Ví dụ dưới đây dùng vị trí mẫu của Linux. Trên macOS hoặc Windows, thay bằng [đường dẫn trên máy đó](DONG-BO.md#chuẩn-bị-thư-viện). Không đưa đường dẫn riêng vào tài liệu dự án.
+
+```text
+Đọc ~/.local/share/ai-skill-list/catalog/skills/ducanh-code-rule/SKILL.md và dùng quy tắc đó để rà phần thay đổi hiện tại. Ưu tiên quy ước của dự án. Chỉ nhận xét, chưa sửa hoặc cài gì.
+```
+
+Đọc tài liệu theo đường dẫn chỉ áp dụng cho yêu cầu đó. Các lệnh `$tên-skill` hay `/tên-skill` cần agent đã nhận skill. Nếu phải dùng thường xuyên trong một dự án, [bật riêng mục đó](DONG-BO.md#bật-một-skill-cho-một-dự-án). Nếu thiếu bản yêu cầu, nêu phần thiếu và bước chưa kiểm chứng. Tôn trọng giới hạn gọi tay kể cả khi skill có trong menu.
 
 ## Văn bản và tệp
 
@@ -93,7 +103,7 @@ $orca-loop batch #41 #42 Kiểm tra phụ thuộc rồi xử lý lần lượt h
 
 ## Matt Pocock
 
-Các skill trong hai bảng đầu của [bộ Matt Pocock](https://github.com/mattpocock/skills/blob/main/.claude-plugin/plugin.json) có `disable-model-invocation: true`. Với agent hỗ trợ cờ này, bạn cần gọi đích danh. Trong Claude Code, ví dụ `/setup-matt-pocock-skills` hoặc `/retro` khi cài trực tiếp.
+Các skill trong hai bảng đầu của [bộ Matt Pocock](https://github.com/mattpocock/skills/blob/main/.claude-plugin/plugin.json) có `disable-model-invocation: true`. Với agent hỗ trợ cờ này, bạn cần gọi đích danh. Trong Claude Code, ví dụ `/setup-matt-pocock-skills` hoặc `/retro` khi cài trực tiếp. Có tên trong `AGENTS.md` chưa phải yêu cầu chạy thiết lập. Nếu chỉ muốn xem trước, chỉ định [tệp trong thư viện](DONG-BO.md#chuẩn-bị-thư-viện) và yêu cầu liệt kê tệp dự kiến sửa.
 
 ### Từ ý tưởng đến ticket
 
@@ -177,7 +187,7 @@ Nếu chưa biết tên skill, thử nhắn “Trên điện thoại, bàn phím
 
 ### Cài Unslop trong Codex
 
-Đây là yêu cầu **cài** skill. Nếu chưa có Unslop và Codex có `skill-installer`, kiểm tra thư mục đích trước khi dùng [cách cài của tác giả](https://github.com/heydamir/unslop#install). Nếu chỉ dùng cho dự án, chọn [lệnh cài trong dự án](DANH-MUC.md#ui-và-frontend). Khi đã có skill, dùng `$unslop` để rà màn hình.
+Đây là yêu cầu **cài** skill. Nếu chưa có Unslop và Codex có `skill-installer`, kiểm tra thư mục đích trước khi dùng [cách cài của tác giả](https://github.com/heydamir/unslop#install). Nếu chỉ dùng cho một dự án, ưu tiên [bật từ thư viện](DONG-BO.md#bật-một-skill-cho-một-dự-án). Kiểm tra phạm vi của trình cài bên dưới vì nó có thể thêm skill cho cả người dùng. Khi đã có skill, dùng `$unslop` để rà màn hình.
 
 ```text
 $skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop

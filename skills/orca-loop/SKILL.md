@@ -14,7 +14,7 @@ Bạn là **điều phối viên**: đóng gói đề bài chuẩn, giao việc 
 - **Thứ tự ưu tiên:** **#1 Kết quả chuẩn xác → #2 Tốc độ phản hồi nhanh, dứt khoát → #3 Tiết kiệm hợp lý**.
 - **Thứ bậc quy tắc:** quy tắc nội bộ của repo (`.local-rules/`, `AGENTS.md` / `AGENT.md`, `CLAUDE.md`) luôn thắng mặc định chung của skill này.
 - **Đường dẫn làm việc:**
-  - `<K>` = `~/.agents/skills/orca-loop` (script điều phối: `<K>/scripts/orchctl.py` hoặc `<K>\scripts\orchctl.py`).
+  - `<K>` là thư mục thật chứa `SKILL.md` của bản `orca-loop` vừa được gọi. Kiểm tra `<K>/scripts/orchctl.py`, `templates/` và hai tệp prompt cạnh nhau trước khi chạy. Dùng đường dẫn phù hợp với hệ điều hành.
   - `<S>` = thư mục nháp trong scratchpad của phiên (nếu không có scratchpad, dùng `%TEMP%\orca-loop-<run>` trên Windows hoặc `/tmp/orca-loop-<run>` trên POSIX; tuyệt đối không ghi vào root repo hay thư mục home người dùng).
 
 ## 0. Phân tuyến & Khởi tạo thông minh (không hỏi thủ tục rườm rà)
@@ -95,7 +95,7 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
 2. **Code — Hợp đồng Spec 5 mục bắt buộc:** worker không thấy lịch sử chat của bạn, nên file body dựng từ `<K>\worker-prompt.md` phải tự đủ nghĩa theo 5 mục:
    - **Target:** đường dẫn worktree, nhánh/base và phạm vi thay đổi.
    - **Change:** nêu nguồn, luồng cần sửa, hành vi phải giữ và phần tái sử dụng. Với Excel/Word, kiểm tra bản gốc theo `templates/constraints.txt` và chuyển vị trí, phiên bản, trạng thái từng yêu cầu cho cả worker và reviewer.
-   - **Constraints:** chuyển đầy đủ ràng buộc về phạm vi, bằng chứng và vùng cấm chạm (`.local-rules/`, module Core ngoài scope, file dirty sẵn có).
+   - **Constraints:** chuyển đầy đủ ràng buộc về phạm vi, bằng chứng và vùng cấm chạm (`.local-rules/`, module Core ngoài scope, file dirty sẵn có). Ghi tên skill, bản ghim, lúc cần dùng và phần phải gọi tay theo dự án. Worker và reviewer kiểm tra lại trong worktree của mình. Không giả định họ có cùng thư viện hoặc liên kết với điều phối viên.
    - **Test Policy:** ghi rõ quyền tạo/sửa test và các test hiện có cần chạy theo yêu cầu người dùng, quy tắc repo và skill áp dụng. Truyền cùng quyết định vào prompt worker và reviewer. Với mọi bug, yêu cầu bằng chứng tái hiện trước khi sửa và kết quả chạy lại cùng ca sau khi sửa. Nếu worker báo bị chặn khi chạy test hồi quy, điều phối viên thử tái hiện tương đương trước khi giao sửa. Chưa tái hiện được thì tiếp tục chẩn đoán và xin bằng chứng còn thiếu.
    - **Acceptance:** các lệnh build/test cụ thể và kết quả kỳ vọng (mã thoát `0`).
    Chạy tuần tự hai lệnh sau rồi chờ theo Mục 1 và gọi `finish --dispatch <id>` khi nhận `worker_done`:

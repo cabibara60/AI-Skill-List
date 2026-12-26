@@ -4,13 +4,43 @@
 
 Chạy lệnh trong terminal. Mỗi dòng cài là một lựa chọn riêng. Ghi ngày thêm theo dạng `dd-mm-yyyy`. Sao chép `23‑12‑2026` rồi thay các chữ số để giữ dấu nối không ngắt dòng. Ô trống nghĩa là chưa ghi ngày.
 
+## Phiên bản chuẩn
+
+Dùng bảng này để [đồng bộ từng máy](DONG-BO.md). Bản chuẩn là mốc để đối chiếu khi dự án chưa ghim riêng. Ngày thêm, nhánh `main`, ví dụ lệnh cài và mục chưa có trong bảng đều **không xác định phiên bản**. Các nguồn chưa ghim chỉ để tham khảo. Ghi lại nguồn và commit đã kiểm tra trước khi dùng cho cả nhóm. Không hạ phiên bản đang dùng chỉ vì bảng ghi mốc thấp hơn.
+
+### Nguồn nội bộ
+
+Phiên bản từng thư mục là **mã cây Git** của nó tại bản danh mục đang đọc. Ví dụ, chạy `git rev-parse HEAD:skills/ducanh-code-rule` trong bản clone sạch. Mã cây bao gồm cả tệp tham chiếu và quyền thực thi. Kiểm tra thêm `git status --short -- skills/ducanh-code-rule` vì mã cây của `HEAD` không phản ánh sửa đổi chưa commit.
+
+| Thư mục trong AI-Skill-List | Mã cây chuẩn |
+|---|---|
+| [skills/ducanh-code-rule](skills/ducanh-code-rule/) | `df70b4f95a038ff5bfc73f336235eead714204e1` |
+| [skills/project-coding-workflow](skills/project-coding-workflow/) | `29a202599414c3e82b631fe0e63ac15986fba4f9` |
+| [skills/conventional-commits](skills/conventional-commits/) | `95e1925936e62a19592c085504bbde7763f45226` |
+| [skills/security-audit](skills/security-audit/) | `fcb8a4682dabd9e88dca1b94f2ac0c625ac6eeeb` |
+| [skills/sql-query-tuning](skills/sql-query-tuning/) | `79b97e8af414eb73e5a0ad13bf9e79cae7874231` |
+| [skills/orca-loop](skills/orca-loop/) | `409003b09c732c65ced0cd3b32d75ccf126cf4c5` |
+
+### Nguồn ngoài đã đối chiếu
+
+Liên kết chứa commit đầy đủ. Chọn đúng thư mục, kể cả khi kho có nhiều bản dành cho các agent khác nhau.
+
+| Skill hoặc công cụ | Nguồn chuẩn | Bản và phạm vi đề xuất |
+|---|---|---|
+| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b) | `772ddef05eac`, gốc kho, dùng chung nếu thường viết |
+| `docx` | [anthropics/skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/docx) | `719bc4d77075`, dùng chung khi thường đọc Word |
+| `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/cf40f6eb937e8ec9212250622e95d59b276f6802/skills/find-skills) | `cf40f6eb937e`, dùng chung khi thường tra cứu |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/baf94cc174f06237455ae511b7c0fff5ee38390f/.agents/skills/impeccable) | `4.13.21` tại `baf94cc174f0`, engine `0.1.56`. Thư viện, chỉ bật cho dự án cần UI |
+| `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/setup-matt-pocock-skills) | `688f28b1fffc`. Thư viện, gọi tay khi thiết lập dự án |
+| `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify/tree/93060102f482ff4c757344187fe51b0192bdc3ad/graphify) | `graphifyy 0.9.133` và skill cùng bản. Có thể dùng chung, đồ thị và hook tách theo dự án |
+| `agent-desktop` | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop/tree/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/skills) | CLI `1.4.1` và hướng dẫn cùng bản cho hệ điều hành của máy có giao diện |
+
 ## Cách chọn bản cài
 
-[Skills CLI](https://github.com/vercel-labs/skills) cần Node.js và npm để chạy `npx`. Dùng [`--list`](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) để xem tên mà chưa cài. Đọc `SKILL.md` của mục đã chọn và kiểm tra cả những skill mà nó gọi tiếp.
-
-- Với Codex, chạy `npx skills add` ở gốc **dự án sẽ dùng skill** để cài vào `.agents/skills/`. Chỉ thêm `-g` hoặc `--global` cho mục dùng chung đã chọn. Trên Windows, `~/.agents/skills/` tương ứng với `%USERPROFILE%\.agents\skills\`.
-- Đổi `-a codex` thành `-a antigravity`, `-a antigravity-cli`, `-a claude-code` hoặc `-a cursor` theo [agent và đường dẫn thực tế](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Chẳng hạn, Claude Code đọc `.claude/skills/` trong dự án. Kiểm tra các liên kết tới bản chung trước khi tạo bản khác.
-- Nếu có `skills-lock.json`, giữ lại nguồn, commit và nội dung đã ghim. Kiểm tra thay đổi dự kiến của trình cài, kể cả hook, cấu hình và tệp khóa. Không cập nhật đồng loạt để xử lý một skill thiếu.
+1. Đọc [cách chọn phạm vi](README.md) và [kiểm tra trong dự án](DONG-BO.md#kiểm-tra-trong-dự-án). Dùng bản đúng đã có, kể cả bản từ plugin. Chỉ tải phần thiếu. Kiểm tra `SKILL.md` cùng phụ thuộc, script và giấy phép.
+2. Mặc định giữ skill chuyên biệt trong thư viện. [Bật riêng một mục](DONG-BO.md#bật-một-skill-cho-một-dự-án) hoặc [đọc tay](GOI-SKILL-THU-CONG.md#gọi-từ-thư-viện). Khi cần ghim hay tùy chỉnh, theo [cách quản lý trong repo](DONG-BO.md#khi-dự-án-phải-giữ-bản-riêng).
+3. Các dòng `npx skills add` bên dưới là **lựa chọn cài trực tiếp** khi đã quyết định phạm vi, có thể lấy bản khác bảng chuẩn. Muốn dùng đúng mốc, lấy nguồn tại commit trong bảng. Không chạy cả khối. [Skills CLI](https://github.com/vercel-labs/skills) cần Node.js và npm. Dùng [`--list`](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) để xem tên trước khi cài.
+4. Với Codex, `-g` chọn phạm vi người dùng. Nếu cố ý cài vào dự án, chạy ở gốc dự án đích và bỏ `-g`. Đổi `-a codex` theo [agent và đường dẫn thực tế](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Chẳng hạn Claude Code dùng `.claude/skills/`. Kiểm tra liên kết, thay đổi cấu hình, hook và `skills-lock.json`. Giữ bản đã ghim, không cập nhật cả danh sách để xử lý một mục.
 
 ## Hằng ngày
 
@@ -44,16 +74,7 @@ Với Word, giữ cả thư mục skill, gồm script và lược đồ XSD. Tù
 | Soạn thông điệp commit theo Conventional Commits | [`conventional-commits`](skills/conventional-commits/SKILL.md) |
 | Giao việc cho worker Orca khi người dùng gọi trực tiếp | [`orca-loop`](skills/orca-loop/SKILL.md) |
 
-```bash
-npx skills add cabibara60/AI-Skill-List --list
-npx skills add cabibara60/AI-Skill-List --skill project-coding-workflow -a codex
-npx skills add cabibara60/AI-Skill-List --skill sql-query-tuning -a codex
-npx skills add cabibara60/AI-Skill-List --skill security-audit -a codex
-npx skills add cabibara60/AI-Skill-List --skill conventional-commits -a codex
-npx skills add cabibara60/AI-Skill-List --skill ducanh-code-rule -a codex
-```
-
-Nếu đã clone nguồn, có thể thay `cabibara60/AI-Skill-List` bằng đường dẫn đến bản clone. Vẫn chạy từ dự án đích. `.` chỉ đúng khi thư mục hiện tại chính là nguồn.
+Sau khi clone, sáu thư mục trên đã có trong thư viện. Dùng [ví dụ cho một dự án](DONG-BO.md#bật-một-skill-cho-một-dự-án). `skills/` trong bản clone là nơi lưu nguồn, Codex không tự nạp cả danh mục từ đó.
 
 ### Phụ thuộc của workflow
 
@@ -63,11 +84,7 @@ Khi triển khai, kiểm tra xem dự án đã có `ducanh-code-rule`, `ponytail
 
 ### Orca Loop
 
-Chỉ chọn [`orca-loop`](skills/orca-loop/SKILL.md) khi cần điều phối worker trên máy có Orca. Bản hiện tại lấy `<K>` là `~/.agents/skills/orca-loop` để tìm [`scripts/orchctl.py`](skills/orca-loop/scripts/orchctl.py). Giữ đúng đường dẫn này cùng các tệp đi kèm. Đây là ngoại lệ của nhóm công cụ theo môi trường.
-
-```bash
-npx skills add cabibara60/AI-Skill-List --skill orca-loop -a codex -g
-```
+Chỉ chọn [`orca-loop`](skills/orca-loop/SKILL.md) trên máy có Orca và chỉ chạy khi được gọi trực tiếp. Nếu dùng thường xuyên, có thể cài một bản chung. Giữ đủ `scripts/`, `templates/`, `agents/` và hai tệp prompt. Xác định `<K>` từ thư mục chứa bản `SKILL.md` vừa gọi. Với bản cũ yêu cầu `~/.agents/skills/orca-loop`, giữ đường dẫn cho đến khi nâng và kiểm tra xong.
 
 Kiểm tra Orca CLI, Python và các skill mà chế độ đã chọn sử dụng, kể cả `ponytail-review` và `security-audit`. Xem [quyền commit, báo cáo ticket và mở PR](GOI-SKILL-THU-CONG.md#orca-loop).
 
@@ -89,7 +106,7 @@ npx skills add mattpocock/skills --list
 npx skills add android/skills --list
 ```
 
-Chọn dòng phù hợp với công việc trong dự án đang mở. Nếu chỉ cần một skill, giữ lại đúng cặp `--skill` và tên của nó.
+Chỉ khi cần cài trực tiếp vào dự án, chọn một dòng và giữ lại cặp `--skill` cùng tên cần dùng. Với skill đã có trong thư viện, bỏ qua khối này.
 
 ```bash
 npx skills add DietrichGebert/ponytail --skill ponytail --skill ponytail-review -a codex
@@ -98,7 +115,7 @@ npx skills add mattpocock/skills --skill domain-modeling --skill to-spec -a code
 npx skills add android/skills --skill android-profiler -a codex
 ```
 
-Với `android-profiler`, chạy lệnh ở gốc dự án Android và chọn phạm vi dự án. Giữ cả `references/` và `workflows/` trong `.agents/skills/android-profiler/`.
+Với `android-profiler`, chỉ bật ở dự án Android cần phân tích. Giữ cả `references/` và `workflows/` cùng `SKILL.md`.
 
 Với Matt Pocock, đối chiếu [manifest](https://github.com/mattpocock/skills/blob/main/.claude-plugin/plugin.json) với `SKILL.md` trong `skills/engineering/` hoặc `skills/productivity/`. [Thiết lập dự án](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md) khi cần xác định nơi lưu ticket, nhãn, thuật ngữ và quyết định kiến trúc. [Ví dụ gọi từng bước](GOI-SKILL-THU-CONG.md#matt-pocock).
 
@@ -117,6 +134,8 @@ Với Matt Pocock, đối chiếu [manifest](https://github.com/mattpocock/skill
 | [Pixelcore](https://github.com/xikhar/pixelcore) | Vẽ pixel art với [skill và thư viện WebGL2](https://github.com/xikhar/pixelcore/blob/main/skills/pixelcore/SKILL.md). | 22‑12‑2026 |
 
 Theo [workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow), đọc `a2ui` trước khi sửa giao diện. Giữ component hiện có cho màn hình thường. Với UI mới, thống nhất thiết kế và duyệt bản thử trước khi triển khai đầy đủ. [Kiểm tra giao diện web](skills/project-coding-workflow/SKILL.md#thiết-kế-và-kiểm-chứng-giao-diện) bằng `webapp-testing` và `web-design-guidelines`. Nếu thiếu skill, dùng công cụ hiện có để kiểm tra tương đương và báo giới hạn.
+
+Nếu đã chọn cài trực tiếp cho một dự án giao diện, xem từng lựa chọn dưới đây. Với Impeccable đã ghim, ưu tiên bản trong bảng chuẩn hoặc bản riêng của dự án.
 
 ```bash
 npx skills add a2ui-project/a2ui --skill a2ui -a codex
@@ -156,7 +175,7 @@ claude plugin marketplace add GoogleChrome/modern-web-guidance
 claude plugin install modern-web-guidance@googlechrome
 ```
 
-[Unslop trong Codex](GOI-SKILL-THU-CONG.md#cài-unslop-trong-codex) có thêm cách cài bằng `skill-installer`. Nếu chỉ dùng cho dự án, ưu tiên dòng Skills CLI ở trên.
+[Unslop trong Codex](GOI-SKILL-THU-CONG.md#cài-unslop-trong-codex) có thêm cách cài bằng `skill-installer`. Với một dự án, ưu tiên bật riêng từ thư viện.
 
 ## Công cụ và dịch vụ
 
@@ -171,18 +190,18 @@ claude plugin install modern-web-guidance@googlechrome
 
 ### Ứng dụng trên máy
 
-Trên máy có giao diện, `agent-desktop` dùng cây trợ năng để nhận diện nút và ô nhập bằng `@ref`. Với ứng dụng Windows, kiểm tra [`agent-desktop-windows`](https://github.com/vercel-labs/agent-desktop/blob/main/skills/agent-desktop-windows/SKILL.md). Với desktop Linux, xem [`agent-desktop-linux`](https://github.com/vercel-labs/agent-desktop/blob/main/skills/agent-desktop-linux/SKILL.md) và AT-SPI. Bỏ qua nhóm này trên máy chủ không có giao diện.
+Trên máy có giao diện, `agent-desktop` dùng cây trợ năng để nhận diện nút và ô nhập bằng `@ref`. Với ứng dụng Windows, kiểm tra [`agent-desktop-windows`](https://github.com/vercel-labs/agent-desktop/blob/main/skills/agent-desktop-windows/SKILL.md). Trên macOS, xem [`agent-desktop-macos`](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/skills/agent-desktop-macos/SKILL.md). Với desktop Linux, xem [`agent-desktop-linux`](https://github.com/vercel-labs/agent-desktop/blob/main/skills/agent-desktop-linux/SKILL.md) và AT-SPI. Bỏ qua nhóm này trên máy chủ không có giao diện.
 
 Nếu cần CLI mà máy chưa có, gói npm yêu cầu Node.js từ 18. Lệnh này cài CLI vào thư mục toàn cục của npm.
 
 ```bash
-npm install -g agent-desktop
+npm install -g agent-desktop@1.4.1
 ```
 
-Kiểm tra quyền và đọc hướng dẫn cho hệ điều hành hiện tại.
+Xác nhận CLI đang chạy và đọc hướng dẫn tích hợp cho hệ điều hành hiện tại. Khi cần kiểm tra quyền trên máy được phép thao tác, dùng `agent-desktop status`. Tài liệu cài rời có thể khác bản đi kèm CLI.
 
 ```bash
-agent-desktop status
+agent-desktop --version
 agent-desktop skills get desktop
 agent-desktop skills get platform
 ```
@@ -233,20 +252,22 @@ Trong monorepo có đồ thị riêng từng ứng dụng, chạy tại thư m�
 
 Tên gói Python là `graphifyy`, lệnh chạy là `graphify`. Chọn cách cài hoặc nâng cấp phù hợp với môi trường hiện tại. Kiểm tra bản ghim trước khi nâng cấp. Trên Windows, kiểm tra `PATH` của thư mục chứa `graphify.exe`.
 
-```bash
-uv tool install --upgrade graphifyy
-# hoặc: pipx upgrade graphifyy
-# hoặc: python -m pip install -U graphifyy
-```
-
-Theo [hướng dẫn v8](https://github.com/Graphify-Labs/graphify/blob/v8/README.md), chọn một dòng theo agent. Kiểm tra các tệp cấu hình và hook mà trình cài sẽ sửa. Khi nâng cấp, giữ đúng phạm vi cũ và kiểm tra cả `SKILL.md` lẫn `references/`.
+Trên máy mới chọn **một** lệnh cài CLI, rồi kiểm tra phiên bản. Nếu đã cài, dùng trình quản lý hiện tại để nâng đến bản dự án chọn, tránh tạo CLI thứ hai trên `PATH`.
 
 ```bash
-graphify install --project --platform agents
-graphify install --project --platform codex
+pipx install graphifyy==0.9.133
+# hoặc: uv tool install graphifyy==0.9.133
+graphify --version
 ```
 
-`--platform agents` đặt skill vào `.agents/skills/` của dự án khi có `--project`. Các lệnh cũ như `graphify install` hoặc `graphify codex install` có thể ghi ra phạm vi người dùng. [Tạo đồ thị](GOI-SKILL-THU-CONG.md#graphify) từ thư mục cần phân tích.
+Nếu chỉ cần dùng CLI thì dừng ở đây. Nếu cần skill, ưu tiên bản đã có đúng phiên bản. Với [Graphify 0.9.133](https://github.com/Graphify-Labs/graphify/tree/93060102f482ff4c757344187fe51b0192bdc3ad), chọn đúng **một** biến thể và kiểm tra tác động trước khi cài vào dự án.
+
+| Khi cần | Lệnh và tác động |
+|---|---|
+| Bộ tài liệu Agents ở đường dẫn Codex quét trong repo | `graphify install --project --platform agents` ghi vào `.agents/skills/graphify/` |
+| Tích hợp Codex riêng của Graphify | `graphify install --project --platform codex` ghi vào `.codex/skills/graphify/`, có thể sửa `AGENTS.md` và `.codex/hooks.json`. Chỉ dùng khi đã duyệt cả các thay đổi này |
+
+Hai biến thể có tài liệu khác nhau. Bỏ `--project` chỉ khi chủ đích là cài ở phạm vi người dùng. Khi nâng, giữ đúng biến thể và phạm vi cũ. So sánh `SKILL.md`, `references/` và `.graphify_version`. Kiểm tra lại trong phiên mới trước khi [tạo đồ thị](GOI-SKILL-THU-CONG.md#graphify) từ thư mục cần phân tích.
 
 Với repo đơn, xem hook và merge driver có sẵn trước khi quyết định bật đồng bộ tự động. `graphify hook install` có thể sửa `post-commit`, `post-checkout`, `post-merge` và `post-rewrite`. Kiểm tra trạng thái trước và sau khi cài.
 
@@ -321,6 +342,6 @@ args = ["-y", "@playwright/mcp@latest"]
 
 ## Cập nhật danh mục
 
-Sửa skill nội bộ trong `skills/<tên-skill>/`, gồm `SKILL.md` và các tệp đi kèm. Với nguồn ngoài, thêm liên kết, cách chọn và hướng dẫn của tác giả. Không chép repo ngoài vào đây hoặc thêm submodule.
+Sửa skill nội bộ trong `skills/<tên-skill>/`, gồm `SKILL.md` và các tệp đi kèm. Với nguồn ngoài, thêm liên kết, cách chọn và hướng dẫn của tác giả. [Cập nhật mốc đã đối chiếu](AGENTS.md) cùng ví dụ và mẫu khai báo có liên quan. Không chép repo ngoài vào đây hoặc thêm submodule.
 
 Để đối chiếu lệnh cài toàn cục trên máy cũ, xem `git show 5b96b77b75021910a91b45064ff0b769572cff14:README.md` trong bản clone có lịch sử đó. Chỉ dùng bản cũ để nhận diện nguồn và phạm vi. [Quay lại bước kiểm kê](README.md#máy-đã-cài-theo-cách-cũ).
