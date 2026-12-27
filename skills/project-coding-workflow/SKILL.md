@@ -1,6 +1,6 @@
 ---
 name: project-coding-workflow
-description: "Luồng chuẩn làm việc với dự án, từ lên ý tưởng đến triển khai, gồm sửa giao diện. Phân 3 tuyến: Tuyến nhanh (Fast Path), Tuyến Lên ý tưởng & Mài sắc yêu cầu (Ideation/Grill/Spec), và Tuyến triển khai Base Code 5 bước (Khảo sát → Thiết kế/Ponytail → Triển khai → Kiểm chứng → Lưu nhớ)."
+description: "Dùng khi cần làm rõ yêu cầu, lập hoặc thực hiện kế hoạch, sửa lỗi, thay đổi code, thiết kế lại UI, rà diff hay kiểm chứng tính năng. Chọn skill theo việc người dùng mô tả và quy tắc dự án, kể cả khi họ không nêu tên skill."
 ---
 
 # Project Coding & Ideation Workflow
@@ -72,6 +72,22 @@ Trong cả hai trường hợp, thiết kế và kiểm tra các trạng thái p
 1. Chạy ứng dụng, mở trình duyệt và dùng `webapp-testing` để thao tác trên luồng thực bị ảnh hưởng với dữ liệu thử nghiệm. Chụp và xem ảnh màn hình ở cả ba cỡ **desktop, tablet, mobile**, kể cả khi chỉ đổi CSS. Kiểm tra tràn nội dung, che khuất và khả năng thao tác.
 2. Dùng `web-design-guidelines` rà phần đã sửa. Đối chiếu với thiết kế, thử điều hướng bằng bàn phím, kiểm tra thứ tự và dấu hiệu focus, nhãn, thông báo lỗi và độ tương phản. Sửa lỗi do thay đổi gây ra rồi kiểm tra lại.
 3. Báo các bước, kết quả mong đợi và thực tế, kích thước từng khung nhìn và đính kèm hoặc dẫn tới ảnh đã che dữ liệu nhạy cảm. Nếu bị chặn, ghi rõ nguyên nhân, cách kiểm tra thay thế và phần chưa kiểm chứng. Chỉ kết luận cho những gì đã thực sự kiểm tra.
+
+## Chọn skill theo việc được giao
+
+Đọc yêu cầu và quy tắc trước. Chọn dòng phù hợp với bước đang làm, kể cả khi người dùng không gõ tên skill. Việc nhỏ đi thẳng đến [tuyến nhanh](#2-tuyến-1--tuyến-nhanh-fast-path). Yêu cầu chỉ xem hoặc đề xuất dừng ở nhận xét và phương án.
+
+| Tình huống | Cách xử lý |
+|---|---|
+| Bàn ý tưởng hoặc lập kế hoạch nhiều bước | Khi dự án dùng Superpowers, dùng `brainstorming` để chốt thiết kế, rồi `writing-plans` nếu được yêu cầu lập kế hoạch. Dùng lại thiết kế đã duyệt |
+| Làm theo kế hoạch đã duyệt | Nếu tự triển khai, chọn `executing-plans`. Chỉ chọn `subagent-driven-development` khi được phép giao việc và có công cụ phù hợp. Kiểm tra cả script và tài liệu dùng chung giữa các thư mục. Không tự chuyển sang Orca Loop |
+| Điều tra lỗi hoặc sửa code | Dùng `systematic-debugging` khi chẩn đoán. Tái hiện lỗi trước khi sửa. Khi viết code, theo Bước 1–4. Với SQL, thêm `sql-query-tuning` |
+| Đề xuất giao diện APK, chỉnh màn hình hoặc xem hiện tượng giật | Áp dụng quy tắc UI ở trên cho thiết kế. Nếu cần phân tích bản ghi Perfetto, dùng `android-profiler`. Tách kiểm thử trên thiết bị khỏi thử trình duyệt |
+| Chỉ rà thay đổi | Áp dụng các tiêu chí liên quan ở Bước 4 trong phạm vi chỉ đọc. Không tự sửa, commit hay đăng nhận xét |
+
+Nếu dự án có cấu hình cho `skill-check.py`, dùng bản tin cậy của AI-Skill-List để kiểm tra phần cần thiết khi nhận worktree mới, đổi bản hoặc gặp lỗi. Khi không có công cụ, kiểm tra trực tiếp tệp, phiên và phụ thuộc. Có tệp trên máy chưa chứng minh agent đã nạp hoặc công cụ chạy được. Chỉ gọi skill thủ công khi người dùng yêu cầu đích danh, kể cả khi nó nằm trong bộ dự án. Không tự cài, tạo worktree, giao việc, ghi tài liệu hay gửi dữ liệu chỉ vì một skill gợi ý.
+
+Khi bàn giao, nêu ngắn gọn skill đã dùng, quyết định hoặc phép kiểm tra cụ thể và kết quả. Ghi riêng phần bị chặn hoặc đã thay bằng cách khác. Không liệt kê cả danh mục.
 
 ## 1. Cơ chế phân tầng tác vụ (3-Lane Routing)
 

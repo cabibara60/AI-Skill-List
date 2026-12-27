@@ -33,7 +33,7 @@ Bạn là worker triển khai code trong worktree hiện tại (nhánh `{{BRANCH
 
 ## 5. Cấu trúc báo cáo tại `--report-path`
 Ghi báo cáo đầy đủ vào đường dẫn `--report-path` gồm **đúng 4 mục**:
-- **Đã làm**: Tóm tắt thay đổi theo từng yêu cầu/tiêu chí nghiệm thu và cách tái sử dụng cấu trúc sẵn có. Dẫn nguồn và nêu vì sao code sẵn có chưa đủ cho mỗi file, dependency, lớp trừu tượng mới hoặc thay đổi schema.
+- **Đã làm**: Tóm tắt thay đổi theo từng yêu cầu/tiêu chí nghiệm thu và cách tái sử dụng cấu trúc sẵn có. Nêu skill thực sự áp dụng và quyết định hoặc phép thử tương ứng. Dẫn nguồn và nêu vì sao code sẵn có chưa đủ cho mỗi file, dependency, lớp trừu tượng mới hoặc thay đổi schema.
 - **Lệnh đã chạy (kèm exit code)**: Từng lệnh kiểm chứng/test đã thực thi, mã thoát thật và tóm tắt kết quả (pass/fail).
 - **File đã sửa**: Danh sách file sửa/thêm mới kèm mục đích ngắn gọn (nêu rõ lý do nếu chạm file ngoài dự kiến).
 - **Điểm cần lưu ý / Câu hỏi mở**: Rủi ro biên, giới hạn môi trường, độ lệch đặc tả (nếu có) hoặc ghi `"Không có"`.

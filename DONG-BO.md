@@ -57,6 +57,8 @@ Trên Windows dùng `Set-Location -LiteralPath $Library` thay dòng `cd`. Kiểm
 
 ## Kiểm tra trong dự án
 
+Nếu đã clone AI-Skill-List, tại thư mục ứng dụng đặt `AI_SKILL_LIST` trỏ tới bản clone. Bash hoặc Zsh dùng `export AI_SKILL_LIST="$catalog"`, PowerShell dùng `$env:AI_SKILL_LIST = $Catalog`. Chạy [công cụ chỉ đọc](KIEM-TRA.md) rồi đối chiếu các bước bên dưới. Chuyển máy thì đặt lại biến. Giữ đường dẫn cá nhân ngoài Git.
+
 1. Chạy `git rev-parse --show-toplevel` và `git status --short --branch`. Xác nhận đúng máy, nhánh, worktree và thư mục con của ứng dụng. Đọc `AGENTS.md` áp dụng cho phần việc. Trong [Codex](https://developers.openai.com/codex/guides/agents-md/), `AGENTS.override.md` được xét trước `AGENTS.md` cùng cấp. Nếu có nhiều cấp, kiểm tra cả quy tắc gần thư mục làm việc.
 2. Đối chiếu tên trong `SKILL.md`, nguồn, phiên bản, đường dẫn thật, tệp khóa, plugin và cấu hình tắt skill. [Codex](https://developers.openai.com/codex/skills/) tìm `.agents/skills/` từ thư mục làm việc lên gốc repo và có phạm vi người dùng. Nhiều bản cùng tên có thể cùng xuất hiện. Chọn đúng bản dự án chỉ định, không suy ra từ tên.
 3. Mở phiên mới ở đúng thư mục. Kiểm tra menu `/skills` hoặc gõ `$` trong Codex. Với agent khác, dùng menu và đường dẫn của agent đó. Đề nghị agent nêu nguồn và tóm tắt một quy tắc trong bản đã chọn. Nếu chưa chứng minh được bản nào đang nạp, ghi **chưa xác minh**.
@@ -99,7 +101,9 @@ git -C $Catalog status --short -- "skills/$Name"
 
 ## Bật một skill cho một dự án
 
-Dùng khi dự án muốn theo bản trong thư viện máy. Ví dụ dưới đây tạo liên kết cho `ducanh-code-rule`, **không ghim**. Kiểm tra cây nguồn khớp danh mục và không có sửa đổi riêng. Chạy tại gốc repo đích, sau khi xác nhận chưa có bản cùng tên ở cấp khác. Chỉ dùng thư mục do mình quản lý, không đi qua thư mục cha là liên kết. Các lệnh thêm đúng một đường dẫn vào [danh sách loại trừ cục bộ của Git](https://git-scm.com/docs/gitignore), có thể dùng chung giữa các worktree. Không loại trừ toàn bộ `.agents/skills/`.
+Ưu tiên [bản riêng trong Git](#khi-dự-án-phải-giữ-bản-riêng) cho skill cả nhóm cần sau khi clone. Khi chỉ dùng một lần, [đọc theo đường dẫn](GOI-SKILL-THU-CONG.md#gọi-từ-thư-viện). Trên Windows, tránh tạo junction trong worktree. Git có thể ghi xuyên qua junction vào thư viện chung khi nhánh đến chứa tệp ở cùng đường dẫn, kể cả khi `git status` sạch.
+
+Ví dụ POSIX dưới đây dành cho dự án muốn theo một bản trong thư viện, **không ghim**. Kiểm tra cây nguồn khớp danh mục, không có sửa đổi riêng hay bản cùng tên ở cấp khác. Chạy ở gốc dự án và chỉ dùng thư mục mình quản lý. [Loại trừ cục bộ của Git](https://git-scm.com/docs/gitignore) có thể tác động mọi worktree. Không loại trừ toàn bộ `.agents/skills/`. Kiểm tra nhánh sắp chuyển như bên dưới trước khi dùng liên kết.
 
 **Linux và macOS**
 
@@ -127,42 +131,52 @@ Dùng khi dự án muốn theo bản trong thư viện máy. Ví dụ dưới đ
 )
 ```
 
-**Windows** dùng [junction](https://learn.microsoft.com/powershell/module/microsoft.powershell.management/new-item) trên ổ cục bộ hỗ trợ. Nếu máy hoặc agent không hỗ trợ, dùng đường dẫn thủ công. Không tự nâng quyền.
+Nếu đích đã có, dừng và kiểm tra bản đó. Sau khi bật, kiểm tra lại trong và ngoài dự án ở phiên mới. Gỡ đúng liên kết khi cần, giữ nguyên nguồn.
+
+### Trước khi cập nhật dự án có liên kết cũ
+
+Chạy ở gốc dự án đích. Sau khi fetch, thay `origin/main` bằng **đúng nhánh hoặc mã commit sắp nhận**. Kiểm tra mọi đường dẫn đang liên kết, kể cả thư mục cha. Ví dụ sau chạy được trong PowerShell và Bash.
+
+```bash
+git worktree list
+git ls-tree -r --name-only origin/main -- .agents/skills
+git check-ignore -v -- .agents/skills/ducanh-code-rule/SKILL.md
+git status --short --ignored -- .agents/skills/ducanh-code-rule
+```
+
+Nếu nhánh đến có tệp trùng đường dẫn, hoặc chưa chắc nhánh nào sẽ được áp dụng, **gỡ liên kết trước** khi pull, merge hoặc chuyển nhánh. Không dựa vào `--ff-only` hay `info/exclude` để bảo vệ bản chung. Sao lưu ở ngoài đường dẫn tự quét nếu có thay đổi riêng. Khi không thể đối chiếu an toàn, dùng một checkout sạch khác.
+
+Trên Windows, kiểm tra bằng PowerShell. Ví dụ chỉ gỡ **junction cũ đã xác nhận** trỏ đúng vào `$Catalog`. Dùng khi đã quyết định gỡ. Với đích khác, dừng để đối chiếu. Không xóa đệ quy hay xóa tệp bên trong liên kết.
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    $Name = 'ducanh-code-rule'
-    $Src = Join-Path $Catalog "skills/$Name"
-    $Dst = ".agents/skills/$Name"
     $Root = git rev-parse --show-toplevel
     if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath $Root).FullName -ne $PWD.Path) { throw 'Sai gốc dự án.' }
-    if (!(Test-Path -LiteralPath "$Src/SKILL.md" -PathType Leaf)) { throw 'Thiếu nguồn.' }
+    $Name = 'ducanh-code-rule'
+    $Src = Get-Item -LiteralPath (Join-Path $Catalog "skills/$Name") -Force
     foreach ($Parent in @('.agents', '.agents/skills')) {
-        $Dir = Get-Item -LiteralPath $Parent -Force -ErrorAction SilentlyContinue
-        if ($Dir -and (!$Dir.PSIsContainer -or ($Dir.Attributes -band [IO.FileAttributes]::ReparsePoint))) { throw 'Kiểm tra thư mục cha.' }
+        $Dir = Get-Item -LiteralPath $Parent -Force
+        if (!$Dir.PSIsContainer -or ($Dir.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Kiểm tra thư mục cha.' }
     }
-    $Tracked = git ls-files -- $Dst
-    if ($LASTEXITCODE -ne 0 -or $Tracked) { throw 'Kiểm tra bản trong Git.' }
-    New-Item -ItemType Directory -Path '.agents/skills' -Force | Out-Null
-    if (Get-ChildItem -LiteralPath '.agents/skills' -Force | Where-Object Name -eq $Name) { throw 'Đích đã tồn tại.' }
-    $Exclude = git rev-parse --git-path info/exclude
-    if ($LASTEXITCODE -ne 0) { throw 'Thiếu đường dẫn loại trừ.' }
-    git check-ignore -q -- $Dst
-    if ($LASTEXITCODE -eq 1) { Add-Content -LiteralPath $Exclude -Encoding ascii -Value "`n/$Dst" }
-    git check-ignore -q -- $Dst
-    if ($LASTEXITCODE -ne 0) { throw 'Git chưa bỏ qua liên kết.' }
-    New-Item -ItemType Junction -Path $Dst -Target $Src | Out-Null
-    if (!(Test-Path -LiteralPath "$Dst/SKILL.md" -PathType Leaf)) { throw 'Kiểm tra lại junction.' }
-    git status --short -- $Dst
+    $Dst = Join-Path $PWD ".agents/skills/$Name"
+    $Link = Get-Item -LiteralPath $Dst -Force
+    if ($Link.LinkType -ne 'Junction' -or @($Link.Target).Count -ne 1 -or @($Link.Target)[0] -ne $Src.FullName) { throw 'Giữ nguyên đích.' }
+    if (!(Test-Path -LiteralPath (Join-Path $Src.FullName 'SKILL.md') -PathType Leaf)) { throw 'Kiểm tra nguồn.' }
+    [IO.Directory]::Delete($Link.FullName, $false)
+    if ((Test-Path -LiteralPath $Dst) -or !(Test-Path -LiteralPath $Src.FullName -PathType Container)) { throw 'Kiểm tra lại liên kết và nguồn.' }
 }
 ```
 
-Nếu đích đã có, dừng và kiểm tra bản đó. Sau khi bật, `git status` ở trên phải trống. Kiểm tra lại trong phiên mới ở dự án và ở một thư mục ngoài dự án. Khi gỡ, đối chiếu loại liên kết và đích thật trước. Chỉ gỡ chính liên kết, giữ thư mục nguồn. Xóa đúng dòng loại trừ vừa thêm khi không còn worktree nào cần nó.
+Trên Linux và macOS, kiểm tra bằng `readlink` và chỉ gỡ chính symlink đã xác nhận bằng `unlink` (đường dẫn không có dấu `/` cuối). Không tái tạo link nếu nhánh mới đã có bản riêng.
 
 ### Khi dự án phải giữ bản riêng
 
-Ghép những dòng phù hợp từ [mẫu AGENTS.md](mau/AGENTS.md) vào tài liệu hiện tại. Điều chỉnh tên, nguồn, bản ghim, điều kiện sử dụng và phần sửa riêng. Nếu được phép phân phối, đưa thư mục thật kèm tài liệu, script và giấy phép vào Git. Với bản đã liên kết, gỡ liên kết theo bước trên **trước khi sao chép**. Kiểm tra `git check-ignore -v`, `git status --short` và `git diff --cached --summary` trước khi commit. Không stage liên kết máy, tệp khóa cá nhân hoặc cache. Không bỏ qua tệp khóa mà dự án đã chọn quản lý.
+Ghép những dòng phù hợp từ [mẫu AGENTS.md](mau/AGENTS.md) vào tài liệu hiện tại. Điều chỉnh tên, nguồn, bản ghim, điều kiện sử dụng và phần sửa riêng. Nếu được phép phân phối, đưa thư mục thật kèm tài liệu, script và giấy phép vào Git. Với bản đã liên kết, [gỡ liên kết](#trước-khi-cập-nhật-dự-án-có-liên-kết-cũ) **trước khi sao chép**.
+
+Kiểm tra `git check-ignore -v -- .agents/skills/ducanh-code-rule/SKILL.md`. Nếu tệp thật bị ẩn, xem `git rev-parse --git-path info/exclude` và các worktree khác. Xóa đúng dòng mình thêm khi không còn nơi nào cần. Nếu phải giữ dòng đó, chỉ sau khi xác minh thư mục thật, có quyền đưa vào Git và đã rà từng tệp, có thể stage từng đường dẫn bằng `git add -f -- .agents/skills/ducanh-code-rule/SKILL.md` và các tệp đi kèm tương ứng. Không dùng `-f` trên cả thư mục.
+
+Trước khi commit, đối chiếu `git diff --cached --summary`, `git diff --cached --name-only` và giấy phép. Không stage liên kết máy, tệp khóa cá nhân hay cache. Giữ tệp khóa do dự án quản lý. Sau khi commit, [kiểm tra với `--portable`](KIEM-TRA.md#kiểm-tra-trước-khi-chuyển-máy) ở worktree cần dùng.
 
 ## Đồng bộ và nâng cấp
 

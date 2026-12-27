@@ -15,11 +15,11 @@ Phiên bản từng thư mục là **mã cây Git** của nó tại bản danh m
 | Thư mục trong AI-Skill-List | Mã cây chuẩn |
 |---|---|
 | [skills/ducanh-code-rule](skills/ducanh-code-rule/) | `df70b4f95a038ff5bfc73f336235eead714204e1` |
-| [skills/project-coding-workflow](skills/project-coding-workflow/) | `29a202599414c3e82b631fe0e63ac15986fba4f9` |
+| [skills/project-coding-workflow](skills/project-coding-workflow/) | `50b78a33635917ae185905430cdc16b55860c588` |
 | [skills/conventional-commits](skills/conventional-commits/) | `95e1925936e62a19592c085504bbde7763f45226` |
 | [skills/security-audit](skills/security-audit/) | `fcb8a4682dabd9e88dca1b94f2ac0c625ac6eeeb` |
 | [skills/sql-query-tuning](skills/sql-query-tuning/) | `79b97e8af414eb73e5a0ad13bf9e79cae7874231` |
-| [skills/orca-loop](skills/orca-loop/) | `409003b09c732c65ced0cd3b32d75ccf126cf4c5` |
+| [skills/orca-loop](skills/orca-loop/) | `df83772d12c4b84c9bddba92f439ce1edad3dcf7` |
 
 ### Nguồn ngoài đã đối chiếu
 
@@ -34,6 +34,20 @@ Liên kết chứa commit đầy đủ. Chọn đúng thư mục, kể cả khi 
 | `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/setup-matt-pocock-skills) | `688f28b1fffc`. Thư viện, gọi tay khi thiết lập dự án |
 | `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify/tree/93060102f482ff4c757344187fe51b0192bdc3ad/graphify) | `graphifyy 0.9.133` và skill cùng bản. Có thể dùng chung, đồ thị và hook tách theo dự án |
 | `agent-desktop` | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop/tree/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/skills) | CLI `1.4.1` và hướng dẫn cùng bản cho hệ điều hành của máy có giao diện |
+
+### Mốc cho các bộ kiểm tra
+
+Các mốc sau cùng bảy nguồn ở trên nằm trong [catalog.json](catalog.json). Mỗi mục có khóa nguồn, thư mục, phạm vi đề xuất và các phụ thuộc được kiểm tra. `{name}` là tên skill. Giữ giấy phép nguồn và các tệp đi kèm. Bảng chỉ xác nhận nguồn và cấu trúc đã đối chiếu. Kiểm tra lại quyền thực thi, môi trường và giấy phép trước khi dùng hoặc đưa vào Git.
+
+| Nguồn tại commit | Mục cần lấy | Phạm vi và lưu ý |
+|---|---|---|
+| [Superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills) | `skills/<tên>` của `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `using-git-worktrees`, `finishing-a-development-branch` | Dự án. Giữ `LICENSE` (MIT), script Bash, quyền thực thi và [tệp dùng chung](KIEM-TRA.md#kế-hoạch-và-phụ-thuộc). Kiểm tra Git, Bash và công cụ shell. Chỉ dùng tính năng giao việc khi đã được phép |
+| [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills) | `skills/ponytail`, `skills/ponytail-review` | Dự án. Hướng dẫn viết và rà code, `LICENSE` (MIT) |
+| [Android Profiler](https://github.com/android/skills/tree/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/profilers/android-profiler) | `profilers/android-profiler` | Dự án Android. `LICENSE.txt` ở gốc. Kiểm tra Perfetto, quyền chạy trace processor và thiết bị nếu cần ghi trace |
+| [A2UI](https://github.com/a2ui-project/a2ui/tree/dcc9f1820f6daacb2b8cd78ef2aa630c7f517651/skills/a2ui) | `skills/a2ui` | Dự án UI. `LICENSE` ở gốc. Phụ thuộc renderer tùy nền tảng khi tích hợp |
+| [Webapp Testing](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/webapp-testing) | `skills/webapp-testing` | Dự án web. Python, Playwright, trình duyệt và ứng dụng thử. Giữ `LICENSE.txt` và `scripts/with_server.py` |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines) | `skills/web-design-guidelines` | Dự án web. Xem mục License trong README nguồn. Giữ `references/command.md`. Xác nhận quyền truy cập hướng dẫn bên ngoài khi cần |
+| [PDF](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pdf) | `skills/pdf` | Dùng chung khi thường xử lý PDF. Giữ `LICENSE.txt`, `FORMS.md`, `REFERENCE.md` và script. Tùy thao tác cần Python, pypdf hoặc Poppler |
 
 ## Cách chọn bản cài
 
@@ -80,7 +94,7 @@ Sau khi clone, sáu thư mục trên đã có trong thư viện. Dùng [ví dụ
 
 `project-coding-workflow` tách việc nhỏ như sửa chính tả, việc còn phải bàn và việc đã sẵn sàng triển khai. Câu hỏi và review mặc định chỉ đọc. Xem [phạm vi và bằng chứng](skills/project-coding-workflow/SKILL.md#phạm-vi-và-bằng-chứng), [cách đọc đặc tả Office](skills/project-coding-workflow/SKILL.md#đối-chiếu-đặc-tả-excel-và-word), [thiết kế trước khi dựng khung](skills/project-coding-workflow/SKILL.md#thiết-kế-tổng-thể-trước-khi-dựng-khung) và [cách sửa bug](skills/project-coding-workflow/SKILL.md#sửa-bug).
 
-Khi triển khai, kiểm tra xem dự án đã có `ducanh-code-rule`, `ponytail` (mặc định `full`), `ponytail-review`, `security-audit`, `verification-before-completion` và các skill chuyên môn cần dùng chưa. Chẳng hạn, sửa truy vấn cần xem `sql-query-tuning`. Kiểm tra Agent Memory và đồ thị nếu dự án dùng chúng. Nếu thiếu phụ thuộc, báo rõ bước bị ảnh hưởng và không tự cài thêm.
+Khi triển khai, [kiểm tra bộ `core`](KIEM-TRA.md) gồm workflow, `ducanh-code-rule`, `ponytail` (mặc định `full`), `ponytail-review`, `security-audit` và `verification-before-completion`. Chỉ thêm các mục chuyên môn cần dùng. Sửa truy vấn cần xem `sql-query-tuning`. Kiểm tra Agent Memory và đồ thị nếu dự án dùng chúng. Nếu thiếu phụ thuộc, báo rõ bước bị ảnh hưởng và không tự cài thêm.
 
 ### Orca Loop
 

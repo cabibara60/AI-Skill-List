@@ -29,7 +29,7 @@ Hãy đọc trực tiếp các file mã nguồn thật trong worktree và lần 
    - **State & Financial Safety:** Thao tác trừ tiền, tạo giao dịch hoặc chuyển trạng thái quan trọng đã có khóa chống trùng (idempotency / unique constraint / điều kiện trạng thái nguyên tử) chưa?
 
 ## Định dạng kết quả tại `--report-path`
-Chỉ báo cáo phát hiện đã xác minh trên code hoặc tài liệu gốc, theo mức độ nghiêm trọng. Luôn nêu phạm vi đã kiểm tra và phần chưa xác minh.
+Chỉ báo cáo phát hiện đã xác minh trên code hoặc tài liệu gốc, theo mức độ nghiêm trọng. Nêu phạm vi, skill đã dùng cùng bằng chứng tự kiểm tra trong worktree này và phần chưa xác minh. Đừng suy ra đã áp dụng skill từ tên thư mục hay danh sách trên máy điều phối.
 - `[blocker | major | minor]` `đường_dẫn_file:dòng` hoặc mục tài liệu — Nêu bằng chứng và tác động.
   - **Kịch bản lỗi:** Đầu vào / trạng thái đồng thời cụ thể → hành vi sai hoặc lỗ hổng xảy ra như thế nào → hướng sửa tối giản.
 

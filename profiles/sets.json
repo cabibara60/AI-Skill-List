@@ -1,0 +1,36 @@
+{
+  "core": {
+    "required": ["project-coding-workflow"],
+    "optional": ["systematic-debugging", "conventional-commits"]
+  },
+  "planning": {
+    "required": ["brainstorming"],
+    "optional": ["using-git-worktrees"]
+  },
+  "verification": {
+    "required": ["ponytail-review", "security-audit", "verification-before-completion"]
+  },
+  "backend": {
+    "required": ["systematic-debugging"],
+    "optional": ["sql-query-tuning"]
+  },
+  "android": {
+    "optional": ["android-profiler", "impeccable", "a2ui"]
+  },
+  "ui": {
+    "required": ["impeccable", "a2ui"]
+  },
+  "web": {
+    "required": ["impeccable", "a2ui", "webapp-testing", "web-design-guidelines"]
+  },
+  "tools": {
+    "optional": ["graphify", "agent-desktop", "find-skills"],
+    "manual": ["setup-matt-pocock-skills"]
+  },
+  "office": {
+    "optional": ["docx", "pdf", "humanizer"]
+  },
+  "orca": {
+    "manual": ["orca-loop"]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "sources": {
+    "local": {
+      "repo": "cabibara60/AI-Skill-List",
+      "path": "skills/{name}",
+      "scope": "project"
+    },
+    "superpowers": {
+      "repo": "obra/superpowers",
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/{name}",
+      "scope": "project",
+      "license": "LICENSE"
+    },
+    "ponytail": {
+      "repo": "DietrichGebert/ponytail",
+      "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "path": "skills/{name}",
+      "scope": "project",
+      "license": "LICENSE"
+    },
+    "impeccable": {
+      "repo": "pbakaus/impeccable",
+      "ref": "baf94cc174f06237455ae511b7c0fff5ee38390f",
+      "path": ".agents/skills/impeccable",
+      "scope": "project",
+      "license": "LICENSE"
+    },
+    "a2ui": {
+      "repo": "a2ui-project/a2ui",
+      "ref": "dcc9f1820f6daacb2b8cd78ef2aa630c7f517651",
+      "path": "skills/a2ui",
+      "scope": "project",
+      "license": "LICENSE"
+    },
+    "android": {
+      "repo": "android/skills",
+      "ref": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "path": "profilers/android-profiler",
+      "scope": "project",
+      "license": "LICENSE.txt"
+    },
+    "anthropic": {
+      "repo": "anthropics/skills",
+      "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "path": "skills/{name}",
+      "scope": "project",
+      "license": "skills/{name}/LICENSE.txt"
+    },
+    "web": {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "path": "skills/web-design-guidelines",
+      "scope": "project",
+      "license": "README.md#license"
+    },
+    "graphify": {
+      "repo": "Graphify-Labs/graphify",
+      "ref": "93060102f482ff4c757344187fe51b0192bdc3ad",
+      "path": "graphify",
+      "scope": "project"
+    },
+    "humanizer": {
+      "repo": "blader/humanizer",
+      "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "path": ".",
+      "scope": "user"
+    },
+    "find": {
+      "repo": "vercel-labs/skills",
+      "ref": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "path": "skills/find-skills",
+      "scope": "user"
+    },
+    "desktop": {
+      "repo": "vercel-labs/agent-desktop",
+      "ref": "e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29",
+      "path": "skills/agent-desktop",
+      "scope": "user"
+    },
+    "matt": {
+      "repo": "mattpocock/skills",
+      "ref": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/setup-matt-pocock-skills",
+      "scope": "library"
+    }
+  },
+  "skills": {
+    "project-coding-workflow": {
+      "source": "local",
+      "tree": "50b78a33635917ae185905430cdc16b55860c588",
+      "requires": ["ducanh-code-rule", "ponytail", "ponytail-review", "security-audit", "verification-before-completion"]
+    },
+    "ducanh-code-rule": {
+      "source": "local",
+      "tree": "df70b4f95a038ff5bfc73f336235eead714204e1",
+      "files": ["agents/openai.yaml", "references/project-conventions.md"]
+    },
+    "conventional-commits": {
+      "source": "local",
+      "tree": "95e1925936e62a19592c085504bbde7763f45226"
+    },
+    "sql-query-tuning": {
+      "source": "local",
+      "tree": "79b97e8af414eb73e5a0ad13bf9e79cae7874231"
+    },
+    "security-audit": {
+      "source": "local",
+      "tree": "fcb8a4682dabd9e88dca1b94f2ac0c625ac6eeeb"
+    },
+    "orca-loop": {
+      "source": "local",
+      "tree": "df83772d12c4b84c9bddba92f439ce1edad3dcf7",
+      "manual": true,
+      "files": ["scripts/orchctl.py", "templates/constraints.txt", "templates/protocol.txt", "agents/openai.yaml", "worker-prompt.md", "reviewer-prompt.md"],
+      "cli": ["orca"],
+      "requires": ["ducanh-code-rule", "ponytail", "ponytail-review", "security-audit"]
+    },
+    "brainstorming": {
+      "source": "superpowers",
+      "blob": "742286abdee17f63de7dde95b3e665ab0ebea124",
+      "requires": ["writing-plans"],
+      "files": ["builder-check-prompt.md", "visual-companion.md"]
+    },
+    "writing-plans": {
+      "source": "superpowers",
+      "blob": "28c09bbf30026af83b23a6f51749f6cbbe65b7df",
+      "execution": {
+        "self": "executing-plans",
+        "delegated": "subagent-driven-development"
+      }
+    },
+    "executing-plans": {
+      "source": "superpowers",
+      "blob": "b6c166c6fa75ae20ee19e37708ea0119089d21db",
+      "requires": ["test-driven-development", "verification-before-completion", "finishing-a-development-branch"],
+      "cli": ["bash", "git"],
+      "files": ["scripts/task-start", "scripts/task-done", "../subagent-driven-development/scripts/sdd-repo", "../subagent-driven-development/scripts/sdd-workspace", "../subagent-driven-development/scripts/task-brief", "../subagent-driven-development/scripts/review-package", "../requesting-code-review/code-reviewer.md", "../using-superpowers/references/codex-tools.md"]
+    },
+    "subagent-driven-development": {
+      "source": "superpowers",
+      "blob": "a58a66434953139af6c04fde9afd69028f96eb80",
+      "requires": ["finishing-a-development-branch"],
+      "cli": ["bash", "git"],
+      "files": ["scripts/sdd-repo", "scripts/sdd-workspace", "scripts/task-brief", "scripts/review-package", "implementer-prompt.md", "task-reviewer-prompt.md", "re-review-prompt.md", "references/preflight.md", "references/handling-reports.md", "references/cannot-verify.md", "references/resuming.md", "references/branch-guard.md", "references/batching.md", "references/final-review.md", "references/fix-loop.md"]
+    },
+    "test-driven-development": {
+      "source": "superpowers",
+      "blob": "46838cc9e893c06259e3bdad0fc2425b36242f15",
+      "files": ["writing-good-tests.md"]
+    },
+    "using-git-worktrees": {
+      "source": "superpowers",
+      "blob": "6c582179f7859f267ff34de225828f69dd208430"
+    },
+    "finishing-a-development-branch": {
+      "source": "superpowers",
+      "blob": "88794d2723179b2eb546c9145b981df462dfab9e"
+    },
+    "systematic-debugging": {
+      "source": "superpowers",
+      "blob": "49ac00f03e8d6cd4e5bcc231baab562530e0841d"
+    },
+    "verification-before-completion": {
+      "source": "superpowers",
+      "blob": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc"
+    },
+    "ponytail": {
+      "source": "ponytail",
+      "blob": "d64edd32265ba21cbf5270158f04e97d96925f27"
+    },
+    "ponytail-review": {
+      "source": "ponytail",
+      "blob": "5e48062dbf559a65a71d1fdcb98b58fac5d3e35d"
+    },
+    "android-profiler": {
+      "source": "android",
+      "blob": "25c913972fc0e9b3f63ae8da4ace5d6372d99b63",
+      "files": ["references/env_setup.md", "references/perfetto/setup.md", "references/perfetto/bin/trace_processor", "workflows/recording/recording.md", "workflows/system-trace-analysis/system-trace-analysis.md"]
+    },
+    "impeccable": {
+      "source": "impeccable",
+      "blob": "723d77c4c53496657990506c836e5355cb6217ee",
+      "version": "4.13.21",
+      "engine": "0.1.56",
+      "files": ["scripts/VERSION", "scripts/engine-checksums.txt", "scripts/command-metadata.json"]
+    },
+    "a2ui": {
+      "source": "a2ui",
+      "blob": "871cb8e0afce178216d79dcb74b21ab0861526c2"
+    },
+    "webapp-testing": {
+      "source": "anthropic",
+      "blob": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+      "files": ["scripts/with_server.py", "LICENSE.txt"]
+    },
+    "web-design-guidelines": {
+      "source": "web",
+      "blob": "6e67f6e080d104973fe89a7903464c74d980edca",
+      "files": ["references/command.md"]
+    },
+    "graphify": {
+      "source": "graphify",
+      "blob": ["11044647084d88aaff15bc5484c089d29b9ba372", "863147ea60f926f53055a7164002809ed47b6e40"],
+      "version": "0.9.133",
+      "files": [".graphify_version", "references/query.md"],
+      "cli": ["graphify"]
+    },
+    "docx": {
+      "source": "anthropic",
+      "blob": "a95379e1bb058bbca8c51edbd30de4d31ae4785b",
+      "scope": "user",
+      "files": ["scripts/office/validate.py", "LICENSE.txt"]
+    },
+    "pdf": {
+      "source": "anthropic",
+      "blob": "9f606f1cd68dcab9dabb75b548e90c1de028b8a2",
+      "scope": "user",
+      "files": ["scripts/check_fillable_fields.py", "FORMS.md", "REFERENCE.md", "LICENSE.txt"]
+    },
+    "humanizer": {
+      "source": "humanizer",
+      "blob": "64965f62df71424f22830047a1914f0c228de207"
+    },
+    "find-skills": {
+      "source": "find",
+      "blob": "822c359b75f17f751fc127cc6117e0b64ccf9e37"
+    },
+    "agent-desktop": {
+      "source": "desktop",
+      "blob": "e58e920f2336ffc7e2661dc8fea19ff80dc153c0",
+      "version": "1.4.1",
+      "cli": ["agent-desktop"]
+    },
+    "setup-matt-pocock-skills": {
+      "source": "matt",
+      "blob": "13895e3e466d750c350a666ed24097c7ffd74bdd",
+      "manual": true,
+      "files": ["domain.md", "triage-labels.md", "agents/openai.yaml"]
+    }
+  }
+}

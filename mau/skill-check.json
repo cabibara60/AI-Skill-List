@@ -1,0 +1,9 @@
+{
+  "profiles": ["core", "planning", "android"],
+  "execution": "self",
+  "required": ["systematic-debugging"],
+  "optional": ["graphify"],
+  "manual": ["orca-loop"],
+  "project_only": ["ducanh-code-rule", "project-coding-workflow"],
+  "pins": {}
+}

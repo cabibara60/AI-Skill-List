@@ -16,6 +16,14 @@ Muốn chỉ định một skill, chọn một ví dụ rồi thay tên tệp, m
 
 Các ví dụ dùng Codex khi phiên hiện tại đã nhận đúng skill. Gửi từng yêu cầu trong chat. Lệnh `git`, `npx` và các lệnh cài trong [danh mục](DANH-MUC.md) chạy ở terminal.
 
+## Khi chưa biết tên skill
+
+- “Soát bộ skill của ứng dụng này, cả tệp còn thiếu nếu clone sang máy khác. Chưa cài gì.” Đối chiếu [theo công việc](KIEM-TRA.md#chọn-theo-công-việc), tệp, phiên hiện tại và công cụ. Nêu riêng thiếu bắt buộc và tùy chọn.
+- “Đề xuất hai phương án sửa giao diện APK. Chưa viết code.” Dùng hướng dẫn thiết kế và quy ước Android. Dừng ở phương án.
+- “Tự triển khai theo kế hoạch đã duyệt. Chạy lại ca lỗi rồi báo bằng chứng.” Kiểm tra nhánh tự triển khai trong [bộ kế hoạch](KIEM-TRA.md#kế-hoạch-và-phụ-thuộc).
+
+Gọi theo đường dẫn hay tên bộ không cấp quyền cài đặt, giao việc, commit, push hay kích hoạt skill chỉ gọi tay.
+
 ## Gọi từ thư viện
 
 Nếu tên không có trong menu, [kiểm tra thư viện và phạm vi](DONG-BO.md#kiểm-tra-trong-dự-án) trước. Khi agent có quyền đọc thư viện, chỉ rõ đường dẫn đến bản đã chọn trong chat. Ví dụ dưới đây dùng vị trí mẫu của Linux. Trên macOS hoặc Windows, thay bằng [đường dẫn trên máy đó](DONG-BO.md#chuẩn-bị-thư-viện). Không đưa đường dẫn riêng vào tài liệu dự án.
@@ -81,6 +89,7 @@ Nếu muốn tự làm để học, chỉ cần nhắn “Hướng dẫn tôi t�
 
 | Cách làm | Ví dụ |
 |---|---|
+| [Lập kế hoạch](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md) | `$writing-plans Lập kế hoạch theo thiết kế đã duyệt, kèm cách kiểm tra từng bước. Chưa triển khai.` |
 | [Agent chính triển khai](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) | `$executing-plans Tự làm từng bước trong kế hoạch đã duyệt và kiểm thử sau mỗi bước. Không giao phần triển khai cho agent khác.` |
 | [Chia việc cho subagent](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) | `$subagent-driven-development Giao từng việc độc lập trong kế hoạch cho subagent và review sau mỗi việc.` |
 | [Chỉ review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) | `$code-review Dùng hai subagent so phần thay đổi từ origin/main với quy chuẩn dự án và đặc tả #41.` |
