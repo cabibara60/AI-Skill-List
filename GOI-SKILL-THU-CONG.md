@@ -11,7 +11,6 @@ Muốn chỉ định một skill, chọn một ví dụ rồi thay tên tệp, m
 | Chọn ai thực hiện kế hoạch | [Gọi theo bước](#gọi-theo-bước) hoặc [giao worker Orca](#orca-loop) |
 | Chốt yêu cầu, tạo ticket, bàn giao phiên | [Matt Pocock](#matt-pocock) |
 | Tìm nơi xử lý một chức năng hoặc quyết định cũ | [Graphify](#graphify) hoặc [Agent Memory](#agent-memory) |
-| So sánh hai gói phát hành của DA-NAS | [REA](#rea-cho-da-nas) |
 | Rà màn hình, thử luồng, vẽ hình | [UI và frontend](#ui-và-frontend) hoặc [The Replica](#the-replica) |
 | Tìm skill, tra API hoặc thao tác trên máy | [Công cụ khác](#công-cụ-khác) |
 
@@ -222,14 +221,6 @@ Trong Claude Code, dùng `/replica-test` khi cài trực tiếp hoặc `/replica
 | Xây dựng thương hiệu riêng | `$replica-brand Đề xuất tên và bảng màu riêng cho ứng dụng đặt lịch.` |
 | Chuẩn bị nội dung ra mắt | `$replica-launch Soạn bản nháp trang giới thiệu và bảng giá.` |
 | Kiểm tra trước khi triển khai | `$replica-deploy Chỉ kiểm tra điều kiện triển khai và báo các mục còn thiếu. Chưa đưa ứng dụng lên mạng.` |
-
-## REA cho DA-NAS
-
-Chỉ gọi đích danh trong `DucAnh28/DA-NAS` sau khi [kiểm tra bản cục bộ](DONG-BO.md#rea-cho-da-nas). Ví dụ khi bản mới tải xuống lớn hơn dự kiến, chỉ rõ hai gói thử do nhóm tạo.
-
-> `$reverse-engineer-anything` So sánh danh sách tệp và kích thước trong hai gói DA-NAS mình vừa cung cấp. Tệp nào mới hoặc tăng nhiều nhất? Chỉ đọc hai gói trên máy, không chạy nội dung bên trong, không tải lên mạng hay cài thêm gì.
-
-Nếu chỉ cần tìm nơi xử lý trong mã nguồn, đọc code như thường lệ. Thiếu CLI hoặc kết nối MCP thì báo rõ phần chưa làm được.
 
 ## Công cụ khác
 

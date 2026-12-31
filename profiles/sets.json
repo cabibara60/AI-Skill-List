@@ -32,8 +32,5 @@
   },
   "orca": {
     "manual": ["orca-loop"]
-  },
-  "da-nas": {
-    "manual": ["reverse-engineer-anything"]
   }
 }

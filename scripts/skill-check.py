@@ -109,21 +109,6 @@ def project_profiles(app, installed):
     return profiles
 
 
-def require_project(base, repo, ssh_alias):
-    """Đối chiếu origin cục bộ ở cả hai chiều, không kết nối hoặc in URL."""
-    host = r"github\.com"
-    if ssh_alias is not None:
-        if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", ssh_alias):
-            raise ValueError("Bí danh SSH không hợp lệ")
-        host = f"(?:{host}|{re.escape(ssh_alias)})"
-    pattern = re.compile(rf"(?:https://github\.com/|git@{host}:|ssh://git@{host}/)"
-                         + re.escape(repo) + r"(?:\.git)?/?", re.ASCII | re.I)
-    for flags in ((), ("--push",)):
-        urls = git(base, "remote", "get-url", *flags, "--all", "origin")
-        if not urls or not all(pattern.fullmatch(url) for url in urls.splitlines()):
-            raise ValueError(f"Chỉ dành cho {repo}. Kiểm tra origin (fetch và push) "
-                             "và --github-ssh-alias nếu dùng bí danh đã xác minh.")
-
 def select(args, app, options, profiles, skills, installed):
     focused = bool(args.profile or args.skill)
     selected = args.profile or ([] if focused else options.get("profiles"))
@@ -348,8 +333,6 @@ def in_head(paths, base, head):
 
 def inspect(name, row, spec, candidates, ctx):
     app, base, head, options, session, args = ctx
-    if spec.get("project_repo"):
-        candidates = [v for v in candidates if v[0] == "project"]
     visible = [v for v in candidates if v[0] != "library"]
     chosen = candidates[0] if candidates else None
     scope, path, manual, error = chosen or (None, None, False, None)
@@ -407,8 +390,6 @@ def inspect(name, row, spec, candidates, ctx):
     row["tools"] = tools_for(name, spec, directory, app, args, issues)
     if name in options.get("project_only", []) and scope != "project":
         issues.append("Dự án yêu cầu bản cục bộ")
-    if spec.get("project_repo") and row.get("linked"):
-        issues.append("Cần thư mục thật trong dự án")
     if row["session"] not in ("enabled", "unknown"):
         issues.append("Phiên chưa nhận đúng bản đã chọn")
     if args.portable and scope and (scope != "project" or row.get("head_gaps") != []):
@@ -444,8 +425,6 @@ def check(args):
     head = tree(base, "HEAD", *git_paths) if (base / ".git").exists() and git_paths else None
     for name, row in rows.items():
         spec = skills[name]
-        if spec.get("project_repo"):
-            require_project(base, spec["project_repo"], args.github_ssh_alias)
         source = catalog["sources"][spec["source"]]
         row["source"] = {"repo": source["repo"], "path": source["path"].format(name=name),
                          "ref": spec.get("tree") or source.get("ref"),
@@ -499,7 +478,6 @@ def main():
     parser.add_argument("--execution", choices=["self", "delegated"], help="Nhánh kiểm tra kế hoạch")
     parser.add_argument("--library", type=Path, action="append", default=[], help="Thư mục chứa các skill")
     parser.add_argument("--no-user", action="store_true", help="Bỏ qua skill dùng chung")
-    parser.add_argument("--github-ssh-alias", help="Bí danh SSH đã xác minh trỏ tới GitHub trên máy này")
     parser.add_argument("--session", type=Path, help="Tệp JSON kết quả skills/list")
     parser.add_argument("--portable", action="store_true", help="Yêu cầu tệp nằm trong HEAD dự án")
     parser.add_argument("--graphify-cli", type=Path, help="Tệp CLI tin cậy để chạy --version")

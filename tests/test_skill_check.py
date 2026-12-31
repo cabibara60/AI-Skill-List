@@ -129,61 +129,6 @@ class Checks(unittest.TestCase):
         self.assertNotIn("executing-plans", delegated["skills"])
         self.assertEqual(delegated["skills"]["writing-plans"]["reasons"], ["brainstorming"])
 
-    def test_rea_requires_explicit_da_nas_selection(self):
-        name = "reverse-engineer-anything"
-        profiles = CHECK["load"](ROOT / "profiles/sets.json")
-        self.assertEqual(profiles.pop("da-nas"), {"manual": [name]})
-        common = [arg for key in profiles for arg in ("--profile", key)]
-        self.assertNotIn(name, self.run_check(*common, code=1)["skills"])
-        self.git("init", "-q")
-        self.git("remote", "add", "origin", "https://github.com/DucAnh28/DA-NAS.git")
-        self.git("remote", "set-url", "--push", "origin", "git@github.com:DucAnh28/DA-NAS.git")
-        self.skill(name, self.home / ".agents/skills")
-        rows = self.run_check("--profile", "da-nas")["skills"]
-        self.assertEqual(list(rows), [name])
-        self.assertEqual(rows[name]["status"], "MISSING")
-        self.assertIsNone(rows[name]["path"])
-        self.assertEqual(rows[name]["level"], "manual")
-        path = self.skill(name)
-        before = path.read_bytes()
-        for rel in SKILLS[name]["files"]:
-            write(path.parent / rel, "test")
-        self.assertNotIn(name, self.run_check(code=1)["skills"])
-        self.config(profiles=["da-nas"], pins={name: CHECK["blob"](before)})
-        self.assertEqual(self.run_check()["skills"][name]["status"], "FILES")
-        rows = self.run_check("--no-user", "--profile", "da-nas", "--skill", name)["skills"]
-        self.assertEqual(list(rows), [name])
-        self.assertEqual(rows[name]["scope"], "project")
-        self.assertEqual(rows[name]["level"], "required")
-        self.assertTrue(rows[name]["manual"])
-        self.assertEqual(path.read_bytes(), before)
-
-    def test_rea_rejects_unknown_fork_and_mixed_origins(self):
-        name = "reverse-engineer-anything"
-        self.git("init", "-q")
-        self.assertIn("DucAnh28/DA-NAS", self.run_check("--profile", "da-nas", code=2))
-        self.git("remote", "add", "origin", "https://github.com/other/DA-NAS.git")
-        self.assertNotIn(name, self.run_check(code=1)["skills"])
-        self.run_check("--skill", name, code=2)
-        self.config(profiles=[], manual=[name])
-        self.run_check(code=2)
-        self.git("remote", "set-url", "origin", "ssh://git@github.com/DucAnh28/DA-NAS.git")
-        self.git("remote", "set-url", "--push", "origin", "https://github.com/other/DA-NAS")
-        error = self.run_check("--profile", "da-nas", code=2)
-        self.assertIn("DucAnh28/DA-NAS", error)
-        self.assertNotIn("github.com/other", error)
-
-    def test_rea_ssh_alias_requires_explicit_confirmation(self):
-        self.git("init", "-q")
-        self.git("remote", "add", "origin", "git@work-host:DucAnh28/DA-NAS.git")
-        opts = ["--profile", "da-nas", "--no-user"]
-        self.run_check(*opts, code=2)
-        self.run_check(*opts, "--github-ssh-alias", ".*", code=2)
-        opts.extend(["--github-ssh-alias", "work-host"])
-        self.assertEqual(list(self.run_check(*opts)["skills"]), ["reverse-engineer-anything"])
-        self.git("remote", "set-url", "origin", "git@work-host:other/DA-NAS.git")
-        self.run_check(*opts, code=2)
-
     def test_sibling_scripts_without_invoking_sibling(self):
         self.skill("executing-plans")
         rel = "../subagent-driven-development/scripts/task-brief"

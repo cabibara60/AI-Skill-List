@@ -178,45 +178,6 @@ Kiểm tra `git check-ignore -v -- .agents/skills/ducanh-code-rule/SKILL.md`. N�
 
 Trước khi commit, đối chiếu `git diff --cached --summary`, `git diff --cached --name-only` và giấy phép. Không stage liên kết máy, tệp khóa cá nhân hay cache. Giữ tệp khóa do dự án quản lý. Sau khi commit, [kiểm tra với `--portable`](KIEM-TRA.md#kiểm-tra-trước-khi-chuyển-máy) ở worktree cần dùng.
 
-## REA cho DA-NAS
-
-Đây là bước tự chọn, chỉ ở gốc worktree `DucAnh28/DA-NAS`. Bỏ qua khi đồng bộ chung hoặc làm việc ở dự án khác. Sau khi [đặt biến thư viện](#kiểm-tra-trong-dự-án), chọn một lệnh chỉ đọc theo máy.
-
-```powershell
-py -3 -B "$env:AI_SKILL_LIST/scripts/skill-check.py" --project . --profile da-nas --no-user --verbose
-```
-
-```bash
-python3 -B "$AI_SKILL_LIST/scripts/skill-check.py" --project . --profile da-nas --no-user --verbose
-```
-
-Nếu dùng [bí danh SSH đã xác minh](KIEM-TRA.md#chọn-theo-công-việc), thêm `--github-ssh-alias <bí-danh>` vào mỗi lệnh kiểm tra. Chỉ tiếp tục khi `origin` hai chiều đúng dự án và kết quả có đúng một mục `reverse-engineer-anything`. Nếu đã có bản cùng tên, đối chiếu nguồn, bản ghim và tùy chỉnh, không ghi đè. Giữ các tệp khóa hiện có. Không chạy `rea setup`, `npx ...@latest` hay trình cài toàn cục.
-
-**Nếu chỉ cần hướng dẫn**, lấy đúng [thư mục tại commit đã ghim](DANH-MUC.md#mốc-cho-các-bộ-kiểm-tra) của `morluto/rea`. Chép `SKILL.md`, cả `references/` và `LICENSE` ở gốc nguồn vào `.agents/skills/reverse-engineer-anything/`. Dùng thư mục thật trong dự án, kiểm tra cả thư mục cha để tránh ghi qua liên kết. Nếu cần cả CLI hoặc MCP, lấy hướng dẫn từ gói bên dưới để chỉ tải một lần.
-
-**Khi cần CLI hoặc MCP**, dùng npm và Node.js thỏa `^22.23.4 || ^24.22.1 || >=26.12.1` theo [package.json](https://github.com/morluto/rea/blob/b945c9c83362fc49e12082378d09f77b2a386544/package.json). Chỉ thực hiện các bước cài sau khi được phép trên máy mới.
-
-1. Kiểm tra `git check-ignore -v -- .local/tools/rea .local/tmp/rea-7.2.0` và phạm vi Graphify. Chỉ tạo hai thư mục mới khi đã xác nhận đường dẫn thật trong dự án, ngoài Git và đồ thị. Nếu một trong hai đã tồn tại, dừng để đối chiếu. Trong tiến trình riêng, đặt `TEMP`, `TMP`, `TMPDIR` vào đường dẫn tuyệt đối của `.local/tmp/rea-7.2.0/`, `npm_config_cache` và `npm_config_logs_dir` vào hai thư mục con riêng. Dừng nếu không cô lập được.
-2. Từ gốc dự án, lấy đúng gói. Đối chiếu SHA-512 dạng Base64 của tệp nén với `dist.integrity` trong [metadata npm 7.2.0](https://registry.npmjs.org/rea-agents/7.2.0) trước khi giải nén.
-
-   ```bash
-   npm pack rea-agents@7.2.0 --ignore-scripts --pack-destination .local/tmp/rea-7.2.0
-   ```
-
-3. Giải nén nội dung `package/` vào `.local/tools/rea/`. Kiểm tra `package.json` ngay tại đó ghi `rea-agents` bản `7.2.0`. Với [npm 12](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json/#npm-shrinkwrapjson), đổi tên `npm-shrinkwrap.json` thành `package-lock.json` chỉ trong bản vừa giải nén. Từ gốc dự án chạy lệnh sau để bỏ qua script cài đặt và phụ thuộc tùy chọn. Một số tính năng cần thư viện riêng theo hệ điều hành có thể không dùng được.
-
-   ```bash
-   npm ci --prefix .local/tools/rea --ignore-scripts --omit=dev --omit=optional --no-audit --no-fund
-   ```
-
-4. Nếu chưa có skill, chỉ lấy `skills/reverse-engineer-anything/` và `LICENSE` từ gói, chép như trên. Giữ giấy phép và `THIRD_PARTY_NOTICES.md` trong bản cài. Dọn đúng thư mục tạm vừa tạo sau khi dùng.
-
-**Kiểm tra từng phần trên máy mới**
-
-- Với cả hai cách lấy skill, chạy lại lệnh đầu với `--skill reverse-engineer-anything` thay `--profile da-nas`. [Danh mục](catalog.json) nhận hai mã blob `SKILL.md` theo thứ tự Git và npm vì bản đóng gói bổ sung metadata. `FILES` chỉ xác nhận tệp hướng dẫn. Mở phiên mới, kiểm tra đúng đường dẫn và [chỉ gọi tay](GOI-SKILL-THU-CONG.md#rea-cho-da-nas).
-- Khi đã tin cậy và được phép chạy CLI, kiểm tra bằng `node .local/tools/rea/scripts/rea.mjs --version`. Cô lập thư mục tạm, cache và log trong `.local/tmp/` cho từng lần chạy CLI và MCP. Không cài thêm công cụ phân tích.
-- Nếu cần MCP, chỉ cấu hình stdio trong dự án với Node.js, đường dẫn tuyệt đối tới `scripts/rea.mjs` của bản cục bộ và đối số `mcp`. Đặt thư mục làm việc tại gốc DA-NAS. Kiểm tra kết nối trong phiên mới. Nếu agent không hỗ trợ cấu hình theo dự án thì bỏ qua MCP.
-
 ## Đồng bộ và nâng cấp
 
 Các lệnh Git dưới đây dùng được cả trong Bash, Zsh và PowerShell sau khi đặt biến như ở đầu trang. PowerShell không phân biệt hoa thường trong tên biến. Nếu dùng đường dẫn khác, đặt biến trỏ đúng bản clone.
@@ -224,11 +185,11 @@ Các lệnh Git dưới đây dùng được cả trong Bash, Zsh và PowerShell
 ```bash
 git -C "$catalog" status --short --branch
 git -C "$catalog" fetch origin main
-git -C "$catalog" diff --stat HEAD origin/main -- DANH-MUC.md DONG-BO.md catalog.json profiles/ scripts/ skills/
+git -C "$catalog" diff --stat HEAD origin/main -- DANH-MUC.md skills/
 ```
 
 1. Kiểm tra đang ở `main`, đúng nguồn và không có thay đổi riêng. Tìm các dự án còn liên kết vào `catalog/skills/`. **Cập nhật clone sẽ đổi ngay nội dung ở mọi liên kết đó.** Nếu chưa thể nâng tất cả, thử bản mới trong thư mục khác và giữ bản cũ tại chỗ.
 2. Khi đã sẵn sàng, chạy `git -C "$catalog" merge --ff-only origin/main`. Đối chiếu `git -C "$catalog" rev-parse HEAD origin/main` để xác nhận hai mã giống nhau. Nếu lịch sử phân kỳ hoặc có commit riêng, dừng để đối chiếu. Không reset hoặc chép đè. Với nguồn ngoài, lấy bản mới vào thư mục riêng, so sánh nội dung và giữ bản đang dùng để hoàn tác.
-3. Chỉ đồng bộ những mục đã chọn. Khi xử lý hàng loạt, bỏ qua mục có `project_repo` như [REA cho DA-NAS](#rea-cho-da-nas). Với skill do CLI hay plugin quản lý, dùng đúng trình quản lý, phạm vi và bản đã chọn. Kiểm tra riêng tài liệu, CLI, engine, hook, tệp khóa và cấu hình. Tránh chạy trình cài chỉ vì một lệnh kiểm tra báo khác phiên bản.
+3. Với skill do CLI hay plugin quản lý, dùng đúng trình quản lý, phạm vi và bản đã chọn. Kiểm tra riêng tài liệu, CLI, engine, hook, tệp khóa và cấu hình. Tránh chạy trình cài chỉ vì một lệnh kiểm tra báo khác phiên bản.
 4. Với bản tùy chỉnh, đối chiếu ba phần gồm bản gốc cũ, thay đổi của dự án và bản mới. Chỉ chuyển các thay đổi cần thiết qua review của dự án. Cập nhật khai báo sau khi kiểm chứng.
 5. [Kiểm tra lại](#kiểm-tra-trong-dự-án) trong phiên mới. Nếu lỗi, trỏ lại bản cũ hoặc khôi phục bản sao và tệp khóa. Chỉ dọn bản cũ, cache đã xác nhận không còn dùng sau khi thử lại. Giữ dữ liệu dự án, đồ thị và bản sao lưu còn cần.
