@@ -60,6 +60,13 @@
       "path": "graphify",
       "scope": "project"
     },
+    "rea": {
+      "repo": "morluto/rea",
+      "ref": "b945c9c83362fc49e12082378d09f77b2a386544",
+      "path": ".agents/skills/reverse-engineer-anything",
+      "scope": "project",
+      "license": "LICENSE"
+    },
     "humanizer": {
       "repo": "blader/humanizer",
       "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
@@ -205,6 +212,20 @@
       "version": "0.9.133",
       "files": [".graphify_version", "references/query.md"],
       "cli": ["graphify"]
+    },
+    "reverse-engineer-anything": {
+      "source": "rea",
+      "project_repo": "DucAnh28/DA-NAS",
+      "manual": true,
+      "blob": ["1fd09ee5d37ee059f59279c9d14bf4bd032d4747", "bbfbca2ba5bfaf465fc08f1327e1c6c784bb9a4e"],
+      "package": "rea-agents",
+      "version": "7.2.0",
+      "files": [
+        "references/android-applications.md", "references/connection-and-recovery.md",
+        "references/desktop-build.md", "references/environments.md", "references/evidence-workflows.md",
+        "references/javascript-applications.md", "references/native-and-artifacts.md",
+        "references/runtime-observation.md", "references/vb6-native-ocx.md"
+      ]
     },
     "docx": {
       "source": "anthropic",

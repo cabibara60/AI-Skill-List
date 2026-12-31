@@ -36,7 +36,7 @@ Hai dự án có thể [đọc cùng một bản](GOI-SKILL-THU-CONG.md#gọi-t�
 1. [Clone AI-Skill-List](DONG-BO.md#chuẩn-bị-thư-viện) ngoài thư mục tự nạp. Repo chứa sáu skill nội bộ trong `skills/` và [danh mục nguồn ngoài](DANH-MUC.md). Clone hoặc pull chỉ cập nhật bản nguồn.
 2. Mở đúng checkout hay worktree của **dự án đích**. Đọc quy tắc hiện hành. Nếu đang chuẩn bị hướng dẫn cho nhóm, ghép các dòng cần dùng từ [mẫu](mau/AGENTS.md) vào `AGENTS.md`, giữ nội dung đã có. Khai báo không tự cài hay bật skill.
 3. [Kiểm tra trước](DONG-BO.md#kiểm-tra-trong-dự-án). Ghi riêng những gì **dùng được trong phiên**, **chỉ có trên máy** và **chưa cài**. Nếu lệch phiên bản hoặc chưa thử được, ghi rõ. Tên trong menu chưa chứng minh CLI, engine, hook hoặc dịch vụ hoạt động.
-4. Bổ sung đúng phần thiếu được phép. Mở phiên mới trong và ngoài dự án, kiểm tra lại bản agent nhận và thử một yêu cầu chỉ đọc. Sau này [đồng bộ từng mục](DONG-BO.md#đồng-bộ-và-nâng-cấp) theo cùng cách.
+4. Bổ sung đúng phần thiếu được phép. [REA chỉ dành cho DA-NAS](DONG-BO.md#rea-cho-da-nas). Mở phiên mới trong và ngoài dự án, kiểm tra lại bản agent nhận và thử một yêu cầu chỉ đọc. Sau này [đồng bộ từng mục](DONG-BO.md#đồng-bộ-và-nâng-cấp) theo cùng cách.
 
 ## Máy đã cài theo cách cũ
 

@@ -43,8 +43,13 @@ Nếu chỉ định `--skill` hoặc `--profile`, chỉ kiểm tra mục đã ch
 | `office` | Xử lý tài liệu | Chọn thêm theo việc | `docx`, `pdf`, `humanizer` |
 | `tools` | Kiểm tra máy | Chọn thêm theo việc | `graphify`, `agent-desktop`, `find-skills`. Chỉ gọi tay `setup-matt-pocock-skills` |
 | `orca` | Kiểm kê Orca | Chỉ kiểm tra khi cần | `orca-loop` chỉ gọi tay. Kiểm tra lại trên máy và worktree của từng worker |
+| `da-nas` | Chỉ khi chọn riêng cho `DucAnh28/DA-NAS` | Không có | [`reverse-engineer-anything`](DONG-BO.md#rea-cho-da-nas) chỉ gọi tay, chỉ nhận bản trong dự án |
 
 Khi chưa có cấu hình và không chỉ định bộ, công cụ chọn `core` và tìm dấu hiệu ngay ở thư mục đích. Chẳng hạn `app/src/main/AndroidManifest.xml` gợi ý Android, `vite.config.ts` gợi ý web, `go.mod` gợi ý backend. Có `brainstorming`, `writing-plans` hoặc `executing-plans` trong dự án thì thêm `planning`. Có đồ thị hoặc skill Graphify ở dự án thì kiểm tra thêm như mục tùy chọn. Đây là gợi ý, không phải yêu cầu cài đặt.
+
+Với `--profile da-nas --no-user`, công cụ chỉ kiểm kê REA. Dùng `--skill reverse-engineer-anything --no-user` để trả mã lỗi nếu thiếu tệp. Cả hai cách và cấu hình dự án đều phải khớp `project_repo` trong danh mục. Công cụ đối chiếu mọi URL fetch và push của `origin` tại máy theo dạng `https://github.com/`, `git@github.com:` hoặc `ssh://git@github.com/`. Thiếu hoặc khác đích thì dừng với mã `2`. Tên thư mục không đủ để xác định dự án.
+
+Nếu `origin` dùng bí danh SSH, tự xác nhận `HostName` trỏ tới GitHub trong cấu hình SSH của máy trước khi thêm `--github-ssh-alias <bí-danh>` vào lệnh. Tùy chọn chỉ áp dụng cho tên máy chủ SSH trong lần kiểm tra đó. Công cụ vẫn đối chiếu tên chủ kho và repo, không đọc cấu hình SSH hoặc tự kết nối.
 
 ### Khai báo cho từng dự án
 
